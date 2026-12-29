@@ -4,6 +4,8 @@ all notable changes to baby book are listed here. the format follows keep a chan
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-29
+
 ### Added
 
 - first build of baby book: a private, offline red book companion for android.
