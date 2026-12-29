@@ -63,6 +63,44 @@ def item(id_: str, title: str, min_days: int | None, max_days: int | None, sourc
     return out
 
 
+def milestone_groups(source_id: str) -> list[dict]:
+    disclaimer = {"en": "parent-recorded firsts. this is not a screening test and the app does not score development."}
+    groups = [
+        ("firsts-0-3-months", "firsts, 0 to 3 months", 0, 91, "0 to 3 months", [
+            ("first-smile", "first smile"),
+            ("holds-head-up", "holds head up for a short time"),
+            ("follows-with-eyes", "follows you with their eyes"),
+        ]),
+        ("firsts-4-6-months", "firsts, 4 to 6 months", 92, 182, "4 to 6 months", [
+            ("laughs", "laughs out loud"),
+            ("reaches-for-toys", "reaches for a toy"),
+            ("rolls-over", "rolls over"),
+        ]),
+        ("firsts-7-12-months", "firsts, 7 to 12 months", 183, 365, "7 to 12 months", [
+            ("sits-without-support", "sits without support"),
+            ("first-tooth", "first tooth"),
+            ("first-word", "first word or babble"),
+        ]),
+        ("firsts-12-24-months", "firsts, 12 to 24 months", 366, 730, "12 to 24 months", [
+            ("first-steps", "first steps"),
+            ("points-to-ask", "points to ask for something"),
+            ("walks-alone", "walks alone"),
+        ]),
+    ]
+    return [
+        {
+            "id": group_id,
+            "title": {"en": title},
+            "ageRange": {"minDays": min_days, "maxDays": max_days, "label": {"en": label}},
+            "items": [{"id": item_id, "label": {"en": item_label}} for item_id, item_label in items],
+            "disclaimer": disclaimer,
+            "sourceIds": [source_id],
+            "reviewDate": REVIEW_DATE,
+        }
+        for group_id, title, min_days, max_days, label, items in groups
+    ]
+
+
 def charts(entries: list[tuple[str, str, str, int | None, int | None, float | None, float | None, str, list[str]]]) -> list[dict]:
     result = []
     for id_, measure, x_axis, min_age, max_age, min_x, max_x, source_id, lines in entries:
@@ -90,9 +128,10 @@ def charts(entries: list[tuple[str, str, str, int | None, int | None, float | No
     return result
 
 
-WHO_2006_LINES = ["3", "15", "50", "85", "97"]
-WHO_2007_LINES = ["3", "10", "25", "50", "75", "90", "97"]
-CDC_2000_LINES = ["5", "10", "25", "50", "75", "90", "95"]
+GROWTH_LINES = ["0.4", "2", "9", "25", "50", "75", "91", "98", "99.6"]
+WHO_2006_LINES = GROWTH_LINES
+WHO_2007_LINES = GROWTH_LINES
+CDC_2000_LINES = GROWTH_LINES
 
 UK_NAME = loc(
     en="england (uk)", en_US="england (uk)", es="inglaterra (reino unido)",
@@ -134,6 +173,7 @@ def build_uk() -> dict:
         source("nhs-newborn-screening", "newborn screening overview", "nhs", "https://www.nhs.uk/baby/newborn-screening/overview"),
         source("govuk-immunisation-schedule", "complete routine immunisation schedule from 1 july 2026", "gov.uk", "https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule/complete-routine-immunisation-schedule-from-1-july-2026", "2026-07-01"),
         source("nhs-vitamin-d", "vitamin d", "nhs", "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d"),
+        source("nhs-baby-development", "baby and toddler development", "nhs", "https://www.nhs.uk/baby/babys-development/"),
         source("who-2006", "who child growth standards", "world health organization", "https://www.who.int/tools/child-growth-standards"),
         source("who-2007", "who growth reference data for 5 to 19 years", "world health organization", "https://www.who.int/tools/growth-reference-data-for-5to19-years"),
         source("rcpch-0-4", "uk-who growth charts 0 to 4 years", "rcpch", "https://www.rcpch.ac.uk/resources/uk-who-growth-charts-0-4-years"),
@@ -240,7 +280,7 @@ def build_uk() -> dict:
         ],
         "immunisations": immunisations,
         "screening": screening,
-        "milestones": [],
+        "milestones": milestone_groups("nhs-baby-development"),
         "vitaminD": vitamin_d,
         "guides": [],
         "signposts": [],
@@ -332,7 +372,7 @@ def build_usa() -> dict:
     ]
 
     growth = {
-        "notice": {"en": "who 2006 from birth to 2 years and cdc 2000 from 2 to 18 years. the two charts are not joined. bmi is charted only from 2 years."},
+        "notice": {"en": "who 2006 from birth to 2 years and cdc 2000 from 2 to 18 years. the two charts are not joined. head size on the cdc chart is from 2 to 3 years only. bmi is charted only from 2 years."},
         "banner": USA_BANNER,
         "correctionWindowYears": 2,
         "links": [],
@@ -343,6 +383,7 @@ def build_usa() -> dict:
             ("who2006-wfl", "weightForLength", "lengthCm", 0, 730, 45.0, 110.0, "who-2006", WHO_2006_LINES),
             ("cdc2000-wfa", "weightForAge", "ageDays", 730, 6574, None, None, "cdc-2000", CDC_2000_LINES),
             ("cdc2000-hfa", "heightForAge", "ageDays", 730, 6574, None, None, "cdc-2000", CDC_2000_LINES),
+            ("cdc2000-hcfa", "headForAge", "ageDays", 730, 1095, None, None, "cdc-2000", CDC_2000_LINES),
             ("cdc2000-bmifa", "bmiForAge", "ageDays", 730, 6574, None, None, "cdc-2000", CDC_2000_LINES),
         ]),
     }
@@ -357,7 +398,7 @@ def build_usa() -> dict:
             "nappy": loc(en="diaper", en_US="diaper", es="pañal", fr="couche", de="windel", pl="pielucha", ur="ڈائپر", ar="حفاض"),
             "centile": loc(en="percentile", en_US="percentile", es="percentil", fr="centile", de="perzentile", pl="centyl", ur="پرسنٹائل", ar="مئين"),
             "healthProfessional": loc(en="pediatrician", en_US="pediatrician", es="pediatra", fr="pédiatre", de="kinderarzt", pl="pediatra", ur="بچوں کا ڈاکٹر", ar="طبيب أطفال"),
-            "recordBook": loc(en="baby book", en_US="baby book", es="libro del bebé", fr="livre de bébé", de="babybuch", pl="książeczka dziecka", ur="بچے کی کتاب", ar="كتاب الطفل"),
+            "recordBook": loc(en="record book", en_US="record book", es="libro de registro", fr="carnet de suivi", de="vorsorgeheft", pl="książeczka zdrowia", ur="ریکارڈ بک", ar="دفتر السجلات"),
         },
         "units": {"defaultSystem": "imperial"},
         "sources": sources,
@@ -365,7 +406,7 @@ def build_usa() -> dict:
         "reviewCorrectionRules": [{"maxGestationWeeks": 36, "years": 2}],
         "immunisations": immunisations,
         "screening": screening,
-        "milestones": [],
+        "milestones": milestone_groups("cdc-milestones"),
         "vitaminD": vitamin_d,
         "guides": [],
         "signposts": [],

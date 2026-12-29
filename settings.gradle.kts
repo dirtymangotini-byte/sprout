@@ -14,7 +14,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "baby-red-book"
+rootProject.name = "sprout"
 
 include(":app")
 include(":core:model")

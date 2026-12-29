@@ -35,6 +35,9 @@ enum class MeasurementType {
 @Serializable
 enum class NoteType { HEALTH_VISITOR, GP, PEDIATRICIAN, GENERAL }
 
+@Serializable
+enum class RecordKind { IMMUNISATION, SCREENING, REVIEW, MILESTONE }
+
 object RecordTypes {
     const val CHILD = "child"
     const val CARER = "carer"
@@ -45,6 +48,7 @@ object RecordTypes {
     const val MEASUREMENT = "measurement"
     const val NOTE = "note"
     const val ALLERGY = "allergy"
+    const val HEALTH_RECORD = "health_record"
     const val IMPORT_BATCH = "import_batch"
 }
 

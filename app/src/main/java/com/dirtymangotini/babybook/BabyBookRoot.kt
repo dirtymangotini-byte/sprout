@@ -51,6 +51,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.dirtymangotini.babybook.core.data.BackupImportMode
+import com.dirtymangotini.babybook.core.model.RecordKind
 
 private const val ROUTE_TODAY = "today"
 private const val ROUTE_RED_BOOK = "redbook"
@@ -179,6 +180,7 @@ private fun AppScaffold(viewModel: MainViewModel) {
                     onOpenGrowth = { goTop(ROUTE_GROWTH) },
                     onAddNote = { navController.navigate("log/${LogPreset.NOTE.name}") },
                     onEditChild = { editActiveChild() },
+                    onOpenRecords = { kind -> navController.navigate("records/${kind.name}") },
                 )
             }
             composable(ROUTE_GROWTH) {
@@ -223,6 +225,18 @@ private fun AppScaffold(viewModel: MainViewModel) {
                 ChildFormScreen(
                     viewModel = viewModel,
                     childId = childId,
+                    onDone = { navController.popBackStack() },
+                )
+            }
+            composable(
+                route = "records/{kind}",
+                arguments = listOf(navArgument("kind") { type = NavType.StringType }),
+            ) { entry ->
+                val kindName = entry.arguments?.getString("kind").orEmpty()
+                val kind = RecordKind.entries.firstOrNull { it.name == kindName } ?: RecordKind.IMMUNISATION
+                RecordListScreen(
+                    viewModel = viewModel,
+                    kind = kind,
                     onDone = { navController.popBackStack() },
                 )
             }

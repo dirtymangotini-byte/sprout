@@ -1,6 +1,6 @@
 # clinical review checklist
 
-purpose: list every clinical claim and safety message bundled with baby book so a clinician can check it. clinical review is not a blocker for the first build. packs are seed data at version `2026.12-seed` and have not been reviewed yet.
+purpose: list every clinical claim and safety message bundled with Sprout so a clinician can check it. clinical review is not a blocker for the first build. packs are seed data at version `2026.12-seed` and have not been reviewed yet.
 
 where the copy lives:
 
@@ -59,6 +59,8 @@ reviewer: ____________________  date: __________  pack versions: `uk-eng` ______
 - [ ] 18 chart references, all with `who2006*` or `who2007*` ids and source ids `who-2006` / `who-2007`:
   - who 2006 (0 to 5 years): weight-for-age, length/height-for-age, head circumference-for-age, bmi-for-age, weight-for-length, weight-for-height, female and male. confirm the age and length/height limits.
   - who 2007 (5 to 18 years): height-for-age, bmi-for-age, weight-for-age, female and male. confirm the 5 to 18 range and that weight-for-age ends at 10 years.
+- [ ] chart line set: 0.4th, 2nd, 9th, 25th, 50th, 75th, 91st, 98th, 99.6th, shown with line labels and solid, dashed or dotted styles. confirm the centile labels match this list.
+- [ ] lms data: `app/src/main/assets/charts/lms.json` holds the who 2006 and who 2007 l, m and s rows used for weight-for-age, length/height-for-age and head circumference-for-age, rebuilt by `tools/build_chart_data.py` from the official who files. no centile or z-score is stored in the file.
 - [ ] no uk-who or uk 1990 values, curve data, chart ids or branding are bundled as chart data. the source links above are references to the official charts only.
 
 ### 3.4 reviews (`reviews`) and corrected age (`reviewCorrectionRules`)
@@ -103,7 +105,8 @@ confirm there is no dose calculator, no “overdue” wording and no claim that 
 
 ### 3.8 milestones (`milestones`)
 
-- [ ] check whether the seed pack contains milestone groups. if empty, confirm that is intended. if present, check every label, age range, disclaimer and source.
+- [ ] seed pack now has four parent-recorded milestone groups (firsts 0 to 3 months, 4 to 6 months, 7 to 12 months, 12 to 24 months). check every label, age range, disclaimer and the `nhs-baby-development` source.
+- [ ] the milestone screen records a tick and a date reached, shows parent-recorded age reached, and never gives pass/fail or screening wording.
 
 ### 3.9 other fields
 
@@ -135,12 +138,13 @@ confirm there is no dose calculator, no “overdue” wording and no claim that 
 ### 4.3 growth
 
 - [ ] `growth.banner`: “the who chart stops at 2 years. the cdc chart starts at 2 years. points are not joined across the change.”
-- [ ] `growth.notice`: who 2006 from birth to 2 years and cdc 2000 from 2 to 18 years; the two charts are not joined. check the full notice text against the cdc guidance.
+- [ ] `growth.notice`: who 2006 from birth to 2 years and cdc 2000 from 2 to 18 years; the two charts are not joined; head size on the cdc chart is from 2 to 3 years only; bmi is charted only from 2 years. check the full notice text against the cdc guidance.
 - [ ] `growth.correctionWindowYears`: 2 (chart corrected age window).
-- [ ] 14 chart references:
+- [ ] 16 chart references:
   - who 2006 (0 to 2 years): weight-for-age, length-for-age, head circumference-for-age, weight-for-length, female and male.
-  - cdc 2000 (2 to 18 years): weight-for-age, height-for-age, bmi-for-age, female and male.
-- [ ] no chart joins points across the who/cdc change at 2 years.
+  - cdc 2000: weight-for-age (2 to 18 years), height-for-age (2 to 18 years), head circumference-for-age (2 to 3 years), bmi-for-age (2 to 18 years), female and male.
+- [ ] lms data: `app/src/main/assets/charts/lms.json` holds the who 2006 and cdc 2000 l, m and s rows for weight-for-age, length/height-for-age and head circumference-for-age. confirm the cdc head chart stops at 3 years and the cdc rows match the official lms files.
+- [ ] no chart joins points across the who/cdc change at 2 years. the switch note is shown at 2 years.
 - [ ] check source dates and the “who 2006 / cdc 2000” labels.
 
 ### 4.4 reviews (`reviews`)
@@ -196,7 +200,8 @@ check each band, title, details, cohort rule and source against the cdc schedule
 
 ### 4.8 milestones (`milestones`)
 
-- [ ] check whether the seed pack contains milestone groups. if empty, confirm that is intended. if present, check every label, age range, disclaimer and source (cdc milestones).
+- [ ] seed pack now has four parent-recorded milestone groups (firsts 0 to 3 months, 4 to 6 months, 7 to 12 months, 12 to 24 months). check every label, age range, disclaimer and the `cdc-milestones` source.
+- [ ] the milestone screen records a tick and a date reached, shows parent-recorded age reached, and never gives pass/fail or screening wording.
 
 ### 4.9 other fields
 
@@ -209,6 +214,8 @@ check each band, title, details, cohort rule and source against the cdc schedule
 - [ ] preterm/corrected age: `AgeRules` uses due date or gestation weeks; chart correction window from the pack; review correction from `reviewCorrectionRules`; pdf notes when corrected age is used.
 - [ ] region change does not convert measurements and keeps old region and pack version.
 - [ ] growth table stores metric thousandths; display converts to kg/cm or lb/in. check rounding shown to parents is acceptable.
+- [ ] chart drawing and the growth table centile/z-score use the pack lms rows at the chart age. check that preterm correction stops at the pack window, points before 50 weeks postmenstrual age stay in the table only, and no colour-only meaning is used.
+- [ ] immunisation, screening and review records store a done/not done state, date or reason, and optional notes. milestones store a tick and date reached. all are parent records and are not a schedule or dose calculator.
 - [ ] csv import maps columns, skips unusable rows and reports counts; it does not overwrite records.
 - [ ] update prompt is optional and never blocks the app.
 

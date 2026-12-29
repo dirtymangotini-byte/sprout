@@ -15,6 +15,7 @@ import com.dirtymangotini.babybook.core.data.BackupPayload
 import com.dirtymangotini.babybook.core.data.BirthEntity
 import com.dirtymangotini.babybook.core.data.ChildEntity
 import com.dirtymangotini.babybook.core.data.ChildRegionHistoryEntity
+import com.dirtymangotini.babybook.core.data.HealthRecordEntity
 import com.dirtymangotini.babybook.core.data.LogEntity
 import com.dirtymangotini.babybook.core.data.MeasurementEntity
 import com.dirtymangotini.babybook.core.data.NoteEntity
@@ -37,6 +38,7 @@ import com.dirtymangotini.babybook.core.model.EventTypes
 import com.dirtymangotini.babybook.core.model.LogType
 import com.dirtymangotini.babybook.core.model.MeasurementType
 import com.dirtymangotini.babybook.core.model.NoteType
+import com.dirtymangotini.babybook.core.model.RecordKind
 import com.dirtymangotini.babybook.core.model.RecordTypes
 import com.dirtymangotini.babybook.core.model.Sex
 import com.dirtymangotini.babybook.core.model.Units
@@ -75,6 +77,7 @@ import java.util.Locale
 
 sealed interface UndoAction {
     data class DeleteLog(val id: String) : UndoAction
+    data class DeleteHealthRecord(val id: String) : UndoAction
 }
 
 data class UiMessage(
@@ -207,6 +210,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     val allergies: StateFlow<List<AllergyEntity>> = activeId.flatMapLatest { id ->
         if (id == null) flowOf(emptyList()) else repository.observeAllergies(id)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    val healthRecords: StateFlow<List<HealthRecordEntity>> = activeId.flatMapLatest { id ->
+        if (id == null) flowOf(emptyList()) else repository.observeHealthRecords(id)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     val birth: StateFlow<BirthEntity?> = activeId.flatMapLatest { id ->
@@ -345,6 +352,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 repository.deleteLog(action.id)
                 _messages.emit(UiMessage(R.string.deleted))
             }
+            is UndoAction.DeleteHealthRecord -> viewModelScope.launch {
+                repository.restoreHealthRecord(action.id)
+                _messages.emit(UiMessage(R.string.saved))
+            }
         }
     }
 
@@ -469,6 +480,41 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.deleteAllergy(id)
             _messages.emit(UiMessage(R.string.deleted))
+        }
+    }
+
+    fun saveHealthRecord(
+        existingId: String?,
+        kind: RecordKind,
+        itemId: String,
+        itemTitle: String,
+        done: Boolean,
+        occurredDate: String?,
+        reason: String,
+        notes: String,
+    ) {
+        val child = activeChild.value ?: return
+        viewModelScope.launch {
+            repository.saveHealthRecord(
+                child = child,
+                existingId = existingId,
+                kind = kind,
+                itemId = itemId,
+                itemTitle = itemTitle,
+                done = done,
+                occurredDate = occurredDate,
+                reason = reason,
+                notes = notes,
+                packVersion = activePack.value?.version,
+            )
+            _messages.emit(UiMessage(if (existingId == null) R.string.record_saved else R.string.saved))
+        }
+    }
+
+    fun deleteHealthRecord(id: String) {
+        viewModelScope.launch {
+            repository.deleteHealthRecord(id)
+            _messages.emit(UiMessage(R.string.deleted, undo = UndoAction.DeleteHealthRecord(id)))
         }
     }
 

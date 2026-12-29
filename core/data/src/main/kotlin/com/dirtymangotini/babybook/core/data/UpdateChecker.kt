@@ -30,7 +30,7 @@ private data class ReleaseDto(
  * no child data, no install id and no advertising id. Offline or failed checks are ignored.
  */
 class UpdateChecker(
-    private val endpoint: String = "https://api.github.com/repos/dirtymangotini-byte/baby-red-book/releases/latest",
+    private val endpoint: String = "https://api.github.com/repos/dirtymangotini-byte/sprout/releases/latest",
 ) {
     private val json = Json { ignoreUnknownKeys = true }
     private val versionCodePattern = Regex("(?im)^versionCode:\\s*(\\d+)\\s*$")
@@ -41,7 +41,7 @@ class UpdateChecker(
             connectTimeout = 5000
             readTimeout = 7000
             setRequestProperty("Accept", "application/vnd.github+json")
-            setRequestProperty("User-Agent", "baby-book/$currentVersionName")
+            setRequestProperty("User-Agent", "sprout/$currentVersionName")
         }
         try {
             val code = connection.responseCode

@@ -45,14 +45,14 @@
       "ar": "طبيب أطفال"
     },
     "recordBook": {
-      "en": "baby book",
-      "en-US": "baby book",
-      "es": "libro del bebé",
-      "fr": "livre de bébé",
-      "de": "babybuch",
-      "pl": "książeczka dziecka",
-      "ur": "بچے کی کتاب",
-      "ar": "كتاب الطفل"
+      "en": "record book",
+      "en-US": "record book",
+      "es": "libro de registro",
+      "fr": "carnet de suivi",
+      "de": "vorsorgeheft",
+      "pl": "książeczka zdrowia",
+      "ur": "ریکارڈ بک",
+      "ar": "دفتر السجلات"
     }
   },
   "units": {
@@ -675,7 +675,168 @@
       }
     }
   ],
-  "milestones": [],
+  "milestones": [
+    {
+      "id": "firsts-0-3-months",
+      "title": {
+        "en": "firsts, 0 to 3 months"
+      },
+      "ageRange": {
+        "minDays": 0,
+        "maxDays": 91,
+        "label": {
+          "en": "0 to 3 months"
+        }
+      },
+      "items": [
+        {
+          "id": "first-smile",
+          "label": {
+            "en": "first smile"
+          }
+        },
+        {
+          "id": "holds-head-up",
+          "label": {
+            "en": "holds head up for a short time"
+          }
+        },
+        {
+          "id": "follows-with-eyes",
+          "label": {
+            "en": "follows you with their eyes"
+          }
+        }
+      ],
+      "disclaimer": {
+        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+      },
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "reviewDate": "2026-12-29"
+    },
+    {
+      "id": "firsts-4-6-months",
+      "title": {
+        "en": "firsts, 4 to 6 months"
+      },
+      "ageRange": {
+        "minDays": 92,
+        "maxDays": 182,
+        "label": {
+          "en": "4 to 6 months"
+        }
+      },
+      "items": [
+        {
+          "id": "laughs",
+          "label": {
+            "en": "laughs out loud"
+          }
+        },
+        {
+          "id": "reaches-for-toys",
+          "label": {
+            "en": "reaches for a toy"
+          }
+        },
+        {
+          "id": "rolls-over",
+          "label": {
+            "en": "rolls over"
+          }
+        }
+      ],
+      "disclaimer": {
+        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+      },
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "reviewDate": "2026-12-29"
+    },
+    {
+      "id": "firsts-7-12-months",
+      "title": {
+        "en": "firsts, 7 to 12 months"
+      },
+      "ageRange": {
+        "minDays": 183,
+        "maxDays": 365,
+        "label": {
+          "en": "7 to 12 months"
+        }
+      },
+      "items": [
+        {
+          "id": "sits-without-support",
+          "label": {
+            "en": "sits without support"
+          }
+        },
+        {
+          "id": "first-tooth",
+          "label": {
+            "en": "first tooth"
+          }
+        },
+        {
+          "id": "first-word",
+          "label": {
+            "en": "first word or babble"
+          }
+        }
+      ],
+      "disclaimer": {
+        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+      },
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "reviewDate": "2026-12-29"
+    },
+    {
+      "id": "firsts-12-24-months",
+      "title": {
+        "en": "firsts, 12 to 24 months"
+      },
+      "ageRange": {
+        "minDays": 366,
+        "maxDays": 730,
+        "label": {
+          "en": "12 to 24 months"
+        }
+      },
+      "items": [
+        {
+          "id": "first-steps",
+          "label": {
+            "en": "first steps"
+          }
+        },
+        {
+          "id": "points-to-ask",
+          "label": {
+            "en": "points to ask for something"
+          }
+        },
+        {
+          "id": "walks-alone",
+          "label": {
+            "en": "walks alone"
+          }
+        }
+      ],
+      "disclaimer": {
+        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+      },
+      "sourceIds": [
+        "cdc-milestones"
+      ],
+      "reviewDate": "2026-12-29"
+    }
+  ],
   "vitaminD": [
     {
       "id": "vitamin-d-under-12-months",
@@ -722,7 +883,7 @@
   "signposts": [],
   "growth": {
     "notice": {
-      "en": "who 2006 from birth to 2 years and cdc 2000 from 2 to 18 years. the two charts are not joined. bmi is charted only from 2 years."
+      "en": "who 2006 from birth to 2 years and cdc 2000 from 2 to 18 years. the two charts are not joined. head size on the cdc chart is from 2 to 3 years only. bmi is charted only from 2 years."
     },
     "banner": {
       "en": "the who chart stops at 2 years. the cdc chart starts at 2 years. points are not joined across the change.",
@@ -744,11 +905,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -761,11 +926,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -778,11 +947,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -795,11 +968,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -812,11 +989,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -829,11 +1010,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -846,11 +1031,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minX": 45.0,
@@ -865,11 +1054,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minX": 45.0,
@@ -884,13 +1077,15 @@
         "sex": "female",
         "sourceId": "cdc-2000",
         "lineSet": [
-          "5",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "95"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 730,
@@ -903,13 +1098,15 @@
         "sex": "male",
         "sourceId": "cdc-2000",
         "lineSet": [
-          "5",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "95"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 730,
@@ -922,13 +1119,15 @@
         "sex": "female",
         "sourceId": "cdc-2000",
         "lineSet": [
-          "5",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "95"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 730,
@@ -941,17 +1140,61 @@
         "sex": "male",
         "sourceId": "cdc-2000",
         "lineSet": [
-          "5",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "95"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 730,
         "maxAgeDays": 6574
+      },
+      {
+        "id": "cdc2000-hcfa-female",
+        "measure": "headForAge",
+        "xAxis": "ageDays",
+        "sex": "female",
+        "sourceId": "cdc-2000",
+        "lineSet": [
+          "0.4",
+          "2",
+          "9",
+          "25",
+          "50",
+          "75",
+          "91",
+          "98",
+          "99.6"
+        ],
+        "startsAt50WeeksPma": true,
+        "minAgeDays": 730,
+        "maxAgeDays": 1095
+      },
+      {
+        "id": "cdc2000-hcfa-male",
+        "measure": "headForAge",
+        "xAxis": "ageDays",
+        "sex": "male",
+        "sourceId": "cdc-2000",
+        "lineSet": [
+          "0.4",
+          "2",
+          "9",
+          "25",
+          "50",
+          "75",
+          "91",
+          "98",
+          "99.6"
+        ],
+        "startsAt50WeeksPma": true,
+        "minAgeDays": 730,
+        "maxAgeDays": 1095
       },
       {
         "id": "cdc2000-bmifa-female",
@@ -960,13 +1203,15 @@
         "sex": "female",
         "sourceId": "cdc-2000",
         "lineSet": [
-          "5",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "95"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 730,
@@ -979,13 +1224,15 @@
         "sex": "male",
         "sourceId": "cdc-2000",
         "lineSet": [
-          "5",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "95"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 730,

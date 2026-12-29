@@ -6,6 +6,7 @@ import com.dirtymangotini.babybook.core.model.EventTypes
 import com.dirtymangotini.babybook.core.model.LogType
 import com.dirtymangotini.babybook.core.model.MeasurementType
 import com.dirtymangotini.babybook.core.model.NoteType
+import com.dirtymangotini.babybook.core.model.RecordKind
 import com.dirtymangotini.babybook.core.model.RecordSource
 import com.dirtymangotini.babybook.core.model.RecordTypes
 import com.dirtymangotini.babybook.core.model.Sex
@@ -32,6 +33,7 @@ class BabyRepository(
     fun observeMeasurements(childId: String): Flow<List<MeasurementEntity>> = dao.observeMeasurements(childId)
     fun observeNotes(childId: String): Flow<List<NoteEntity>> = dao.observeNotes(childId)
     fun observeAllergies(childId: String): Flow<List<AllergyEntity>> = dao.observeAllergies(childId)
+    fun observeHealthRecords(childId: String): Flow<List<HealthRecordEntity>> = dao.observeHealthRecords(childId)
     fun observeBirth(childId: String): Flow<BirthEntity?> = dao.observeBirth(childId)
     fun regionHistoryFlow(childId: String): Flow<List<ChildRegionHistoryEntity>> = dao.observeRegionHistory(childId)
 
@@ -178,6 +180,7 @@ class BabyRepository(
             deleteMeasurementsFor(childId, now, device, actor)
             deleteNotesFor(childId, now, device, actor)
             deleteAllergiesFor(childId, now, device, actor)
+            deleteHealthRecordsFor(childId, now, device, actor)
             deleteBirthFor(childId, now, device, actor)
             deleteAttachmentsFor(childId, now, device, actor)
             val deleted = child.copy(details = child.details.copy(deletedAt = now, updatedAt = now))
@@ -215,6 +218,14 @@ class BabyRepository(
             val deleted = item.copy(details = item.details.copy(deletedAt = now, updatedAt = now))
             dao.upsertAllergy(deleted)
             dao.insertEvent(event(device, actor, childId, item.id, RecordTypes.ALLERGY, EventTypes.DELETED, allergyJson(deleted), now))
+        }
+    }
+
+    private suspend fun deleteHealthRecordsFor(childId: String, now: Long, device: String, actor: String?) {
+        dao.allHealthRecords().filter { it.childId == childId && it.details.deletedAt == null }.forEach { item ->
+            val deleted = item.copy(details = item.details.copy(deletedAt = now, updatedAt = now))
+            dao.upsertHealthRecord(deleted)
+            dao.insertEvent(event(device, actor, childId, item.id, RecordTypes.HEALTH_RECORD, EventTypes.DELETED, healthRecordJson(deleted), now))
         }
     }
 
@@ -468,6 +479,81 @@ class BabyRepository(
         }
     }
 
+    // ---------------------------------------------------------------- health records
+
+    suspend fun saveHealthRecord(
+        child: ChildEntity,
+        existingId: String?,
+        kind: RecordKind,
+        itemId: String,
+        itemTitle: String,
+        done: Boolean,
+        occurredDate: String?,
+        reason: String,
+        notes: String,
+        packVersion: String?,
+    ): String {
+        val now = System.currentTimeMillis()
+        val device = settings.deviceId()
+        val existing = existingId?.let { dao.healthRecord(it) }
+        val id = existing?.id ?: uuidV7(now)
+        db.withTransaction {
+            val actor = dao.firstCarer()?.id
+            val details = existing?.details?.copy(
+                updatedAt = now,
+                regionAtEntry = child.regionId,
+                packVersion = packVersion,
+            ) ?: RecordDetails(
+                createdAt = now,
+                createdBy = actor,
+                updatedAt = now,
+                source = RecordSource.PARENT,
+                regionAtEntry = child.regionId,
+                packVersion = packVersion,
+            )
+            val entity = HealthRecordEntity(
+                id = id,
+                childId = child.id,
+                details = details,
+                kind = kind,
+                itemId = itemId,
+                itemTitle = itemTitle.trim(),
+                done = done,
+                occurredDate = occurredDate,
+                reason = reason.trim(),
+                notes = notes.trim(),
+            )
+            dao.upsertHealthRecord(entity)
+            val eventType = if (existing == null) EventTypes.CREATED else EventTypes.UPDATED
+            dao.insertEvent(event(device, actor, child.id, id, RecordTypes.HEALTH_RECORD, eventType, healthRecordJson(entity), now))
+        }
+        return id
+    }
+
+    suspend fun deleteHealthRecord(id: String) {
+        val now = System.currentTimeMillis()
+        val device = settings.deviceId()
+        db.withTransaction {
+            val item = dao.healthRecord(id) ?: return@withTransaction
+            if (item.details.deletedAt != null) return@withTransaction
+            val deleted = item.copy(details = item.details.copy(deletedAt = now, updatedAt = now))
+            dao.upsertHealthRecord(deleted)
+            dao.insertEvent(event(device, dao.firstCarer()?.id, item.childId, id, RecordTypes.HEALTH_RECORD, EventTypes.DELETED, healthRecordJson(deleted), now))
+        }
+    }
+
+    suspend fun restoreHealthRecord(id: String) {
+        val now = System.currentTimeMillis()
+        val device = settings.deviceId()
+        db.withTransaction {
+            val item = dao.healthRecord(id) ?: return@withTransaction
+            if (item.details.deletedAt == null) return@withTransaction
+            val restored = item.copy(details = item.details.copy(deletedAt = null, updatedAt = now))
+            dao.upsertHealthRecord(restored)
+            dao.insertEvent(event(device, dao.firstCarer()?.id, item.childId, id, RecordTypes.HEALTH_RECORD, EventTypes.UPDATED, healthRecordJson(restored), now))
+        }
+    }
+
     suspend fun saveBirth(
         child: ChildEntity,
         birthPlace: String,
@@ -591,6 +677,7 @@ class BabyRepository(
         measurements = dao.allMeasurements(),
         notes = dao.allNotes(),
         allergies = dao.allAllergies(),
+        healthRecords = dao.allHealthRecords(),
         attachments = dao.allAttachments(),
         importBatches = dao.allImportBatches(),
         importItems = dao.allImportItems(),
@@ -598,7 +685,7 @@ class BabyRepository(
     )
 
     suspend fun importBackup(payload: BackupPayload, mode: BackupImportMode): BackupImportSummary {
-        if (payload.formatVersion != 1) throw IllegalArgumentException("unsupported backup format")
+        if (payload.formatVersion !in 1..2) throw IllegalArgumentException("unsupported backup format")
         val allExistingIds = dao.allChildren().map { it.id }.toSet()
         val addedChildren = payload.children.count { it.id !in allExistingIds }
         var copiedChildren = 0
@@ -615,6 +702,7 @@ class BabyRepository(
                 dao.insertMeasurementsIgnore(payload.measurements)
                 dao.insertNotesIgnore(payload.notes)
                 dao.insertAllergiesIgnore(payload.allergies)
+                dao.insertHealthRecordsIgnore(payload.healthRecords)
                 dao.insertAttachmentsIgnore(payload.attachments)
                 dao.insertBatchesIgnore(payload.importBatches)
                 dao.insertImportItemsIgnore(payload.importItems)
@@ -691,6 +779,12 @@ class BabyRepository(
                 item.copy(id = newId, childId = mapChild(item.childId))
             }
         }
+        val healthRecords = payload.healthRecords.map { item ->
+            if (item.childId !in childMap) item else {
+                val newId = mappedId(RecordTypes.HEALTH_RECORD, item.id, item.childId)
+                item.copy(id = newId, childId = mapChild(item.childId))
+            }
+        }
         val attachments = payload.attachments.map { item ->
             if (item.childId !in childMap) item else {
                 val newId = mappedId("attachment", item.id, item.childId)
@@ -732,6 +826,7 @@ class BabyRepository(
             dao.insertMeasurementsIgnore(measurements)
             dao.insertNotesIgnore(notes)
             dao.insertAllergiesIgnore(allergies)
+            dao.insertHealthRecordsIgnore(healthRecords)
             dao.insertAttachmentsIgnore(attachments)
             dao.insertBatchesIgnore(payload.importBatches)
             dao.insertImportItemsIgnore(importItems)
@@ -772,5 +867,6 @@ class BabyRepository(
     private fun measurementJson(item: MeasurementEntity): String = json.encodeToString(MeasurementEntity.serializer(), item)
     private fun noteJson(note: NoteEntity): String = json.encodeToString(NoteEntity.serializer(), note)
     private fun allergyJson(item: AllergyEntity): String = json.encodeToString(AllergyEntity.serializer(), item)
+    private fun healthRecordJson(item: HealthRecordEntity): String = json.encodeToString(HealthRecordEntity.serializer(), item)
     private fun birthJson(item: BirthEntity): String = json.encodeToString(BirthEntity.serializer(), item)
 }

@@ -137,6 +137,22 @@ interface BabyDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAllergiesIgnore(items: List<AllergyEntity>)
 
+    // health records: immunisations, screening, reviews and milestones
+    @Query("SELECT * FROM health_records WHERE childId = :childId AND deletedAt IS NULL ORDER BY kind ASC, occurredDate DESC, createdAt DESC")
+    fun observeHealthRecords(childId: String): Flow<List<HealthRecordEntity>>
+
+    @Query("SELECT * FROM health_records ORDER BY createdAt ASC")
+    suspend fun allHealthRecords(): List<HealthRecordEntity>
+
+    @Query("SELECT * FROM health_records WHERE id = :id LIMIT 1")
+    suspend fun healthRecord(id: String): HealthRecordEntity?
+
+    @Upsert
+    suspend fun upsertHealthRecord(item: HealthRecordEntity)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertHealthRecordsIgnore(items: List<HealthRecordEntity>)
+
     // attachments (metadata only in this build)
     @Query("SELECT * FROM attachments ORDER BY createdAt ASC")
     suspend fun allAttachments(): List<AttachmentEntity>

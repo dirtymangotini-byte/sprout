@@ -1,6 +1,6 @@
 # privacy
 
-baby book is free and private by default.
+Sprout is free and private by default.
 
 - no account, no sign-in, no ads, no subscription, no analytics and no crash reporting.
 - child records, carers, logs, measurements, notes, allergies and birth details stay on the phone in an encrypted local database (sqlcipher). the database key is generated on the device and held by the android keystore.

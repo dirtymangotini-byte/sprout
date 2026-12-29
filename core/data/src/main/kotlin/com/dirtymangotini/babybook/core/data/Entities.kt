@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey
 import com.dirtymangotini.babybook.core.model.LogType
 import com.dirtymangotini.babybook.core.model.MeasurementType
 import com.dirtymangotini.babybook.core.model.NoteType
+import com.dirtymangotini.babybook.core.model.RecordKind
 import com.dirtymangotini.babybook.core.model.RecordSource
 import com.dirtymangotini.babybook.core.model.Sex
 import kotlinx.serialization.Serializable
@@ -155,6 +156,22 @@ data class AllergyEntity(
 )
 
 @Serializable
+@Entity(tableName = "health_records", indices = [Index("childId"), Index("kind"), Index("deletedAt")])
+data class HealthRecordEntity(
+    @PrimaryKey val id: String,
+    val childId: String,
+    @Embedded val details: RecordDetails = RecordDetails(),
+    val kind: RecordKind,
+    val itemId: String,
+    val itemTitle: String,
+    /** given, done, attended or reached. */
+    val done: Boolean = false,
+    val occurredDate: String? = null,
+    val reason: String = "",
+    val notes: String = "",
+)
+
+@Serializable
 @Entity(tableName = "attachments", indices = [Index("childId"), Index("linkedRecordId"), Index("deletedAt")])
 data class AttachmentEntity(
     @PrimaryKey val id: String,
@@ -206,7 +223,7 @@ data class ChangeEventEntity(
 
 @Serializable
 data class BackupPayload(
-    val formatVersion: Int = 1,
+    val formatVersion: Int = 2,
     val exportedAt: Long,
     val children: List<ChildEntity> = emptyList(),
     val carers: List<CarerEntity> = emptyList(),
@@ -217,13 +234,14 @@ data class BackupPayload(
     val measurements: List<MeasurementEntity> = emptyList(),
     val notes: List<NoteEntity> = emptyList(),
     val allergies: List<AllergyEntity> = emptyList(),
+    val healthRecords: List<HealthRecordEntity> = emptyList(),
     val attachments: List<AttachmentEntity> = emptyList(),
     val importBatches: List<ImportBatchEntity> = emptyList(),
     val importItems: List<ImportItemEntity> = emptyList(),
     val events: List<ChangeEventEntity> = emptyList(),
 ) {
     val recordCount: Int
-        get() = births.size + logs.size + measurements.size + notes.size + allergies.size + attachments.size
+        get() = births.size + logs.size + measurements.size + notes.size + allergies.size + healthRecords.size + attachments.size
 }
 
 enum class BackupImportMode { MERGE, KEEP_BOTH }

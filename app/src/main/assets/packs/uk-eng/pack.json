@@ -92,6 +92,14 @@
       "reviewDate": "2026-12-29"
     },
     {
+      "id": "nhs-baby-development",
+      "title": "baby and toddler development",
+      "publisher": "nhs",
+      "url": "https://www.nhs.uk/baby/babys-development/",
+      "sourceDate": "2026-12-29",
+      "reviewDate": "2026-12-29"
+    },
+    {
       "id": "who-2006",
       "title": "who child growth standards",
       "publisher": "world health organization",
@@ -580,7 +588,168 @@
       }
     }
   ],
-  "milestones": [],
+  "milestones": [
+    {
+      "id": "firsts-0-3-months",
+      "title": {
+        "en": "firsts, 0 to 3 months"
+      },
+      "ageRange": {
+        "minDays": 0,
+        "maxDays": 91,
+        "label": {
+          "en": "0 to 3 months"
+        }
+      },
+      "items": [
+        {
+          "id": "first-smile",
+          "label": {
+            "en": "first smile"
+          }
+        },
+        {
+          "id": "holds-head-up",
+          "label": {
+            "en": "holds head up for a short time"
+          }
+        },
+        {
+          "id": "follows-with-eyes",
+          "label": {
+            "en": "follows you with their eyes"
+          }
+        }
+      ],
+      "disclaimer": {
+        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+      },
+      "sourceIds": [
+        "nhs-baby-development"
+      ],
+      "reviewDate": "2026-12-29"
+    },
+    {
+      "id": "firsts-4-6-months",
+      "title": {
+        "en": "firsts, 4 to 6 months"
+      },
+      "ageRange": {
+        "minDays": 92,
+        "maxDays": 182,
+        "label": {
+          "en": "4 to 6 months"
+        }
+      },
+      "items": [
+        {
+          "id": "laughs",
+          "label": {
+            "en": "laughs out loud"
+          }
+        },
+        {
+          "id": "reaches-for-toys",
+          "label": {
+            "en": "reaches for a toy"
+          }
+        },
+        {
+          "id": "rolls-over",
+          "label": {
+            "en": "rolls over"
+          }
+        }
+      ],
+      "disclaimer": {
+        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+      },
+      "sourceIds": [
+        "nhs-baby-development"
+      ],
+      "reviewDate": "2026-12-29"
+    },
+    {
+      "id": "firsts-7-12-months",
+      "title": {
+        "en": "firsts, 7 to 12 months"
+      },
+      "ageRange": {
+        "minDays": 183,
+        "maxDays": 365,
+        "label": {
+          "en": "7 to 12 months"
+        }
+      },
+      "items": [
+        {
+          "id": "sits-without-support",
+          "label": {
+            "en": "sits without support"
+          }
+        },
+        {
+          "id": "first-tooth",
+          "label": {
+            "en": "first tooth"
+          }
+        },
+        {
+          "id": "first-word",
+          "label": {
+            "en": "first word or babble"
+          }
+        }
+      ],
+      "disclaimer": {
+        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+      },
+      "sourceIds": [
+        "nhs-baby-development"
+      ],
+      "reviewDate": "2026-12-29"
+    },
+    {
+      "id": "firsts-12-24-months",
+      "title": {
+        "en": "firsts, 12 to 24 months"
+      },
+      "ageRange": {
+        "minDays": 366,
+        "maxDays": 730,
+        "label": {
+          "en": "12 to 24 months"
+        }
+      },
+      "items": [
+        {
+          "id": "first-steps",
+          "label": {
+            "en": "first steps"
+          }
+        },
+        {
+          "id": "points-to-ask",
+          "label": {
+            "en": "points to ask for something"
+          }
+        },
+        {
+          "id": "walks-alone",
+          "label": {
+            "en": "walks alone"
+          }
+        }
+      ],
+      "disclaimer": {
+        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+      },
+      "sourceIds": [
+        "nhs-baby-development"
+      ],
+      "reviewDate": "2026-12-29"
+    }
+  ],
   "vitaminD": [
     {
       "id": "vitamin-d-baby",
@@ -674,11 +843,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -691,11 +864,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -708,11 +885,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -725,11 +906,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -742,11 +927,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -759,11 +948,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -776,11 +969,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -793,11 +990,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 0,
@@ -810,11 +1011,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minX": 45.0,
@@ -829,11 +1034,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minX": 45.0,
@@ -848,11 +1057,15 @@
         "sex": "female",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minX": 65.0,
@@ -867,11 +1080,15 @@
         "sex": "male",
         "sourceId": "who-2006",
         "lineSet": [
-          "3",
-          "15",
+          "0.4",
+          "2",
+          "9",
+          "25",
           "50",
-          "85",
-          "97"
+          "75",
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minX": 65.0,
@@ -886,13 +1103,15 @@
         "sex": "female",
         "sourceId": "who-2007",
         "lineSet": [
-          "3",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "97"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 1826,
@@ -905,13 +1124,15 @@
         "sex": "male",
         "sourceId": "who-2007",
         "lineSet": [
-          "3",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "97"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 1826,
@@ -924,13 +1145,15 @@
         "sex": "female",
         "sourceId": "who-2007",
         "lineSet": [
-          "3",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "97"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 1826,
@@ -943,13 +1166,15 @@
         "sex": "male",
         "sourceId": "who-2007",
         "lineSet": [
-          "3",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "97"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 1826,
@@ -962,13 +1187,15 @@
         "sex": "female",
         "sourceId": "who-2007",
         "lineSet": [
-          "3",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "97"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 1826,
@@ -981,13 +1208,15 @@
         "sex": "male",
         "sourceId": "who-2007",
         "lineSet": [
-          "3",
-          "10",
+          "0.4",
+          "2",
+          "9",
           "25",
           "50",
           "75",
-          "90",
-          "97"
+          "91",
+          "98",
+          "99.6"
         ],
         "startsAt50WeeksPma": true,
         "minAgeDays": 1826,

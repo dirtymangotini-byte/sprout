@@ -40,6 +40,7 @@ import com.dirtymangotini.babybook.core.data.BirthEntity
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
 import com.dirtymangotini.babybook.core.design.ScreenTitle
 import com.dirtymangotini.babybook.core.design.SectionTitle
+import com.dirtymangotini.babybook.core.model.RecordKind
 import com.dirtymangotini.babybook.core.packs.PackSource
 import com.dirtymangotini.babybook.core.packs.RegionPack
 import com.dirtymangotini.babybook.core.packs.resolve
@@ -62,6 +63,7 @@ fun RedBookScreen(
     onOpenGrowth: () -> Unit,
     onAddNote: () -> Unit,
     onEditChild: () -> Unit,
+    onOpenRecords: (RecordKind) -> Unit,
 ) {
     val child by viewModel.activeChild.collectAsStateWithLifecycle()
     val pack by viewModel.activePack.collectAsStateWithLifecycle()
@@ -106,10 +108,10 @@ fun RedBookScreen(
             }
             SectionCard(R.string.section_birth, R.string.section_birth_summary) { openSection = SECTION_BIRTH }
             SectionCard(R.string.section_growth, R.string.section_growth_summary) { openSection = SECTION_GROWTH }
-            SectionCard(R.string.section_immunisations, R.string.section_immunisations_summary) { openSection = SECTION_IMMUNISATIONS }
-            SectionCard(R.string.section_screening, R.string.section_screening_summary) { openSection = SECTION_SCREENING }
-            SectionCard(R.string.section_reviews, R.string.section_reviews_summary) { openSection = SECTION_REVIEWS }
-            SectionCard(R.string.section_milestones, R.string.section_milestones_summary) { openSection = SECTION_MILESTONES }
+            SectionCard(R.string.section_immunisations, R.string.section_immunisations_summary) { onOpenRecords(RecordKind.IMMUNISATION) }
+            SectionCard(R.string.section_screening, R.string.section_screening_summary) { onOpenRecords(RecordKind.SCREENING) }
+            SectionCard(R.string.section_reviews, R.string.section_reviews_summary) { onOpenRecords(RecordKind.REVIEW) }
+            SectionCard(R.string.section_milestones, R.string.section_milestones_summary) { onOpenRecords(RecordKind.MILESTONE) }
             SectionCard(R.string.section_health, R.string.section_health_summary) { openSection = SECTION_HEALTH }
             SectionCard(R.string.section_notes, R.string.section_notes_summary) { openSection = SECTION_NOTES }
         } else {

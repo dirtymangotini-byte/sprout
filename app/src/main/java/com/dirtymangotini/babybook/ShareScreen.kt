@@ -95,7 +95,7 @@ fun ShareScreen(
         SectionTitle(stringResource(R.string.share_pdf_title))
         Text(stringResource(R.string.share_pdf_body), style = MaterialTheme.typography.bodyMedium)
         Button(
-            onClick = { pdfLauncher.launch("baby-book-$dateSlug.pdf") },
+            onClick = { pdfLauncher.launch("sprout-$dateSlug.pdf") },
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = MinTouchTarget),
@@ -114,7 +114,7 @@ fun ShareScreen(
             onClick = { allChildren = true },
         )
         Button(
-            onClick = { csvLauncher.launch("baby-book-$dateSlug.csv") },
+            onClick = { csvLauncher.launch("sprout-$dateSlug.csv") },
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = MinTouchTarget),
@@ -162,7 +162,7 @@ fun ShareScreen(
                     else -> null
                 }
                 if (passphraseError == null) {
-                    backupLauncher.launch("baby-book-backup-$dateSlug.babybook")
+                    backupLauncher.launch("sprout-backup-$dateSlug.babybook")
                 }
             },
             modifier = Modifier

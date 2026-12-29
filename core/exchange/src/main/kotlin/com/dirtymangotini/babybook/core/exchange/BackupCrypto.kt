@@ -57,7 +57,7 @@ object BackupCrypto {
         val buffer = ByteBuffer.wrap(container).order(ByteOrder.BIG_ENDIAN)
         val header = container.copyOfRange(0, HEADER_BYTES)
         val magic = ByteArray(4).also { buffer.get(it) }
-        if (!magic.contentEquals(MAGIC)) throw BackupCryptoException("not a baby book backup")
+        if (!magic.contentEquals(MAGIC)) throw BackupCryptoException("not a Sprout backup")
         val version = buffer.get()
         if (version != VERSION) throw BackupCryptoException("unsupported backup version")
         val salt = ByteArray(SALT_BYTES).also { buffer.get(it) }

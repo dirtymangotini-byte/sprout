@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static layout and text scaling checks for baby book.
+"""Static layout and text scaling checks for Sprout.
 
 Checks that every screen can scroll at large text sizes, that headings and the
 active child are present, that layouts use start/end (not left/right), that
@@ -58,6 +58,38 @@ def check_patterns() -> None:
                     fail(f"{rel}:{number}: {bad} breaks right-to-left layouts")
 
 
+def check_growth_and_records() -> None:
+    app = APP_SRC / "com" / "dirtymangotini" / "babybook"
+    chart = app / "GrowthChart.kt"
+    growth = app / "GrowthScreen.kt"
+    records = app / "RecordListScreen.kt"
+    for path in (chart, growth, records):
+        if not path.is_file():
+            fail(f"missing {path.name}")
+    if chart.is_file():
+        text = chart.read_text(encoding="utf-8")
+        if "aspectRatio" not in text:
+            fail("GrowthChart.kt: chart canvas needs aspectRatio so it scales without a fixed height")
+        if "testTag(\"growth_chart_" not in text:
+            fail("GrowthChart.kt: chart canvas needs a stable test tag for tests")
+        if ".clickable(" in text:
+            fail("GrowthChart.kt: use chart tap handling, not clickable, on the canvas")
+    if growth.is_file():
+        text = growth.read_text(encoding="utf-8")
+        for needle in ("GrowthChartCard", "growth_corrected_note", "growth_centile_label", "growth_z_label", "growth_sex_needed"):
+            if needle not in text:
+                fail(f"GrowthScreen.kt is missing {needle}")
+        if ".height(" in text:
+            fail("GrowthScreen.kt: fixed height on a control or container")
+    if records.is_file():
+        text = records.read_text(encoding="utf-8")
+        for needle in ("RecordListContent", "EmptyState(", "ChoiceChip", "Checkbox", "BackButton"):
+            if needle not in text:
+                fail(f"RecordListScreen.kt is missing {needle}")
+        if ".height(" in text:
+            fail("RecordListScreen.kt: fixed height on a control or container")
+
+
 def check_platform_settings() -> None:
     manifest = MANIFEST.read_text(encoding="utf-8")
     if 'android:supportsRtl="true"' not in manifest:
@@ -72,6 +104,7 @@ def check_platform_settings() -> None:
 def main() -> int:
     check_screens()
     check_patterns()
+    check_growth_and_records()
     check_platform_settings()
     if errors:
         print("LAYOUT CHECKS FAILED", file=sys.stderr)

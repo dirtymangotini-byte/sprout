@@ -42,6 +42,26 @@ fun formatNumber(value: BigDecimal, locale: Locale, maxFractionDigits: Int = 1):
 fun formatNumber(value: Number, locale: Locale, maxFractionDigits: Int = 1): String =
     formatNumber(BigDecimal(value.toString()), locale, maxFractionDigits)
 
+fun formatSignedNumber(value: Double, locale: Locale, maxFractionDigits: Int = 2): String {
+    val format = NumberFormat.getNumberInstance(locale)
+    format.minimumFractionDigits = 0
+    format.maximumFractionDigits = maxFractionDigits
+    val text = format.format(value)
+    return if (value > 0.0) "+$text" else text
+}
+
+fun ageAtDateShort(context: android.content.Context, dateOfBirth: String, onDate: String): String? {
+    val dob = runCatching { LocalDate.parse(dateOfBirth) }.getOrNull() ?: return null
+    val date = runCatching { LocalDate.parse(onDate) }.getOrNull() ?: return null
+    val parts = com.dirtymangotini.babybook.core.model.AgeRules.partsBetween(dob, date)
+    val days = com.dirtymangotini.babybook.core.model.AgeRules.ageDays(dob, date)
+    return when {
+        parts.years == 0L && parts.months == 0L -> context.getString(R.string.age_short_days, days.toInt())
+        parts.years == 0L -> context.getString(R.string.age_short_months, parts.months.toInt())
+        else -> context.getString(R.string.age_short_years_months, parts.years.toInt(), parts.months.toInt())
+    }
+}
+
 fun measurementValueText(type: MeasurementType, valueMilli: Long, imperial: Boolean, locale: Locale): String {
     val unit = Units.unitFor(type, imperial)
     val value = Units.displayValue(type, valueMilli, imperial)

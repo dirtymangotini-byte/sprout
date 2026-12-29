@@ -24,7 +24,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         buildConfigField("String", "BUILD_DATE", "\"$buildDate\"")
-        buildConfigField("String", "REPO_URL", "\"https://github.com/dirtymangotini-byte/baby-red-book\"")
+        buildConfigField("String", "REPO_URL", "\"https://github.com/dirtymangotini-byte/sprout\"")
     }
 
     signingConfigs {
@@ -73,6 +73,7 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
     }
 
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/changelog/assets"))
@@ -118,4 +119,13 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.serialization.json)
+    testImplementation(libs.androidx.junit)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
+}
+
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    maxHeapSize = "2g"
+    systemProperty("screenshot.record", providers.gradleProperty("screenshot.record").orElse("false").get())
+    systemProperty("robolectric.graphicsMode", "NATIVE")
 }

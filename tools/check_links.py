@@ -19,7 +19,7 @@ ALLOWED = {403, 405, 429}
 
 
 def check(url: str) -> int | None:
-    request = urllib.request.Request(url, headers={"User-Agent": "baby-book-link-check/1.0", "Accept": "text/html,*/*"})
+    request = urllib.request.Request(url, headers={"User-Agent": "sprout-link-check/1.0", "Accept": "text/html,*/*"})
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             return response.status if response.status >= 400 else None

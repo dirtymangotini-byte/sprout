@@ -1,14 +1,28 @@
 # changelog
 
-all notable changes to baby book are listed here. the format follows keep a changelog.
+all notable changes to Sprout are listed here. the format follows keep a changelog.
 
 ## [Unreleased]
+
+### Changed
+
+- renamed the app and repository to Sprout. the application id stays `com.dirtymangotini.babybook`, so existing installs keep their data.
+- region pack chart lines now use the nine standard centiles: 0.4th, 2nd, 9th, 25th, 50th, 75th, 91st, 98th and 99.6th.
+
+### Added
+
+- growth charts drawn from bundled WHO 2006, WHO 2007 and CDC 2000 LMS data for weight, length/height and head size. nine labelled centile lines with line styles, child dots joined by a line, tap a dot for value, date, centile and z-score, corrected age notes for preterm children, and the switch note at 5 years (uk-eng) or 2 years (usa).
+- centile and z-score columns in the growth table, calculated from the region pack data.
+- add, edit and undoable delete for immunisations, screening, reviews and milestones. immunisations record the date given or a not given reason. milestones tick and record the age reached.
+- seed milestone groups in both region packs, with sources and a parent-note disclaimer.
+- compose UI tests and screenshot tests for the growth charts and record screens.
+- expanded accessibility and layout checks for charts and record screens.
 
 ## [0.1.0] - 2026-12-29
 
 ### Added
 
-- first build of baby book: a private, offline red book companion for android.
+- first build of Sprout: a private, offline red book companion for android.
 - multi-child onboarding with region choice for england (uk) and the united states.
 - quick logs for wet and dirty nappies, breast feeds, bottle feeds, sleep, growth, medicine and notes.
 - red book sections for birth details, growth, immunisations, screening, reviews, milestones, health and allergies, and notes.

@@ -1,4 +1,4 @@
-name: ci and release
+name: sprout ci and release
 
 on:
   push:
@@ -95,15 +95,15 @@ jobs:
           set -euo pipefail
           NAME="${{ steps.version.outputs.name }}"
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk "dist/baby-book-$NAME.apk"
-          (cd dist && sha256sum "baby-book-$NAME.apk" > "baby-book-$NAME.apk.sha256")
+          cp app/build/outputs/apk/release/app-release.apk "dist/sprout-$NAME.apk"
+          (cd dist && sha256sum "sprout-$NAME.apk" > "sprout-$NAME.apk.sha256")
           ls -l dist
 
       - name: upload apk for pull requests or failed builds
         if: failure() || github.event_name != 'push' || github.ref != 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
-          name: baby-book-apk
+          name: sprout-apk
           path: dist/*
           if-no-files-found: ignore
 
@@ -122,13 +122,13 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "release $TAG [skip ci]"
           fi
-          git tag -a "$TAG" -m "baby book $TAG"
+          git tag -a "$TAG" -m "sprout $TAG"
           git push origin "HEAD:main"
           git push origin "$TAG"
-          gh release create "$TAG" dist/* --title "baby book $TAG" --notes-file release-notes.md
+          gh release create "$TAG" dist/* --title "sprout $TAG" --notes-file release-notes.md
           if gh release view android-latest >/dev/null 2>&1; then
             gh release delete android-latest --yes --cleanup-tag
           fi
-          gh release create android-latest dist/* --prerelease --title "android latest" \
+          gh release create android-latest dist/* --prerelease --title "sprout android latest" \
             --notes "rolling prerelease of the newest green main build. current version: $TAG (versionCode $CODE)." \
             --target "$(git rev-parse HEAD)"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static accessibility and localisation checks for baby book.
+"""Static accessibility and localisation checks for Sprout.
 
 These checks do not replace testing with TalkBack and large fonts on a device.
 They catch the common mistakes that are easy to make in a pull request:
@@ -80,6 +80,51 @@ def read_strings(path: Path) -> dict[str, str]:
     return result
 
 
+def check_charts_and_records() -> None:
+    chart_required = [
+        "chart_measure_weight", "chart_measure_length_height", "chart_measure_head",
+        "chart_source_who2006", "chart_source_who2007", "chart_source_cdc2000",
+        "chart_line_0_4", "chart_line_2", "chart_line_9", "chart_line_25", "chart_line_50",
+        "chart_line_75", "chart_line_91", "chart_line_98", "chart_line_99_6",
+        "growth_centile_label", "growth_z_label", "growth_corrected_note", "growth_switch_note",
+        "growth_chart_description", "growth_chart_selected",
+        "record_add_immunisation", "record_add_screening", "record_add_review", "record_add_milestone",
+        "record_save", "record_edit_desc", "record_delete_desc", "record_reason_line",
+        "record_empty_immunisations", "record_empty_screening", "record_empty_reviews", "record_empty_milestones",
+        "error_record_item_required", "error_record_date_required", "error_record_reason_required",
+    ]
+    for locale in ["values"] + EXPECTED_LOCALES:
+        path = RES / locale / "strings.xml"
+        if not path.is_file():
+            continue
+        values = read_strings(path)
+        for key in chart_required:
+            if key not in values or not values[key].strip():
+                fail(f"{locale}: missing chart or record string {key}")
+    growth_chart = APP_SRC / "com" / "dirtymangotini" / "babybook" / "GrowthChart.kt"
+    if not growth_chart.is_file():
+        fail("missing GrowthChart.kt")
+    else:
+        text = growth_chart.read_text(encoding="utf-8")
+        for match in re.finditer(r"\bCanvas\(", text):
+            window = text[match.start(): match.start() + 900]
+            if "contentDescription" not in window or ".semantics" not in window:
+                fail("GrowthChart.kt: chart Canvas needs semantics with a content description")
+            if "detectTapGestures" not in window:
+                fail("GrowthChart.kt: chart Canvas needs tap handling for measurement dots")
+        for needle in ("centileLineLabelRes", "growth_centile_label", "growth_z_label", "growth_switch_note"):
+            if needle not in text and needle not in (APP_SRC / "com" / "dirtymangotini" / "babybook" / "ChartData.kt").read_text(encoding="utf-8"):
+                fail(f"chart code is missing {needle}")
+    record_screen = APP_SRC / "com" / "dirtymangotini" / "babybook" / "RecordListScreen.kt"
+    if not record_screen.is_file():
+        fail("missing RecordListScreen.kt")
+    else:
+        text = record_screen.read_text(encoding="utf-8")
+        for needle in ("record_edit_desc", "record_delete_desc", "record_save", "record_reason_line", "ChoiceChip", "Checkbox"):
+            if needle not in text:
+                fail(f"RecordListScreen.kt is missing {needle}")
+
+
 def check_strings() -> None:
     base_file = RES / "values" / "strings.xml"
     if not base_file.is_file():
@@ -120,6 +165,7 @@ def main() -> int:
     check_hardcoded_text()
     check_icons()
     check_touch_targets()
+    check_charts_and_records()
     check_strings()
     if errors:
         print("ACCESSIBILITY CHECKS FAILED", file=sys.stderr)
