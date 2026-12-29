@@ -4,6 +4,8 @@ all notable changes to Sprout are listed here. the format follows keep a changel
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-29
+
 ### Changed
 
 - renamed the app and repository to Sprout. the application id stays `com.dirtymangotini.babybook`, so existing installs keep their data.
