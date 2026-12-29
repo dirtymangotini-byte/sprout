@@ -151,10 +151,20 @@ def tap_tab(i):
 
 
 def install_and_launch(apk):
-    adb("install", "-r", "-g", apk)
+    out = adb("install", "-r", "-g", apk, timeout=120)
+    log(f"install output: {out.strip()}")
     adb("shell", "pm", "clear", PKG)
-    adb("shell", "am", "start", "-n", MAIN_ACTIVITY)
-    time.sleep(6)
+    out = adb("shell", "am", "start", "-n", MAIN_ACTIVITY)
+    log(f"am start output: {out.strip()}")
+    time.sleep(10)
+    # verify foreground
+    cur = adb("shell", "dumpsys", "activity", "activities")
+    if PKG not in cur:
+        log("APP NOT IN FOREGROUND after launch; dumping logcat")
+        lc = adb("logcat", "-d", "-t", "120", timeout=40)
+        log(lc[-4000:])
+    else:
+        log("app appears in foreground activity list")
 
 
 def talkback_check():
