@@ -1,0 +1,29 @@
+package com.dirtymangotini.babybook
+
+import android.app.Application
+import android.content.Context
+import com.dirtymangotini.babybook.core.data.AppDatabase
+import com.dirtymangotini.babybook.core.data.BabyRepository
+import com.dirtymangotini.babybook.core.data.DatabaseKeyProvider
+import com.dirtymangotini.babybook.core.data.SettingsStore
+import com.dirtymangotini.babybook.core.data.UpdateChecker
+
+class AppContainer(context: Context) {
+    private val appContext = context.applicationContext
+    private val databaseKey = DatabaseKeyProvider(appContext)
+    val settings = SettingsStore(appContext)
+    val repository: BabyRepository by lazy {
+        BabyRepository(appContext, AppDatabase.open(appContext, databaseKey.getOrCreateKey()), settings)
+    }
+    val updateChecker = UpdateChecker()
+}
+
+class BabyBookApp : Application() {
+    lateinit var container: AppContainer
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        container = AppContainer(this)
+    }
+}
