@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: checkout
         uses: actions/checkout@v4
@@ -78,6 +78,51 @@ jobs:
             -PappVersionCode=${{ steps.version.outputs.code }} \
             -PbuildDate=$(date -u +%F)
 
+      - name: build debug apk for emulator screenshots
+        run: |
+          set -euo pipefail
+          ./gradlew assembleDebug --console=plain \
+            -PappVersionName=${{ steps.version.outputs.name }} \
+            -PappVersionCode=${{ steps.version.outputs.code }} \
+            -PbuildDate=$(date -u +%F)
+
+      - name: collect debug apk
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -n 1)
+          test -n "$APK"
+          cp "$APK" "out/sprout-debug.apk"
+          ls -l out
+
+      - name: Enable KVM for the Android emulator
+        run: |
+          ls -l /dev/kvm || true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: emulator screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 2048M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -camera-back none
+          disable-animations: true
+          script: python3 scripts/ci-screenshot-journey.py out/sprout-debug.apk
+
+      - name: Upload emulator screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprout-emulator-screenshots
+          path: out/screenshots
+          if-no-files-found: warn
+
       - name: build release apk
         run: |
           set -euo pipefail
@@ -97,6 +142,9 @@ jobs:
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk "dist/sprout-$NAME.apk"
           (cd dist && sha256sum "sprout-$NAME.apk" > "sprout-$NAME.apk.sha256")
+          if [ -d out/screenshots ]; then
+            (cd out && zip -r ../dist/screenshots.zip screenshots)
+          fi
           ls -l dist
 
       - name: upload apk for pull requests or failed builds
@@ -106,6 +154,20 @@ jobs:
           name: sprout-apk
           path: dist/*
           if-no-files-found: ignore
+
+      - name: Update docs screenshots
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          python3 tools/shrink_screenshots.py out/screenshots docs/screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: update screenshots [skip ci]"
+            git push origin HEAD:main
+          fi
 
       - name: publish release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -125,7 +187,7 @@ jobs:
           git tag -a "$TAG" -m "sprout $TAG"
           git push origin "HEAD:main"
           git push origin "$TAG"
-          gh release create "$TAG" dist/* --title "sprout $TAG" --notes-file release-notes.md
+          gh release create "$TAG" dist/* --title "sprout $TAG" --title "sprout $TAG" --notes-file release-notes.md
           if gh release view android-latest >/dev/null 2>&1; then
             gh release delete android-latest --yes --cleanup-tag
           fi
