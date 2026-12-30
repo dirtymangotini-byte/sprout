@@ -57,7 +57,26 @@ jobs:
       - name: record screenshot goldens and run unit tests
         run: |
           set -euo pipefail
-          ./gradlew testDebugUnitTest -Pscreenshot.record=true --console=plain
+          ./gradlew testDebugUnitTest -Pscreenshot.record=true --console=plain 2>&1 | tee gradle-refresh.log
+
+      - name: report failure
+        if: failure()
+        run: |
+          mkdir -p .debug
+          {
+            echo "=== gradle tail ==="
+            tail -120 gradle-refresh.log 2>/dev/null || true
+            echo "=== test failures ==="
+            grep -H -A8 "<failure" app/build/test-results/testDebugUnitTest/*.xml 2>/dev/null | head -200 || true
+            echo "=== untracked/status ==="
+            git status --short | head -40 || true
+          } > .debug/failure.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .debug/failure.txt
+          git commit -m "chore: record ui refresh failure" || true
+          git pull --rebase origin main || true
+          git push origin HEAD:main || true
 
       - name: commit refreshed files
         run: |
