@@ -4,6 +4,8 @@ All notable changes to Sprout are listed here. The format follows Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.23] - 2026-12-30
+
 ### Changed
 
 - Every label, heading, button and message is now in sentence case in all eight languages, and region pack content follows the same rule.
