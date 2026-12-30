@@ -246,6 +246,7 @@ def main():
         sys.exit(1)
     wait_text("add child", 25)
     screenshot("01_onboarding.png")
+    save_ui("ui_01_onboarding")
 
     root = dump_ui()
     edits = find_nodes(root, cls="EditText")
@@ -275,9 +276,11 @@ def main():
 
     tap_text("add child")
     time.sleep(5)
+    save_ui("ui_01b_after_submit")
 
     wait_text("add", 20)
     screenshot("02_today.png")
+    save_ui("ui_02_today")
 
     tap_text("wet", contains=True)
     time.sleep(2)
