@@ -497,6 +497,10 @@ def main():
     time.sleep(6)
     global RTL
     RTL = True
+    # language switch recreates the activity on the start destination (today);
+    # navigate to settings for the RTL settings screenshot
+    tap_tab(3)
+    time.sleep(2)
     screenshot("08_rtl_settings.png")
     tap_tab(0)
     time.sleep(2)
