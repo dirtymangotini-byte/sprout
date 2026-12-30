@@ -1,0 +1,70 @@
+name: ui refresh
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: set up jdk 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: prepare android sdk
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          SDKMGR="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMGR" ]; then
+            yes | "$SDKMGR" --licenses > /dev/null || true
+            "$SDKMGR" "platforms;android-35" "build-tools;35.0.0" "platform-tools" > /dev/null
+          fi
+          ls "$SDK/platforms" | tail -3
+          ls "$SDK/build-tools" | tail -3
+
+      - name: set up gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: unpack refresh payload
+        run: |
+          set -euo pipefail
+          cat .ui-refresh/payload.part1.b64 .ui-refresh/payload.part2.b64 .ui-refresh/payload.part3.b64 | base64 -d | tar -xzf -
+          rm -rf app/src/main/res/values-night
+          rm -f tmp-test-small.txt
+
+      - name: apply copy and code refresh
+        run: |
+          set -euo pipefail
+          git apply scripts/ui-code.patch
+          python3 scripts/refresh_copy.py
+          python3 tools/check_accessibility.py
+          python3 tools/check_layouts.py
+
+      - name: record screenshot goldens and run unit tests
+        run: |
+          set -euo pipefail
+          ./gradlew testDebugUnitTest -Pscreenshot.record=true --console=plain
+
+      - name: commit refreshed files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A app/src/main/res app/src/main/assets app/src/test/screenshots
+          git commit -m "chore: apply sentence case, warm theme copy and refreshed screenshot goldens"
+          git pull --rebase origin main
+          git push origin HEAD:main
