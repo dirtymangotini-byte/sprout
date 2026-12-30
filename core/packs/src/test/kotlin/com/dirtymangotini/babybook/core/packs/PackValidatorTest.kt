@@ -14,14 +14,14 @@ class PackValidatorTest {
         immunisations: List<ScheduleItem> = listOf(review("8-weeks", AgeRange(56, 56), listOf("who-2006"), "2026-12-29")),
     ) = RegionPack(
         id = "test-pack",
-        name = mapOf("en" to "Test pack"),
+        name = mapOf("en" to "Test pack", "en-US" to "Test pack", "es" to "Test pack", "fr" to "Test pack", "de" to "Test pack", "pl" to "Test pack", "ur" to "Test pack", "ar" to "Test pack"),
         version = "2026.12",
         effectiveFrom = "2026-12-29",
         labels = PackLabels(
-            nappy = mapOf("en" to "nappy"),
-            centile = mapOf("en" to "centile"),
-            healthProfessional = mapOf("en" to "health visitor"),
-            recordBook = mapOf("en" to "red book"),
+            nappy = mapOf("en" to "nappy", "en-US" to "nappy", "es" to "nappy", "fr" to "nappy", "de" to "nappy", "pl" to "nappy", "ur" to "nappy", "ar" to "nappy"),
+            centile = mapOf("en" to "centile", "en-US" to "centile", "es" to "centile", "fr" to "centile", "de" to "centile", "pl" to "centile", "ur" to "centile", "ar" to "centile"),
+            healthProfessional = mapOf("en" to "health visitor", "en-US" to "health visitor", "es" to "health visitor", "fr" to "health visitor", "de" to "health visitor", "pl" to "health visitor", "ur" to "health visitor", "ar" to "health visitor"),
+            recordBook = mapOf("en" to "red book", "en-US" to "red book", "es" to "red book", "fr" to "red book", "de" to "red book", "pl" to "red book", "ur" to "red book", "ar" to "red book"),
         ),
         sources = listOf(
             PackSource(sourceId, "Source", "Publisher", sourceUrl, "2026-12-29", "2026-12-29"),
@@ -41,16 +41,16 @@ class PackValidatorTest {
                     lineSet = listOf("3", "15", "50", "85", "97"),
                 ),
             ),
-            notice = mapOf("en" to "test notice"),
-            banner = mapOf("en" to "test banner"),
+            notice = mapOf("en" to "test notice", "en-US" to "test notice", "es" to "test notice", "fr" to "test notice", "de" to "test notice", "pl" to "test notice", "ur" to "test notice", "ar" to "test notice"),
+            banner = mapOf("en" to "test banner", "en-US" to "test banner", "es" to "test banner", "fr" to "test banner", "de" to "test banner", "pl" to "test banner", "ur" to "test banner", "ar" to "test banner"),
         ),
-        emergency = EmergencyInfo("999", mapOf("en" to "Call for an emergency"), "https://example.org/help"),
-        export = ExportInfo("a4", mapOf("en" to "Summary"), mapOf("en" to "Parent-held summary")),
+        emergency = EmergencyInfo("999", mapOf("en" to "Call for an emergency", "en-US" to "Call for an emergency", "es" to "Call for an emergency", "fr" to "Call for an emergency", "de" to "Call for an emergency", "pl" to "Call for an emergency", "ur" to "Call for an emergency", "ar" to "Call for an emergency"), "https://example.org/help"),
+        export = ExportInfo("a4", mapOf("en" to "Summary", "en-US" to "Summary", "es" to "Summary", "fr" to "Summary", "de" to "Summary", "pl" to "Summary", "ur" to "Summary", "ar" to "Summary"), mapOf("en" to "Parent-held summary", "en-US" to "Parent-held summary", "es" to "Parent-held summary", "fr" to "Parent-held summary", "de" to "Parent-held summary", "pl" to "Parent-held summary", "ur" to "Parent-held summary", "ar" to "Parent-held summary")),
     )
 
     private fun review(id: String, age: AgeRange?, sources: List<String>, date: String) = ScheduleItem(
         id = id,
-        title = mapOf("en" to "Item $id"),
+        title = mapOf("en" to "Item $id", "en-US" to "Item $id", "es" to "Item $id", "fr" to "Item $id", "de" to "Item $id", "pl" to "Item $id", "ur" to "Item $id", "ar" to "Item $id"),
         ageRange = age,
         sourceIds = sources,
         reviewDate = date,
@@ -86,7 +86,7 @@ class PackValidatorTest {
     @Test
     fun duplicateIdsFail() {
         val duplicate = review("same", AgeRange(1, 2), listOf("who-2006"), "2026-12-29")
-        val errors = PackValidator.validate(pack(reviews = listOf(duplicate, duplicate.copy(title = mapOf("en" to "Other")))))
+        val errors = PackValidator.validate(pack(reviews = listOf(duplicate, duplicate.copy(title = mapOf("en" to "Other", "en-US" to "Other", "es" to "Other", "fr" to "Other", "de" to "Other", "pl" to "Other", "ur" to "Other", "ar" to "Other")))))
         assertTrue(errors.any { it.contains("duplicate") })
     }
 
