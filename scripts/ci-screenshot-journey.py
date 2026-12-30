@@ -335,6 +335,31 @@ def install_and_launch(apk):
     return True
 
 
+def relaunch():
+    adb("shell", "input", "keyevent", "3")
+    time.sleep(1)
+    adb("shell", "am", "force-stop", PKG)
+    time.sleep(2)
+    for attempt in range(3):
+        log(f"relaunch attempt {attempt+1}")
+        out = adb("shell", "am", "start", "-W", "-n", MAIN_ACTIVITY, timeout=30)
+        log(f"am start -W output: {out.strip()}")
+        time.sleep(8)
+        cur = adb("shell", "dumpsys", "activity", "activities")
+        if PKG in cur:
+            log("relaunch: app in foreground")
+            return True
+        out = adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1", timeout=30)
+        log(f"monkey output: {out.strip()}")
+        time.sleep(8)
+        cur = adb("shell", "dumpsys", "activity", "activities")
+        if PKG in cur:
+            log("relaunch: app in foreground after monkey")
+            return True
+    log("relaunch: FAILED to bring app to foreground")
+    return False
+
+
 def talkback_check():
     root = dump_ui()
     if root is None:
@@ -473,36 +498,47 @@ def main():
     # 6. 200% text scale (English)
     adb("shell", "settings", "put", "system", "font_scale", "2.0")
     time.sleep(1)
-    adb("shell", "am", "force-stop", PKG)
-    time.sleep(2)
-    adb("shell", "am", "start", "-n", MAIN_ACTIVITY)
-    time.sleep(6)
-    wait_text("add", 20)
+    if not relaunch():
+        log("aborting: relaunch failed at 2x scale")
+        sys.exit(1)
+    time.sleep(4)
+    save_ui("ui_11_large_text_today")
     screenshot("11_large_text_today.png")
     tap_tab(2)
-    time.sleep(2)
+    time.sleep(3)
+    save_ui("ui_12_large_text_growth")
     screenshot("12_large_text_growth.png")
 
     # 7. RTL via in-app Arabic language switch
     adb("shell", "settings", "put", "system", "font_scale", "1.0")
     time.sleep(1)
-    adb("shell", "am", "force-stop", PKG)
-    time.sleep(2)
-    adb("shell", "am", "start", "-n", MAIN_ACTIVITY)
-    time.sleep(8)
+    if not relaunch():
+        log("aborting: relaunch failed before RTL")
+        sys.exit(1)
+    time.sleep(4)
     # ensure we are on settings
     tap_tab(3)
     time.sleep(2)
-    # scroll just enough to reveal the Arabic option
+    wait_text("settings", 15)
+    save_ui("ui_rtl_settings_before_switch")
+    # scroll to reveal the Arabic option
     w, h = screen_size()
-    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.7)), str(w // 2), str(int(h * 0.3)), "500")
-    time.sleep(2)
+    for _ in range(2):
+        adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.7)), str(w // 2), str(int(h * 0.3)), "500")
+        time.sleep(1.5)
     save_ui("ui_before_arabic")
-    tap_clickable_for_text("العربية")
-    time.sleep(8)
+    ok = tap_clickable_for_text("العربية")
+    log(f"tap Arabic result: {ok}")
+    time.sleep(10)
     global RTL
     RTL = True
     # language switch recreates activity on start destination (today)
+    # verify foreground
+    cur = adb("shell", "dumpsys", "activity", "activities")
+    if PKG not in cur:
+        log("app not foreground after language switch; relaunching")
+        relaunch()
+        time.sleep(4)
     tap_tab(3)
     time.sleep(2)
     save_ui("ui_rtl_settings")
