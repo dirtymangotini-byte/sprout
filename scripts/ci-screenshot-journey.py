@@ -386,8 +386,9 @@ def main():
         tap_node(edits[2]); time.sleep(0.5)
         input_text("Child")
 
-    # date of birth: tap the clickable field button (first 'not set' value)
-    tap_clickable_for_text("not set", contains=False)
+    # date of birth: tap the clickable field button (second 'not set' value;
+    # the first 'not set' is the sex 'not specified' chip)
+    tap_clickable_for_text("not set", contains=False, index=1)
     time.sleep(2)
     save_ui("ui_dob_open")
     # select day 15
