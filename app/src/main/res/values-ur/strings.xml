@@ -477,4 +477,6 @@
     <string name="settings_about_summary">رازداری، ذرائع اور ورژن</string>
     <string name="today_quick_title">فوری اندراج</string>
     <string name="today_quick_growth">نمو کا چارٹ</string>
+    <string name="action_more_info">مزید معلومات</string>
+    <string name="action_hide_info">معلومات چھپائیں</string>
 </resources>

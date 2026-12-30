@@ -50,7 +50,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         ScreenTitle(stringResource(R.string.onboarding_title))
-        Text(stringResource(R.string.onboarding_intro), style = MaterialTheme.typography.bodyLarge)
+        InfoToggle(text = stringResource(R.string.onboarding_intro))
         InfoBanner(stringResource(R.string.privacy_short))
         ChildEditor(
             viewModel = viewModel,
@@ -59,11 +59,6 @@ fun OnboardingScreen(viewModel: MainViewModel) {
             onDone = {},
         )
         RestoreBackupButton(viewModel)
-        Text(
-            text = stringResource(R.string.disclaimer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
@@ -271,10 +266,11 @@ private fun ChildEditor(
 
         SettingSwitchRow(
             title = stringResource(R.string.track_to_18),
-            summary = stringResource(R.string.track_to_18_summary),
+            summary = null,
             checked = trackTo18,
             onCheckedChange = { trackTo18 = it },
         )
+        InfoToggle(text = stringResource(R.string.track_to_18_summary))
 
         errorRes?.let { error ->
             Text(

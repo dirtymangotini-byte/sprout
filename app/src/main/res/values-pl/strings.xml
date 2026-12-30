@@ -477,4 +477,6 @@
     <string name="settings_about_summary">Prywatność, źródła i wersja</string>
     <string name="today_quick_title">Szybki wpis</string>
     <string name="today_quick_growth">Wykres wzrostu</string>
+    <string name="action_more_info">Więcej informacji</string>
+    <string name="action_hide_info">Ukryj informacje</string>
 </resources>

@@ -477,4 +477,6 @@
     <string name="settings_about_summary">الخصوصية والمصادر والإصدار</string>
     <string name="today_quick_title">تسجيل سريع</string>
     <string name="today_quick_growth">مخطط النمو</string>
+    <string name="action_more_info">مزيد من المعلومات</string>
+    <string name="action_hide_info">إخفاء المعلومات</string>
 </resources>

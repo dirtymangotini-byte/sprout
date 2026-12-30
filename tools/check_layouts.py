@@ -34,7 +34,7 @@ def check_screens() -> None:
         text = path.read_text(encoding="utf-8")
         if "verticalScroll" not in text and "LazyColumn" not in text:
             fail(f"{rel}: screen needs verticalScroll or LazyColumn so 200% text can be reached")
-        if "ScreenTitle(" not in text:
+        if "ScreenTitle(" not in text and "ScreenHeader(" not in text:
             fail(f"{rel}: screen needs a ScreenTitle heading")
         onboarding = "Onboarding" in path.name
         if not onboarding and "ActiveChildBar(" not in text and "ActiveChildHeader(" not in text:
@@ -83,9 +83,11 @@ def check_growth_and_records() -> None:
             fail("GrowthScreen.kt: fixed height on a control or container")
     if records.is_file():
         text = records.read_text(encoding="utf-8")
-        for needle in ("RecordListContent", "EmptyState(", "ChoiceChip", "Checkbox", "BackButton"):
+        for needle in ("RecordListContent", "EmptyState(", "ChoiceChip", "Checkbox"):
             if needle not in text:
                 fail(f"RecordListScreen.kt is missing {needle}")
+        if "BackButton" not in text and "ScreenBackBar(" not in text:
+            fail("RecordListScreen.kt is missing BackButton")
         if ".height(" in text:
             fail("RecordListScreen.kt: fixed height on a control or container")
 

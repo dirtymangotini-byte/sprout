@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Face
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.NewReleases
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Scale
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.filled.SystemUpdate
@@ -48,7 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
 import com.dirtymangotini.babybook.core.design.ScreenTitle
-import com.dirtymangotini.babybook.core.design.SectionTitle
+import com.dirtymangotini.babybook.core.design.SectionHeader
 import com.dirtymangotini.babybook.core.design.SettingsRow
 import com.dirtymangotini.babybook.core.design.SettingSwitchRow
 import com.dirtymangotini.babybook.core.design.SproutCard
@@ -95,10 +97,11 @@ fun SettingsScreen(
             .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 120.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        ActiveChildBar(viewModel)
-        ScreenTitle(stringResource(R.string.settings_title))
+        ScreenHeader(title = stringResource(R.string.settings_title)) {
+            ActiveChildBar(viewModel)
+        }
 
-        SectionTitle(stringResource(R.string.settings_group_child))
+        SectionHeader(stringResource(R.string.settings_group_child), Icons.Filled.Face, 0)
         SettingsRow(
             title = childDisplayName(active),
             subtitle = stringResource(R.string.settings_region_value, region),
@@ -107,7 +110,7 @@ fun SettingsScreen(
             tone = 0,
         )
 
-        SectionTitle(stringResource(R.string.settings_group_app))
+        SectionHeader(stringResource(R.string.settings_group_app), Icons.Filled.Settings, 1)
         SettingsRow(
             title = stringResource(R.string.language),
             subtitle = selectedLanguageLabel(langTag),
@@ -124,23 +127,23 @@ fun SettingsScreen(
         )
         SettingsRow(
             title = stringResource(R.string.settings_update_section),
-            subtitle = stringResource(R.string.settings_updates_summary),
+            subtitle = null,
             icon = Icons.Filled.SystemUpdate,
             onClick = { onOpenGroup(GROUP_UPDATES) },
             tone = 0,
         )
 
-        SectionTitle(stringResource(R.string.settings_group_data))
+        SectionHeader(stringResource(R.string.settings_group_data), Icons.Filled.FolderOpen, 2)
         SettingsRow(
             title = stringResource(R.string.share_title),
-            subtitle = stringResource(R.string.settings_data_summary),
+            subtitle = null,
             icon = Icons.Filled.Share,
             onClick = { onOpenGroup(GROUP_DATA) },
             tone = 1,
         )
         SettingsRow(
             title = stringResource(R.string.settings_about_section),
-            subtitle = stringResource(R.string.settings_about_summary),
+            subtitle = null,
             icon = Icons.Filled.Info,
             onClick = { onOpenGroup(GROUP_ABOUT) },
             tone = 2,
@@ -178,8 +181,9 @@ fun SettingsGroupScreen(
             .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 120.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        ActiveChildBar(viewModel)
-        BackButton(onClick = onBack)
+        ScreenBackBar(onBack = onBack) {
+            ActiveChildBar(viewModel)
+        }
         ScreenTitle(stringResource(titleRes))
         when (group) {
             GROUP_CHILD -> SettingsChildGroup(viewModel, active, onEditChild, onAddChild)
@@ -210,23 +214,24 @@ private fun SettingsChildGroup(
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+    SectionHeader(stringResource(R.string.settings_group_child), Icons.Filled.Face, 0)
     SettingsRow(
         title = stringResource(R.string.edit_child),
-        subtitle = stringResource(R.string.region),
+        subtitle = null,
         icon = Icons.Filled.Edit,
         onClick = onEditChild,
         tone = 0,
     )
     SettingsRow(
         title = stringResource(R.string.settings_add_child),
-        subtitle = stringResource(R.string.add_child),
+        subtitle = null,
         icon = Icons.Filled.PersonAdd,
         onClick = onAddChild,
         tone = 1,
     )
     SettingsRow(
         title = stringResource(R.string.settings_delete_child),
-        subtitle = stringResource(R.string.child_delete_confirm),
+        subtitle = null,
         icon = Icons.Filled.Delete,
         onClick = { confirmDelete = true },
         destructive = true,
@@ -250,11 +255,7 @@ private fun SettingsLanguageGroup() {
     val locale = LocalConfiguration.current.locales[0]
     val langTag = locale.toLanguageTag()
     val selectedTag = selectedLanguageTag(langTag)
-    Text(
-        text = stringResource(R.string.language_summary),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+    InfoToggle(text = stringResource(R.string.language_summary))
     SproutCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(vertical = 4.dp)) {
             AppLanguages.forEach { language ->
@@ -298,17 +299,18 @@ private fun SettingsUpdatesGroup(viewModel: MainViewModel, onOpenWhatsNew: () ->
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
             SettingSwitchRow(
                 title = stringResource(R.string.update_check),
-                summary = stringResource(R.string.update_check_summary),
+                summary = null,
                 checked = settings.updateCheckEnabled,
                 onCheckedChange = { viewModel.setUpdateCheckEnabled(it) },
                 icon = Icons.Filled.SystemUpdate,
             )
         }
     }
+    InfoToggle(text = stringResource(R.string.update_check_summary))
     UpdateSettingsCard(viewModel)
     SettingsRow(
         title = stringResource(R.string.settings_changelog),
-        subtitle = stringResource(R.string.whats_new),
+        subtitle = null,
         icon = Icons.Filled.NewReleases,
         onClick = onOpenWhatsNew,
         tone = 2,
@@ -319,14 +321,14 @@ private fun SettingsUpdatesGroup(viewModel: MainViewModel, onOpenWhatsNew: () ->
 private fun SettingsDataGroup(onOpenShare: () -> Unit, onOpenCsv: () -> Unit) {
     SettingsRow(
         title = stringResource(R.string.share_title),
-        subtitle = stringResource(R.string.settings_data_summary),
+        subtitle = null,
         icon = Icons.Filled.Share,
         onClick = onOpenShare,
         tone = 1,
     )
     SettingsRow(
         title = stringResource(R.string.csv_title),
-        subtitle = stringResource(R.string.share_csv_import_open),
+        subtitle = null,
         icon = Icons.Filled.UploadFile,
         onClick = onOpenCsv,
         tone = 2,
@@ -340,47 +342,45 @@ private fun SettingsAboutGroup(viewModel: MainViewModel) {
     val langTag = locale.toLanguageTag()
     val uriHandler = LocalUriHandler.current
 
-    Text(
-        text = stringResource(R.string.privacy_body),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurface,
-    )
-    Text(
-        text = stringResource(R.string.about_disclaimer),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurface,
-    )
-    Text(
-        text = stringResource(R.string.disclaimer),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    SettingsRow(
-        title = stringResource(R.string.repo_link),
-        subtitle = stringResource(R.string.pack_review_source_hint),
-        icon = Icons.Filled.OpenInBrowser,
-        onClick = { runCatching { uriHandler.openUri(BuildConfig.REPO_URL) } },
-        tone = 0,
-    )
-    Text(
-        text = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Text(
-        text = stringResource(R.string.settings_build_date, BuildConfig.BUILD_DATE, locale),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    if (packs.isNotEmpty()) {
-        Text(
-            text = stringResource(
-                R.string.settings_packs,
-                packs.values.joinToString(", ") { "${it.name.resolve(langTag).ifBlank { it.id }} ${it.version}" },
-            ),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    val aboutInfo = buildList {
+        add(stringResource(R.string.privacy_body))
+        add(stringResource(R.string.about_disclaimer))
+        add(stringResource(R.string.disclaimer))
+        if (packs.isNotEmpty()) {
+            add(
+                stringResource(
+                    R.string.settings_packs,
+                    packs.values.joinToString(", ") { "${it.name.resolve(langTag).ifBlank { it.id }} ${it.version}" },
+                ),
+            )
+        }
+    }.joinToString("\n\n")
+    SproutCard(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            InfoToggle(text = aboutInfo)
+            SettingsRow(
+                title = stringResource(R.string.repo_link),
+                subtitle = null,
+                icon = Icons.Filled.OpenInBrowser,
+                onClick = { runCatching { uriHandler.openUri(BuildConfig.REPO_URL) } },
+                tone = 0,
+            )
+            Text(
+                text = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 12.dp),
+            )
+            Text(
+                text = stringResource(R.string.settings_build_date, BuildConfig.BUILD_DATE, locale),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 12.dp),
+            )
+        }
     }
 }
 

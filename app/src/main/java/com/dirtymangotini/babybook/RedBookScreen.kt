@@ -1,5 +1,6 @@
 package com.dirtymangotini.babybook
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,7 +51,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dirtymangotini.babybook.core.data.BirthEntity
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
+import androidx.compose.material.icons.filled.Public
 import com.dirtymangotini.babybook.core.design.ScreenTitle
+import com.dirtymangotini.babybook.core.design.SectionPanel
 import com.dirtymangotini.babybook.core.design.SectionTitle
 import com.dirtymangotini.babybook.core.design.SproutCard
 import com.dirtymangotini.babybook.core.model.RecordKind
@@ -101,32 +104,36 @@ fun RedBookScreen(
             .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 160.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        ActiveChildBar(viewModel)
-
         if (openSection == null) {
-            ScreenTitle(stringResource(R.string.tab_red_book))
-            Text(
-                text = stringResource(R.string.redbook_intro),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            if (currentPack == null) {
-                InfoBanner(stringResource(R.string.region_not_set_body))
-                Button(
-                    onClick = onEditChild,
-                    modifier = Modifier.heightIn(min = MinTouchTarget),
-                ) { Text(stringResource(R.string.choose_region)) }
+            ScreenHeader(title = stringResource(R.string.tab_red_book)) {
+                ActiveChildBar(viewModel)
             }
-            SectionCard(R.string.section_birth, R.string.section_birth_summary, Icons.Filled.ChildCare, 0) { openSection = SECTION_BIRTH }
-            SectionCard(R.string.section_growth, R.string.section_growth_summary, Icons.AutoMirrored.Filled.ShowChart, 1) { openSection = SECTION_GROWTH }
-            SectionCard(R.string.section_immunisations, R.string.section_immunisations_summary, Icons.Filled.Vaccines, 2) { onOpenRecords(RecordKind.IMMUNISATION) }
-            SectionCard(R.string.section_screening, R.string.section_screening_summary, Icons.Filled.HealthAndSafety, 0) { onOpenRecords(RecordKind.SCREENING) }
-            SectionCard(R.string.section_reviews, R.string.section_reviews_summary, Icons.Filled.Event, 1) { onOpenRecords(RecordKind.REVIEW) }
-            SectionCard(R.string.section_milestones, R.string.section_milestones_summary, Icons.Filled.EmojiEvents, 2) { onOpenRecords(RecordKind.MILESTONE) }
-            SectionCard(R.string.section_health, R.string.section_health_summary, Icons.Filled.MedicalServices, 0) { openSection = SECTION_HEALTH }
-            SectionCard(R.string.section_notes, R.string.section_notes_summary, Icons.Filled.StickyNote2, 1) { openSection = SECTION_NOTES }
+            InfoToggle(stringResource(R.string.redbook_intro))
+            if (currentPack == null) {
+                SectionPanel(
+                    title = stringResource(R.string.region_not_set),
+                    icon = Icons.Filled.Public,
+                    tone = 2,
+                ) {
+                    Text(stringResource(R.string.region_not_set_body), style = MaterialTheme.typography.bodyMedium)
+                    Button(
+                        onClick = onEditChild,
+                        modifier = Modifier.heightIn(min = MinTouchTarget),
+                    ) { Text(stringResource(R.string.choose_region)) }
+                }
+            }
+            SectionCard(R.string.section_birth, Icons.Filled.ChildCare, 0) { openSection = SECTION_BIRTH }
+            SectionCard(R.string.section_growth, Icons.AutoMirrored.Filled.ShowChart, 1) { openSection = SECTION_GROWTH }
+            SectionCard(R.string.section_immunisations, Icons.Filled.Vaccines, 2) { onOpenRecords(RecordKind.IMMUNISATION) }
+            SectionCard(R.string.section_screening, Icons.Filled.HealthAndSafety, 0) { onOpenRecords(RecordKind.SCREENING) }
+            SectionCard(R.string.section_reviews, Icons.Filled.Event, 1) { onOpenRecords(RecordKind.REVIEW) }
+            SectionCard(R.string.section_milestones, Icons.Filled.EmojiEvents, 2) { onOpenRecords(RecordKind.MILESTONE) }
+            SectionCard(R.string.section_health, Icons.Filled.MedicalServices, 0) { openSection = SECTION_HEALTH }
+            SectionCard(R.string.section_notes, Icons.Filled.StickyNote2, 1) { openSection = SECTION_NOTES }
         } else {
-            BackButton(onClick = { openSection = null })
+            ScreenBackBar(onBack = { openSection = null }) {
+                ActiveChildBar(viewModel)
+            }
             val sectionTitle = when (openSection) {
                 SECTION_BIRTH -> R.string.section_birth
                 SECTION_GROWTH -> R.string.section_growth
@@ -191,10 +198,9 @@ fun RedBookScreen(
                     if (currentPack == null) {
                         EmptyState(stringResource(R.string.region_not_set_body))
                     } else {
-                        Text(
-                            stringResource(R.string.pack_review_source_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        InfoToggle(
+                            text = stringResource(R.string.pack_review_source_hint) + "\n\n" +
+                                stringResource(R.string.section_wait_note),
                         )
                         if (currentPack.milestones.isEmpty()) {
                             EmptyState(stringResource(R.string.pack_no_items))
@@ -215,11 +221,6 @@ fun RedBookScreen(
                             )
                         }
                     }
-                    Text(
-                        stringResource(R.string.section_wait_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
                 SECTION_HEALTH -> {
                     SectionTitle(stringResource(R.string.allergies_title))
@@ -324,76 +325,51 @@ fun RedBookScreen(
             }
         }
 
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.disclaimer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
-
 }
 
 @Composable
-private fun SectionCard(titleRes: Int, summaryRes: Int, icon: ImageVector, tone: Int, onClick: () -> Unit) {
-    val container = when (tone % 3) {
-        1 -> MaterialTheme.colorScheme.secondaryContainer
-        2 -> MaterialTheme.colorScheme.tertiaryContainer
-        else -> MaterialTheme.colorScheme.primaryContainer
+private fun SectionCard(titleRes: Int, icon: ImageVector, tone: Int, onClick: () -> Unit) {
+    val accent = when (tone % 3) {
+        1 -> MaterialTheme.colorScheme.secondary
+        2 -> MaterialTheme.colorScheme.tertiary
+        else -> MaterialTheme.colorScheme.primary
     }
-    val onContainer = when (tone % 3) {
-        1 -> MaterialTheme.colorScheme.onSecondaryContainer
-        2 -> MaterialTheme.colorScheme.onTertiaryContainer
-        else -> MaterialTheme.colorScheme.onPrimaryContainer
+    val onAccent = when (tone % 3) {
+        1 -> MaterialTheme.colorScheme.onSecondary
+        2 -> MaterialTheme.colorScheme.onTertiary
+        else -> MaterialTheme.colorScheme.onPrimary
     }
     SproutCard(
         modifier = Modifier.fillMaxWidth(),
+        borderColor = accent,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 72.dp)
                 .clickable(role = Role.Button, onClick = onClick)
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .background(accent)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = container,
-                contentColor = onContainer,
-            ) {
-                Box(
-                    modifier = Modifier.size(46.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
-            }
-            Spacer(Modifier.width(14.dp))
-            Column(
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = onAccent,
+                modifier = Modifier.size(24.dp),
+            )
+            Spacer(Modifier.width(12.dp))
+            Text(
+                text = stringResource(titleRes),
+                style = MaterialTheme.typography.titleMedium,
+                color = onAccent,
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(stringResource(titleRes), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    text = stringResource(summaryRes),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = stringResource(R.string.redbook_open),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
+            )
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
+                tint = onAccent,
             )
         }
     }
@@ -410,15 +386,9 @@ private fun PackSection(
         EmptyState(stringResource(R.string.region_not_set_body))
         return
     }
-    Text(
-        stringResource(R.string.pack_review_source_hint),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Text(
-        stringResource(R.string.section_wait_note),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    InfoToggle(
+        text = stringResource(R.string.pack_review_source_hint) + "\n\n" +
+            stringResource(R.string.section_wait_note),
     )
     if (items.isEmpty()) {
         EmptyState(stringResource(R.string.pack_no_items))

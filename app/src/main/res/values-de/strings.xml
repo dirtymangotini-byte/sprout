@@ -477,4 +477,6 @@
     <string name="settings_about_summary">Datenschutz, Quellen und Version</string>
     <string name="today_quick_title">Schnell erfassen</string>
     <string name="today_quick_growth">Wachstumskurve</string>
+    <string name="action_more_info">Mehr Infos</string>
+    <string name="action_hide_info">Infos ausblenden</string>
 </resources>

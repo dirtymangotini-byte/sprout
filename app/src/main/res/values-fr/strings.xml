@@ -477,4 +477,6 @@
     <string name="settings_about_summary">Confidentialité, sources et version</string>
     <string name="today_quick_title">Saisie rapide</string>
     <string name="today_quick_growth">Courbe de croissance</string>
+    <string name="action_more_info">Plus d’infos</string>
+    <string name="action_hide_info">Masquer les infos</string>
 </resources>

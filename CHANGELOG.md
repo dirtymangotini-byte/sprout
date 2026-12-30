@@ -12,6 +12,10 @@ All notable changes to Sprout are listed here. The format follows Keep a Changel
 ### Changed
 
 - New fresh leaf style with a cool paper background, deep leaf green, indigo and amber accents, outlined cards with a leaf corner, serif headings and a floating bottom bar.
+- Release APK is much smaller: R8 code and resource shrinking are on, release builds ship arm64 and armv7 only, and unused library code and resources are stripped.
+- Today quick log buttons save all five core logs in one tap: breast feed, bottle feed, wet nappy, dirty nappy and sleep.
+- Every section now has its own coloured header band, border and layout tone. The active child is a compact header chip that opens the child picker.
+- Helper text, descriptions, disclaimers and source notes are hidden behind info buttons until opened, with shorter labels throughout.
 
 ## [0.1.24] - 2026-12-30
 

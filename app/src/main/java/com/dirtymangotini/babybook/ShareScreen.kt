@@ -87,13 +87,14 @@ fun ShareScreen(
             .padding(horizontal = 20.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ActiveChildBar(viewModel)
-        BackButton(onClick = onDone)
+        ScreenBackBar(onBack = onDone) {
+            ActiveChildBar(viewModel)
+        }
         ScreenTitle(stringResource(R.string.share_title))
         InfoBanner(stringResource(R.string.share_unencrypted_warning))
 
         SectionTitle(stringResource(R.string.share_pdf_title))
-        Text(stringResource(R.string.share_pdf_body), style = MaterialTheme.typography.bodyMedium)
+        InfoToggle(text = stringResource(R.string.share_pdf_body))
         Button(
             onClick = { pdfLauncher.launch("sprout-$dateSlug.pdf") },
             modifier = Modifier
@@ -102,7 +103,7 @@ fun ShareScreen(
         ) { Text(stringResource(R.string.share_pdf_save)) }
 
         SectionTitle(stringResource(R.string.share_csv_title))
-        Text(stringResource(R.string.share_csv_body), style = MaterialTheme.typography.bodyMedium)
+        InfoToggle(text = stringResource(R.string.share_csv_body))
         RadioRow(
             label = stringResource(R.string.share_csv_child),
             selected = !allChildren,
@@ -121,7 +122,7 @@ fun ShareScreen(
         ) { Text(stringResource(R.string.share_csv_save)) }
 
         SectionTitle(stringResource(R.string.share_backup_title))
-        Text(stringResource(R.string.share_backup_body), style = MaterialTheme.typography.bodyMedium)
+        InfoToggle(text = stringResource(R.string.share_backup_body))
         OutlinedTextField(
             value = passphrase,
             onValueChange = {
@@ -170,14 +171,11 @@ fun ShareScreen(
                 .heightIn(min = MinTouchTarget),
         ) { Text(stringResource(R.string.share_backup_save)) }
 
-        Text(
-            text = stringResource(R.string.share_backup_restore_hint),
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        InfoToggle(text = stringResource(R.string.share_backup_restore_hint))
         RestoreBackupButton(viewModel)
 
         SectionTitle(stringResource(R.string.share_csv_import_title))
-        Text(stringResource(R.string.share_csv_import_body), style = MaterialTheme.typography.bodyMedium)
+        InfoToggle(text = stringResource(R.string.share_csv_import_body))
         OutlinedButton(
             onClick = onOpenCsv,
             modifier = Modifier
@@ -186,16 +184,7 @@ fun ShareScreen(
         ) { Text(stringResource(R.string.share_csv_import_open)) }
 
         SectionTitle(stringResource(R.string.share_sync_title))
-        Text(
-            text = stringResource(R.string.share_sync_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            text = stringResource(R.string.disclaimer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        InfoToggle(text = stringResource(R.string.share_sync_body))
     }
 }
 

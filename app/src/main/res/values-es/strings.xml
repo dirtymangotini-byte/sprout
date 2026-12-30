@@ -477,4 +477,6 @@
     <string name="settings_about_summary">Privacidad, fuentes y versión</string>
     <string name="today_quick_title">Registro rápido</string>
     <string name="today_quick_growth">Gráfica de crecimiento</string>
+    <string name="action_more_info">Más información</string>
+    <string name="action_hide_info">Ocultar información</string>
 </resources>

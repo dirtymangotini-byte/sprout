@@ -13,6 +13,8 @@ import xml.etree.ElementTree as ET
 
 PKG = "com.dirtymangotini.babybook.debug"
 MAIN_ACTIVITY = f"{PKG}/.MainActivity"
+PKG_RELEASE = "com.dirtymangotini.babybook"
+MAIN_ACTIVITY_RELEASE = f"{PKG_RELEASE}/.MainActivity"
 UI_XML = "/sdcard/sprout-ui.xml"
 SHOTS_DIR = os.environ.get("SPROUT_SHOTS_DIR") or "out/screenshots"
 ADB = os.environ.get("ADB") or shutil.which("adb") or "adb"
@@ -516,8 +518,8 @@ def main():
     screenshot("02_today.png")
     save_ui("ui_02_today")
 
-    # quick log screen (opens from the Today action tile)
-    tap_clickable_scrolling("bottle feed")
+    # quick log screen (opens from the Today Add button)
+    tap_clickable_scrolling("add")
     wait_text("add to today", 15)
     time.sleep(1)
     screenshot("03_today_quick_log.png")
@@ -564,7 +566,7 @@ def main():
     screenshot("07_settings.png")
     save_ui("ui_07_settings")
     tap_clickable_for_text("language")
-    wait_text("the app language", 15)
+    wait_text("Español", 15)
     time.sleep(1)
     screenshot("13_settings_language.png")
     save_ui("ui_13_settings_language")
@@ -640,7 +642,7 @@ def main():
     time.sleep(1)
     save_ui("ui_11_large_text_today")
     screenshot("11_large_text_today.png")
-    tap_clickable_scrolling("bottle feed")
+    tap_clickable_scrolling("add")
     wait_text("add to today", 15)
     time.sleep(1)
     screenshot("17_large_text_quick_log.png")
@@ -658,7 +660,7 @@ def main():
     wait_text("settings", 15)
     screenshot("19_large_text_settings.png")
     tap_clickable_scrolling("language")
-    wait_text("the app language", 15)
+    wait_text("Español", 15)
     time.sleep(1)
     screenshot("20_large_text_settings_language.png")
     tap_clickable_for_text("go back")
@@ -678,7 +680,7 @@ def main():
     wait_text("settings", 15)
     save_ui("ui_rtl_settings_before_switch")
     tap_clickable_for_text("language")
-    wait_text("the app language", 15)
+    wait_text("Español", 15)
     time.sleep(1)
     ok = tap_clickable_scrolling("العربية")
     log(f"tap Arabic result: {ok}")
@@ -695,7 +697,7 @@ def main():
     # Arabic Today
     save_ui("ui_rtl_today")
     screenshot("09_rtl_today.png")
-    tap_clickable_scrolling("رضاعة بالزجاجة")
+    tap_clickable_scrolling("إضافة")
     wait_text("إضافة إلى اليوم", 15)
     time.sleep(1)
     screenshot("14_rtl_quick_log.png")
@@ -718,10 +720,43 @@ def main():
     save_ui("ui_rtl_settings")
     screenshot("08_rtl_settings.png")
     tap_clickable_for_text("اللغة")
-    wait_text("لغة التطبيق", 15)
+    wait_text("العربية", 15)
     time.sleep(1)
     screenshot("16_rtl_settings_language.png")
     save_ui("ui_16_rtl_settings_language")
+
+    # 8. Release APK smoke check: install the shrunk release build and open onboarding.
+    release_apk = sys.argv[2] if len(sys.argv) > 2 else None
+    if release_apk:
+        log("=== release smoke ===")
+        adb("shell", "settings", "put", "system", "font_scale", "1.0")
+        out = adb("install", "-r", "-g", release_apk, timeout=120)
+        log(f"release install output: {out.strip()}")
+        adb("shell", "pm", "clear", PKG_RELEASE)
+        time.sleep(3)
+        adb("logcat", "-c")
+        out = adb("shell", "am", "start", "-W", "-n", MAIN_ACTIVITY_RELEASE, timeout=30)
+        log(f"release start output: {out.strip()}")
+        time.sleep(6)
+        cur = adb("shell", "dumpsys", "activity", "activities")
+        if PKG_RELEASE not in cur:
+            log("release smoke failed: app not in foreground")
+            sys.exit(1)
+        if not wait_text("calm place", 25):
+            log("release smoke failed: onboarding title not found")
+            sys.exit(1)
+        lc = adb("logcat", "-d", timeout=60)
+        relevant = [
+            ln for ln in lc.splitlines()
+            if any(k.lower() in ln.lower() for k in ("AndroidRuntime", "FATAL", "babybook", "SQLite", "Room"))
+        ]
+        try:
+            with open(os.path.join(SHOTS_DIR, "_release_logcat.txt"), "w") as handle:
+                handle.write("\n".join(relevant[-200:]))
+        except Exception as exc:
+            log(f"write release logcat failed: {exc}")
+        log("release smoke ok: onboarding visible")
+        adb("shell", "am", "force-stop", PKG_RELEASE)
 
     log("=== journey complete ===")
 

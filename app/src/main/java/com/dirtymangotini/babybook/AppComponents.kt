@@ -29,6 +29,7 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -56,6 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.dirtymangotini.babybook.core.data.ChildEntity
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
+import com.dirtymangotini.babybook.core.design.ScreenTitle
 import com.dirtymangotini.babybook.core.design.SproutCard
 import java.time.Instant
 import java.time.LocalDate
@@ -73,6 +75,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun childDisplayName(child: ChildEntity): String =
     listOf(child.firstName, child.surname).filter { it.isNotBlank() }.joinToString(" ")
 
+/** Compact active-child chip: a small avatar and first name in the header, tap to switch. */
 @Composable
 fun ActiveChildHeader(
     child: ChildEntity,
@@ -82,42 +85,74 @@ fun ActiveChildHeader(
     val switchLabel = stringResource(R.string.switch_child)
     Surface(
         modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 64.dp)
+            .heightIn(min = MinTouchTarget)
             .clickable(role = Role.Button, onClickLabel = switchLabel, onClick = onSwitch),
-        color = MaterialTheme.colorScheme.primary,
-        contentColor = MaterialTheme.colorScheme.onPrimary,
-        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
     ) {
         Row(
-            modifier = Modifier.padding(start = 14.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
+            modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            ChildAvatar(child.firstName)
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.active_child),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.tertiaryContainer,
-                )
-                Text(
-                    text = childDisplayName(child),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
+            ChildAvatar(child.firstName, compact = true)
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = child.firstName.ifBlank { childDisplayName(child) },
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+            )
             Icon(
                 imageVector = Icons.Filled.ArrowDropDown,
                 contentDescription = null,
-                modifier = Modifier.size(28.dp),
+                modifier = Modifier.size(20.dp),
             )
         }
     }
 }
 
+/** Header title with the compact child chip at the end, so the chip takes no extra vertical block. */
 @Composable
-fun ActiveChildBar(viewModel: MainViewModel, modifier: Modifier = Modifier) {
+fun ScreenHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    trailing: @Composable () -> Unit = {},
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ScreenTitle(text = title, modifier = Modifier.weight(1f))
+        Spacer(Modifier.width(8.dp))
+        trailing()
+    }
+}
+
+/** Back button and compact child chip share one slim top row. */
+@Composable
+fun ScreenBackBar(
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    trailing: @Composable () -> Unit = {},
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BackButton(onClick = onBack)
+        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.width(8.dp))
+        trailing()
+    }
+}
+
+@Composable
+fun ActiveChildBar(
+    viewModel: MainViewModel,
+    modifier: Modifier = Modifier,
+    onAdd: (() -> Unit)? = null,
+) {
     val children by viewModel.children.collectAsStateWithLifecycle()
     val child by viewModel.activeChild.collectAsStateWithLifecycle()
     var showSwitcher by rememberSaveable { mutableStateOf(false) }
@@ -131,22 +166,66 @@ fun ActiveChildBar(viewModel: MainViewModel, modifier: Modifier = Modifier) {
                 showSwitcher = false
                 viewModel.setActiveChild(it)
             },
-            onAdd = {},
+            onAdd = onAdd ?: {},
             onDismiss = { showSwitcher = false },
-            showAdd = false,
+            showAdd = onAdd != null,
         )
     }
 }
 
+/** Small icon toggle that keeps helper text and notes out of the way until the user asks. */
 @Composable
-fun ChildAvatar(name: String, modifier: Modifier = Modifier) {
+fun InfoToggle(text: String, modifier: Modifier = Modifier) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val label = stringResource(if (open) R.string.action_hide_info else R.string.action_more_info)
+    Column(modifier = modifier) {
+        Surface(
+            onClick = { open = !open },
+            shape = MaterialTheme.shapes.medium,
+            color = if (open) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.primaryContainer,
+            contentColor = if (open) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onPrimaryContainer,
+            border = BorderStroke(
+                1.dp,
+                if (open) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
+            ),
+        ) {
+            Box(
+                modifier = Modifier.size(MinTouchTarget),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Info,
+                    contentDescription = label,
+                    modifier = Modifier.size(22.dp),
+                )
+            }
+        }
+        if (open) {
+            Column(
+                modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                text.split("\n\n").filter { it.isNotBlank() }.forEach { paragraph ->
+                    Text(
+                        text = paragraph,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ChildAvatar(name: String, modifier: Modifier = Modifier, compact: Boolean = false) {
+    val avatarSize = if (compact) 28.dp else 44.dp
     Box(
-        modifier = modifier
-            .size(44.dp),
+        modifier = modifier.size(avatarSize),
         contentAlignment = Alignment.Center,
     ) {
         Surface(
-            modifier = Modifier.size(44.dp),
+            modifier = Modifier.size(avatarSize),
             shape = CircleShape,
             color = MaterialTheme.colorScheme.tertiaryContainer,
             contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -154,7 +233,7 @@ fun ChildAvatar(name: String, modifier: Modifier = Modifier) {
             Box(contentAlignment = Alignment.Center) {
                 Text(
                     text = name.trim().take(1).uppercase(Locale.getDefault()).ifBlank { "•" },
-                    style = MaterialTheme.typography.titleMedium,
+                    style = if (compact) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
             }

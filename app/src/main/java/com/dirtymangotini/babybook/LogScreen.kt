@@ -17,7 +17,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,7 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dirtymangotini.babybook.core.design.ChoiceChip
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
 import com.dirtymangotini.babybook.core.design.ScreenTitle
-import com.dirtymangotini.babybook.core.design.SectionTitle
+import com.dirtymangotini.babybook.core.design.SectionPanel
 import com.dirtymangotini.babybook.core.design.SettingSwitchRow
 import com.dirtymangotini.babybook.core.model.LogType
 import com.dirtymangotini.babybook.core.model.MeasurementType
@@ -79,7 +81,6 @@ fun LogScreen(
     onDone: () -> Unit,
 ) {
     val child by viewModel.activeChild.collectAsStateWithLifecycle()
-    val children by viewModel.children.collectAsStateWithLifecycle()
     val pack by viewModel.activePack.collectAsStateWithLifecycle()
     val logs by viewModel.logs.collectAsStateWithLifecycle()
     val imperial by viewModel.useImperial.collectAsStateWithLifecycle()
@@ -105,7 +106,6 @@ fun LogScreen(
     var includeExport by rememberSaveable { mutableStateOf(true) }
     var pinned by rememberSaveable { mutableStateOf(false) }
     var errorRes by rememberSaveable { mutableStateOf<Int?>(null) }
-    var showSwitcher by rememberSaveable { mutableStateOf(false) }
 
     val measureType = MeasurementType.valueOf(measureTypeName)
     LaunchedEffect(kind, measureType, imperial) {
@@ -226,42 +226,44 @@ fun LogScreen(
             .padding(horizontal = 20.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        ActiveChildHeader(child = active, onSwitch = { showSwitcher = true })
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            BackButton(onClick = onDone)
-            Spacer(Modifier.width(12.dp))
-            ScreenTitle(stringResource(R.string.log_title), modifier = Modifier.weight(1f))
+        ScreenBackBar(onBack = onDone) {
+            ActiveChildBar(viewModel)
         }
+        ScreenTitle(stringResource(R.string.log_title))
 
-        SectionTitle(stringResource(R.string.log_what))
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+        SectionPanel(
+            title = stringResource(R.string.log_what),
+            icon = Icons.Filled.AddCircle,
+            tone = 0,
         ) {
-            LogKind.entries.forEach { option ->
-                val label = when (option) {
-                    LogKind.BREAST_FEED -> stringResource(R.string.log_breast_feed)
-                    LogKind.BOTTLE_FEED -> stringResource(R.string.log_bottle_feed)
-                    LogKind.NAPPY -> nappyWord
-                    LogKind.SLEEP -> stringResource(R.string.log_sleep)
-                    LogKind.GROWTH -> stringResource(R.string.log_growth)
-                    LogKind.MEDICINE -> stringResource(R.string.log_medicine)
-                    LogKind.NOTE -> stringResource(R.string.log_note)
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                LogKind.entries.forEach { option ->
+                    val label = when (option) {
+                        LogKind.BREAST_FEED -> stringResource(R.string.log_breast_feed)
+                        LogKind.BOTTLE_FEED -> stringResource(R.string.log_bottle_feed)
+                        LogKind.NAPPY -> nappyWord
+                        LogKind.SLEEP -> stringResource(R.string.log_sleep)
+                        LogKind.GROWTH -> stringResource(R.string.log_growth)
+                        LogKind.MEDICINE -> stringResource(R.string.log_medicine)
+                        LogKind.NOTE -> stringResource(R.string.log_note)
+                    }
+                    ChoiceChip(
+                        label = label,
+                        selected = kind == option,
+                        onClick = {
+                            kindName = option.name
+                            errorRes = null
+                        },
+                    )
                 }
-                ChoiceChip(
-                    label = label,
-                    selected = kind == option,
-                    onClick = {
-                        kindName = option.name
-                        errorRes = null
-                    },
-                )
             }
         }
 
         when (kind) {
             LogKind.BREAST_FEED -> {
-                Text(stringResource(R.string.log_when), style = MaterialTheme.typography.labelLarge)
                 DateTimeFields(epochMillis = epochMillis, onEpochChange = { epochMillis = it })
                 Text(stringResource(R.string.log_side), style = MaterialTheme.typography.labelLarge)
                 FlowRow(
@@ -280,7 +282,6 @@ fun LogScreen(
                 )
             }
             LogKind.BOTTLE_FEED -> {
-                Text(stringResource(R.string.log_when), style = MaterialTheme.typography.labelLarge)
                 DateTimeFields(epochMillis = epochMillis, onEpochChange = { epochMillis = it })
                 OutlinedTextField(
                     value = amountText,
@@ -298,7 +299,6 @@ fun LogScreen(
                 )
             }
             LogKind.NAPPY -> {
-                Text(stringResource(R.string.log_when), style = MaterialTheme.typography.labelLarge)
                 DateTimeFields(epochMillis = epochMillis, onEpochChange = { epochMillis = it })
                 Text(stringResource(R.string.log_nappy_kind, nappyWordInSentence(nappyWord, locale)), style = MaterialTheme.typography.labelLarge)
                 FlowRow(
@@ -337,7 +337,6 @@ fun LogScreen(
                 )
             }
             LogKind.GROWTH -> {
-                Text(stringResource(R.string.log_when), style = MaterialTheme.typography.labelLarge)
                 DateTimeFields(epochMillis = epochMillis, onEpochChange = { epochMillis = it })
                 Text(stringResource(R.string.log_measure_type), style = MaterialTheme.typography.labelLarge)
                 FlowRow(
@@ -384,7 +383,6 @@ fun LogScreen(
                 )
             }
             LogKind.MEDICINE -> {
-                Text(stringResource(R.string.log_when), style = MaterialTheme.typography.labelLarge)
                 DateTimeFields(epochMillis = epochMillis, onEpochChange = { epochMillis = it })
                 OutlinedTextField(
                     value = detailsText,
@@ -452,65 +450,50 @@ fun LogScreen(
             Text(stringResource(R.string.log_save))
         }
 
-        SectionTitle(stringResource(R.string.log_recent))
-        if (logs.isEmpty()) {
-            EmptyState(stringResource(R.string.no_entries))
-        } else {
-            logs.take(20).forEach { log ->
-                SproutCard(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.padding(start = 14.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = logTypeLabel(context, log.type, nappyWord),
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            if (log.amountMl != null) {
+        SectionPanel(
+            title = stringResource(R.string.log_recent),
+            icon = Icons.Filled.History,
+            tone = 2,
+        ) {
+            if (logs.isEmpty()) {
+                EmptyState(stringResource(R.string.no_entries))
+            } else {
+                logs.take(20).forEach { log ->
+                    SproutCard(modifier = Modifier.fillMaxWidth()) {
+                        Row(
+                            modifier = Modifier.padding(start = 14.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = stringResource(R.string.amount_ml_value, formatNumber(log.amountMl ?: 0, locale, 0)),
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    text = logTypeLabel(context, log.type, nappyWord),
+                                    style = MaterialTheme.typography.titleSmall,
+                                )
+                                if (log.amountMl != null) {
+                                    Text(
+                                        text = stringResource(R.string.amount_ml_value, formatNumber(log.amountMl ?: 0, locale, 0)),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                    )
+                                }
+                                if (log.logDetails.isNotBlank()) {
+                                    Text(log.logDetails, style = MaterialTheme.typography.bodyMedium)
+                                }
+                                Text(
+                                    text = formatEpochDateTime(log.startedAt, locale, ZoneId.systemDefault()),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            if (log.logDetails.isNotBlank()) {
-                                Text(log.logDetails, style = MaterialTheme.typography.bodyMedium)
+                            IconButton(onClick = { viewModel.deleteLog(log.id) }) {
+                                Icon(
+                                    imageVector = Icons.Filled.Delete,
+                                    contentDescription = stringResource(R.string.delete_entry),
+                                )
                             }
-                            Text(
-                                text = formatEpochDateTime(log.startedAt, locale, ZoneId.systemDefault()),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        IconButton(onClick = { viewModel.deleteLog(log.id) }) {
-                            Icon(
-                                imageVector = Icons.Filled.Delete,
-                                contentDescription = stringResource(R.string.delete_entry),
-                            )
                         }
                     }
                 }
             }
         }
-        Text(
-            text = stringResource(R.string.disclaimer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-
-    if (showSwitcher) {
-        ChildSwitcherSheet(
-            children = children,
-            activeId = active.id,
-            onSelect = { id ->
-                showSwitcher = false
-                viewModel.setActiveChild(id)
-                onDone()
-            },
-            onAdd = {},
-            onDismiss = { showSwitcher = false },
-            showAdd = false,
-        )
     }
 }

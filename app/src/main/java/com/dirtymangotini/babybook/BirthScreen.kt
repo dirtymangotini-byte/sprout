@@ -77,8 +77,9 @@ fun BirthScreen(viewModel: MainViewModel, onDone: () -> Unit) {
             .padding(horizontal = 20.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        ActiveChildBar(viewModel)
-        BackButton(onClick = onDone)
+        ScreenBackBar(onBack = onDone) {
+            ActiveChildBar(viewModel)
+        }
         ScreenTitle(stringResource(R.string.section_birth))
 
         OutlinedTextField(
@@ -163,11 +164,5 @@ fun BirthScreen(viewModel: MainViewModel, onDone: () -> Unit) {
                 .fillMaxWidth()
                 .heightIn(min = MinTouchTarget + 8.dp),
         ) { Text(stringResource(R.string.birth_save)) }
-
-        Text(
-            text = stringResource(R.string.disclaimer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }

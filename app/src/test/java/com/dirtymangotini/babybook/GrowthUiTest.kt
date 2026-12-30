@@ -8,10 +8,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import com.dirtymangotini.babybook.core.data.ChildEntity
 import com.dirtymangotini.babybook.core.data.MeasurementEntity
@@ -78,6 +80,8 @@ class GrowthUiTest {
         )
         setGrowth(uk, child, measurements)
 
+        rule.onAllNodesWithContentDescription("More info")[0].performClick()
+        rule.waitForIdle()
         rule.onNodeWithText("This is the WHO standard, not the UK-WHO chart in your red book.").assertExists()
         rule.onAllNodesWithText("Weight for age").onFirst().assertExists()
         rule.onAllNodesWithText("Percentile: ", substring = true).onFirst().assertExists()
@@ -150,6 +154,10 @@ class GrowthUiTest {
         )
         setGrowth(usa, child, measurements)
 
+        rule.onAllNodesWithContentDescription("More info")[0].performClick()
+        rule.waitForIdle()
+        rule.onAllNodesWithContentDescription("More info")[0].performClick()
+        rule.waitForIdle()
         rule.onNodeWithText("The WHO chart stops at 2 years. The CDC chart starts at 2 years. Points are not joined across the change.").assertExists()
         rule.onNodeWithText(
             "Chart source changes at 2 years: WHO 2006 before, CDC 2000 after. Points are not joined across the change.",
@@ -169,6 +177,8 @@ class GrowthUiTest {
         val measurement = TestFixtures.measurement("w1", MeasurementType.WEIGHT, LocalDate.now().minusDays(30), 6_500L)
         setGrowth(uk, child, listOf(measurement))
 
+        rule.onAllNodesWithContentDescription("More info")[0].performClick()
+        rule.waitForIdle()
         rule.onNodeWithText("Born early. The chart uses corrected age", substring = true).assertExists()
         val corrected = AgeRules.chartAgeDays(
             LocalDate.parse(child.dateOfBirth),

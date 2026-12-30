@@ -76,6 +76,24 @@ fun GrowthChartCard(
         geometry.points.size,
     )
     val description = if (selectedText == null) baseDescription else "$baseDescription ${stringResource(R.string.growth_chart_selected, selectedText)}"
+    val infoParts = buildList {
+        if (sourceLabels.isNotEmpty()) {
+            add(stringResource(R.string.growth_chart_sources, sourceLabels.joinToString(" · ")))
+        }
+        geometry.switch?.let { switch ->
+            val fromLabel = ChartResolver.sourceLabelRes(switch.fromSourceId)?.let { stringResource(it) } ?: switch.fromSourceId
+            val toLabel = ChartResolver.sourceLabelRes(switch.toSourceId)?.let { stringResource(it) } ?: switch.toSourceId
+            val years = switch.x / 365.25
+            val ageLabel = stringResource(
+                R.string.chart_age_years_label,
+                formatNumber(years, locale, if (abs(years - years.roundToInt()) < 0.05) 0 else 1),
+            )
+            add(stringResource(R.string.growth_switch_note, fromLabel, toLabel, ageLabel))
+        }
+        if (geometry.pretermNotPlotted) {
+            add(stringResource(R.string.growth_preterm_not_plotted))
+        }
+    }
 
     SproutCard(modifier = modifier.fillMaxWidth()) {
         Column(
@@ -86,13 +104,6 @@ fun GrowthChartCard(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
             )
-            if (sourceLabels.isNotEmpty()) {
-                Text(
-                    text = stringResource(R.string.growth_chart_sources, sourceLabels.joinToString(" · ")),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
             GrowthChartCanvas(
                 geometry = geometry,
                 imperial = imperial,
@@ -106,26 +117,8 @@ fun GrowthChartCard(
                     .aspectRatio(1.1f)
                     .testTag("growth_chart_${geometry.group.name}"),
             )
-            geometry.switch?.let { switch ->
-                val fromLabel = ChartResolver.sourceLabelRes(switch.fromSourceId)?.let { stringResource(it) } ?: switch.fromSourceId
-                val toLabel = ChartResolver.sourceLabelRes(switch.toSourceId)?.let { stringResource(it) } ?: switch.toSourceId
-                val years = switch.x / 365.25
-                val ageLabel = stringResource(
-                    R.string.chart_age_years_label,
-                    formatNumber(years, locale, if (abs(years - years.roundToInt()) < 0.05) 0 else 1),
-                )
-                Text(
-                    text = stringResource(R.string.growth_switch_note, fromLabel, toLabel, ageLabel),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-            }
-            if (geometry.pretermNotPlotted) {
-                Text(
-                    text = stringResource(R.string.growth_preterm_not_plotted),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            if (infoParts.isNotEmpty()) {
+                InfoToggle(text = infoParts.joinToString("\n\n"))
             }
             if (geometry.points.isEmpty()) {
                 Text(

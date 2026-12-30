@@ -1,9 +1,12 @@
 package com.dirtymangotini.babybook.core.design
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.FilterChip
@@ -81,6 +85,117 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
             .padding(top = 4.dp)
             .semantics { heading() },
     )
+}
+
+/**
+ * A strong coloured section band with an icon. Each section uses one of three tones
+ * (leaf green, indigo, amber) so the eye can see where a new section starts.
+ */
+@Composable
+fun SectionHeader(
+    title: String,
+    icon: ImageVector,
+    tone: Int,
+    modifier: Modifier = Modifier,
+) {
+    val accent = sectionAccent(tone)
+    val onAccent = sectionOnAccent(tone)
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = accent,
+        contentColor = onAccent,
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 44.dp)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(22.dp),
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics { heading() },
+            )
+        }
+    }
+}
+
+/**
+ * A complete tinted section: coloured header band, coloured edge and white content area.
+ * Use this to group related controls so each part of a screen has a clear boundary.
+ */
+@Composable
+fun SectionPanel(
+    title: String,
+    icon: ImageVector,
+    tone: Int,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val accent = sectionAccent(tone)
+    val onAccent = sectionOnAccent(tone)
+    val shape = MaterialTheme.shapes.large
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.5.dp, accent, shape),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(accent)
+                .heightIn(min = 44.dp)
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = onAccent,
+                modifier = Modifier.size(22.dp),
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = onAccent,
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics { heading() },
+            )
+        }
+        Column(
+            modifier = Modifier.padding(10.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+            content = content,
+        )
+    }
+}
+
+@Composable
+private fun sectionAccent(tone: Int): Color = when (tone % 3) {
+    1 -> MaterialTheme.colorScheme.secondary
+    2 -> MaterialTheme.colorScheme.tertiary
+    else -> MaterialTheme.colorScheme.primary
+}
+
+@Composable
+private fun sectionOnAccent(tone: Int): Color = when (tone % 3) {
+    1 -> MaterialTheme.colorScheme.onSecondary
+    2 -> MaterialTheme.colorScheme.onTertiary
+    else -> MaterialTheme.colorScheme.onPrimary
 }
 
 @Composable

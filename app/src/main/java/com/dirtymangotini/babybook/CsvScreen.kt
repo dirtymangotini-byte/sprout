@@ -76,14 +76,11 @@ fun CsvScreen(viewModel: MainViewModel, onDone: () -> Unit) {
             .padding(horizontal = 20.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ActiveChildBar(viewModel)
-        BackButton(onClick = onDone)
+        ScreenBackBar(onBack = onDone) {
+            ActiveChildBar(viewModel)
+        }
         ScreenTitle(stringResource(R.string.csv_title))
-        Text(
-            stringResource(R.string.share_csv_import_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        InfoToggle(text = stringResource(R.string.share_csv_import_body))
 
         val done = summary
         if (done != null) {
@@ -256,11 +253,6 @@ fun CsvScreen(viewModel: MainViewModel, onDone: () -> Unit) {
             }
         }
 
-        Text(
-            text = stringResource(R.string.disclaimer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 

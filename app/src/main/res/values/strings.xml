@@ -477,4 +477,6 @@
     <string name="settings_about_summary">Privacy, sources and version</string>
     <string name="today_quick_title">Quick log</string>
     <string name="today_quick_growth">Growth chart</string>
+    <string name="action_more_info">More info</string>
+    <string name="action_hide_info">Hide info</string>
 </resources>
