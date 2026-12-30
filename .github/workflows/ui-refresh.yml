@@ -50,6 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           git apply scripts/ui-code.patch
+          patch -p1 -s < .ui-refresh/babyrepo.patch
           python3 scripts/refresh_copy.py
           python3 tools/check_accessibility.py
           python3 tools/check_layouts.py
@@ -83,7 +84,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A app/src/main/res app/src/main/assets app/src/test/screenshots
-          git commit -m "chore: apply sentence case, warm theme copy and refreshed screenshot goldens"
+          git add -A app core scripts tools
+          git commit -m "feat: warm light theme, grouped icon settings, today quick log and sentence case copy"
           git pull --rebase origin main
           git push origin HEAD:main
