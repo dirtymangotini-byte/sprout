@@ -1,5 +1,6 @@
 package com.dirtymangotini.babybook
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -54,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.dirtymangotini.babybook.core.data.ChildEntity
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
+import com.dirtymangotini.babybook.core.design.SproutCard
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -82,12 +85,12 @@ fun ActiveChildHeader(
             .fillMaxWidth()
             .heightIn(min = 64.dp)
             .clickable(role = Role.Button, onClickLabel = switchLabel, onClick = onSwitch),
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        color = MaterialTheme.colorScheme.primary,
+        contentColor = MaterialTheme.colorScheme.onPrimary,
         shape = MaterialTheme.shapes.large,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+            modifier = Modifier.padding(start = 14.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ChildAvatar(child.firstName)
@@ -96,6 +99,7 @@ fun ActiveChildHeader(
                 Text(
                     text = stringResource(R.string.active_child),
                     style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.tertiaryContainer,
                 )
                 Text(
                     text = childDisplayName(child),
@@ -144,8 +148,8 @@ fun ChildAvatar(name: String, modifier: Modifier = Modifier) {
         Surface(
             modifier = Modifier.size(44.dp),
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Text(
@@ -448,17 +452,31 @@ fun EmptyState(text: String, modifier: Modifier = Modifier) {
 
 @Composable
 fun InfoBanner(text: String, modifier: Modifier = Modifier) {
-    Surface(
+    SproutCard(
         modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        contentColor = MaterialTheme.colorScheme.onSurface,
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        borderColor = MaterialTheme.colorScheme.tertiary,
         shape = MaterialTheme.shapes.medium,
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(16.dp),
-        )
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.Top,
+        ) {
+            Icon(
+                imageVector = Icons.Filled.Info,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                modifier = Modifier
+                    .padding(end = 10.dp)
+                    .size(20.dp),
+            )
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 

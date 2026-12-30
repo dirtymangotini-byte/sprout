@@ -2,6 +2,7 @@ package com.dirtymangotini.babybook
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,10 +12,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.ShowChart
+import androidx.compose.material.icons.filled.ChildCare
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.HealthAndSafety
+import androidx.compose.material.icons.filled.MedicalServices
+import androidx.compose.material.icons.filled.StickyNote2
+import androidx.compose.material.icons.filled.Vaccines
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -31,6 +42,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -40,6 +52,7 @@ import com.dirtymangotini.babybook.core.data.BirthEntity
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
 import com.dirtymangotini.babybook.core.design.ScreenTitle
 import com.dirtymangotini.babybook.core.design.SectionTitle
+import com.dirtymangotini.babybook.core.design.SproutCard
 import com.dirtymangotini.babybook.core.model.RecordKind
 import com.dirtymangotini.babybook.core.packs.PackSource
 import com.dirtymangotini.babybook.core.packs.RegionPack
@@ -104,14 +117,14 @@ fun RedBookScreen(
                     modifier = Modifier.heightIn(min = MinTouchTarget),
                 ) { Text(stringResource(R.string.choose_region)) }
             }
-            SectionCard(R.string.section_birth, R.string.section_birth_summary) { openSection = SECTION_BIRTH }
-            SectionCard(R.string.section_growth, R.string.section_growth_summary) { openSection = SECTION_GROWTH }
-            SectionCard(R.string.section_immunisations, R.string.section_immunisations_summary) { onOpenRecords(RecordKind.IMMUNISATION) }
-            SectionCard(R.string.section_screening, R.string.section_screening_summary) { onOpenRecords(RecordKind.SCREENING) }
-            SectionCard(R.string.section_reviews, R.string.section_reviews_summary) { onOpenRecords(RecordKind.REVIEW) }
-            SectionCard(R.string.section_milestones, R.string.section_milestones_summary) { onOpenRecords(RecordKind.MILESTONE) }
-            SectionCard(R.string.section_health, R.string.section_health_summary) { openSection = SECTION_HEALTH }
-            SectionCard(R.string.section_notes, R.string.section_notes_summary) { openSection = SECTION_NOTES }
+            SectionCard(R.string.section_birth, R.string.section_birth_summary, Icons.Filled.ChildCare, 0) { openSection = SECTION_BIRTH }
+            SectionCard(R.string.section_growth, R.string.section_growth_summary, Icons.AutoMirrored.Filled.ShowChart, 1) { openSection = SECTION_GROWTH }
+            SectionCard(R.string.section_immunisations, R.string.section_immunisations_summary, Icons.Filled.Vaccines, 2) { onOpenRecords(RecordKind.IMMUNISATION) }
+            SectionCard(R.string.section_screening, R.string.section_screening_summary, Icons.Filled.HealthAndSafety, 0) { onOpenRecords(RecordKind.SCREENING) }
+            SectionCard(R.string.section_reviews, R.string.section_reviews_summary, Icons.Filled.Event, 1) { onOpenRecords(RecordKind.REVIEW) }
+            SectionCard(R.string.section_milestones, R.string.section_milestones_summary, Icons.Filled.EmojiEvents, 2) { onOpenRecords(RecordKind.MILESTONE) }
+            SectionCard(R.string.section_health, R.string.section_health_summary, Icons.Filled.MedicalServices, 0) { openSection = SECTION_HEALTH }
+            SectionCard(R.string.section_notes, R.string.section_notes_summary, Icons.Filled.StickyNote2, 1) { openSection = SECTION_NOTES }
         } else {
             BackButton(onClick = { openSection = null })
             val sectionTitle = when (openSection) {
@@ -214,12 +227,7 @@ fun RedBookScreen(
                         EmptyState(stringResource(R.string.allergy_none))
                     }
                     allergies.forEach { allergy ->
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            contentColor = MaterialTheme.colorScheme.onSurface,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
+                        SproutCard(modifier = Modifier.fillMaxWidth()) {
                             Row(
                                 modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
                                 verticalAlignment = Alignment.Top,
@@ -270,12 +278,7 @@ fun RedBookScreen(
                     notes
                         .sortedWith(compareByDescending<com.dirtymangotini.babybook.core.data.NoteEntity> { it.pinned }.thenByDescending { it.details.createdAt })
                         .forEach { note ->
-                            Surface(
-                                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                contentColor = MaterialTheme.colorScheme.onSurface,
-                                shape = MaterialTheme.shapes.medium,
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
+                            SproutCard(modifier = Modifier.fillMaxWidth()) {
                                 Row(
                                     modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
                                     verticalAlignment = Alignment.Top,
@@ -332,30 +335,65 @@ fun RedBookScreen(
 }
 
 @Composable
-private fun SectionCard(titleRes: Int, summaryRes: Int, onClick: () -> Unit) {
-    Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .clickable(role = Role.Button, onClick = onClick),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = MaterialTheme.shapes.large,
+private fun SectionCard(titleRes: Int, summaryRes: Int, icon: ImageVector, tone: Int, onClick: () -> Unit) {
+    val container = when (tone % 3) {
+        1 -> MaterialTheme.colorScheme.secondaryContainer
+        2 -> MaterialTheme.colorScheme.tertiaryContainer
+        else -> MaterialTheme.colorScheme.primaryContainer
+    }
+    val onContainer = when (tone % 3) {
+        1 -> MaterialTheme.colorScheme.onSecondaryContainer
+        2 -> MaterialTheme.colorScheme.onTertiaryContainer
+        else -> MaterialTheme.colorScheme.onPrimaryContainer
+    }
+    SproutCard(
+        modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 72.dp)
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(titleRes), style = MaterialTheme.typography.titleMedium)
-            Text(
-                text = stringResource(summaryRes),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(
-                text = stringResource(R.string.redbook_open),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = container,
+                contentColor = onContainer,
+            ) {
+                Box(
+                    modifier = Modifier.size(46.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(stringResource(titleRes), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(summaryRes),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = stringResource(R.string.redbook_open),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
             )
         }
     }
@@ -411,12 +449,7 @@ private fun BirthSummary(birth: BirthEntity?, locale: java.util.Locale) {
         EmptyState(stringResource(R.string.birth_none))
         return
     }
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    SproutCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),

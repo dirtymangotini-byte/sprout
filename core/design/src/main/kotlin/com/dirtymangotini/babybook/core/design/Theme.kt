@@ -1,11 +1,15 @@
 package com.dirtymangotini.babybook.core.design
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 
 private val LightScheme = lightColorScheme(
     primary = Color(Palette.LIGHT_PRIMARY),
@@ -27,7 +31,7 @@ private val LightScheme = lightColorScheme(
     onSurface = Color(Palette.LIGHT_ON_SURFACE),
     surfaceVariant = Color(Palette.LIGHT_SURFACE_VARIANT),
     onSurfaceVariant = Color(Palette.LIGHT_ON_SURFACE_VARIANT),
-    surfaceTint = Color(Palette.LIGHT_PRIMARY),
+    surfaceTint = Color.Transparent,
     inverseSurface = Color(Palette.LIGHT_INVERSE_SURFACE),
     inverseOnSurface = Color(Palette.LIGHT_INVERSE_ON_SURFACE),
     error = Color(Palette.LIGHT_ERROR),
@@ -46,21 +50,34 @@ private val LightScheme = lightColorScheme(
     surfaceContainerLowest = Color(Palette.LIGHT_SURFACE_CONTAINER_LOWEST),
 )
 
+/** Leaf shapes: one soft cut corner gives every card and button the same gentle leaf form. */
+private val LeafShapes = Shapes(
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomEnd = 12.dp, bottomStart = 3.dp),
+    medium = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 5.dp),
+    large = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp, bottomEnd = 26.dp, bottomStart = 8.dp),
+    extraLarge = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp, bottomEnd = 30.dp, bottomStart = 10.dp),
+)
+
+/** Modern print style: serif display headings paired with clean sans-serif body text. */
 private val AppTypography = Typography().let { base ->
     base.copy(
-        headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
-        titleLarge = base.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+        displaySmall = base.displaySmall.copy(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold),
+        headlineMedium = base.headlineMedium.copy(fontFamily = FontFamily.Serif, fontWeight = FontWeight.Bold),
+        headlineSmall = base.headlineSmall.copy(fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold),
+        titleLarge = base.titleLarge.copy(fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold),
         titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold),
         labelLarge = base.labelLarge.copy(fontWeight = FontWeight.SemiBold),
     )
 }
 
-/** Sprout uses one calm light theme on every screen. */
+/** Sprout uses one calm light leaf theme on every screen. */
 @Composable
 fun BabyBookTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = LightScheme,
         typography = AppTypography,
+        shapes = LeafShapes,
         content = content,
     )
 }

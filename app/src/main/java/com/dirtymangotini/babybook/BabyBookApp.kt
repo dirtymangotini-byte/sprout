@@ -7,6 +7,7 @@ import com.dirtymangotini.babybook.core.data.BabyRepository
 import com.dirtymangotini.babybook.core.data.DatabaseKeyProvider
 import com.dirtymangotini.babybook.core.data.SettingsStore
 import com.dirtymangotini.babybook.core.data.UpdateChecker
+import com.dirtymangotini.babybook.core.data.UpdateDownloader
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
@@ -16,6 +17,7 @@ class AppContainer(context: Context) {
         BabyRepository(appContext, AppDatabase.open(appContext, databaseKey.getOrCreateKey()), settings)
     }
     val updateChecker = UpdateChecker()
+    val updateDownloader = UpdateDownloader()
 }
 
 class BabyBookApp : Application() {

@@ -46,6 +46,7 @@ import com.dirtymangotini.babybook.core.packs.resolve
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
+import com.dirtymangotini.babybook.core.design.SproutCard
 
 @Composable
 fun GrowthScreen(
@@ -202,12 +203,7 @@ fun GrowthContent(
                     )
                     list.sortedByDescending { it.measuredAt }.forEach { item ->
                         val stat = stats[item.id]
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            contentColor = MaterialTheme.colorScheme.onSurface,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
+                        SproutCard(modifier = Modifier.fillMaxWidth()) {
                             Row(
                                 modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,

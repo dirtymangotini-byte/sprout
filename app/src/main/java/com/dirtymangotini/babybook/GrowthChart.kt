@@ -48,6 +48,7 @@ import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import com.dirtymangotini.babybook.core.design.SproutCard
 
 @Composable
 fun GrowthChartCard(
@@ -76,12 +77,7 @@ fun GrowthChartCard(
     )
     val description = if (selectedText == null) baseDescription else "$baseDescription ${stringResource(R.string.growth_chart_selected, selectedText)}"
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = MaterialTheme.shapes.medium,
-    ) {
+    SproutCard(modifier = modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -140,13 +136,14 @@ fun GrowthChartCard(
             }
             val point = selected
             if (point != null) {
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    shape = MaterialTheme.shapes.small,
+                SproutCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .semantics { liveRegion = LiveRegionMode.Polite },
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    borderColor = MaterialTheme.colorScheme.secondary,
+                    shape = MaterialTheme.shapes.small,
                 ) {
                     Column(
                         modifier = Modifier.padding(12.dp),

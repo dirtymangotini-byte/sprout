@@ -56,6 +56,7 @@ import com.dirtymangotini.babybook.core.model.Units
 import java.math.BigDecimal
 import java.time.ZoneId
 import java.util.Locale
+import com.dirtymangotini.babybook.core.design.SproutCard
 
 enum class LogPreset { GENERAL, BREAST_FEED, BOTTLE_FEED, SLEEP, GROWTH, NOTE }
 
@@ -456,12 +457,7 @@ fun LogScreen(
             EmptyState(stringResource(R.string.no_entries))
         } else {
             logs.take(20).forEach { log ->
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
+                SproutCard(modifier = Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier.padding(start = 14.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,

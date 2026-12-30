@@ -4,6 +4,15 @@ All notable changes to Sprout are listed here. The format follows Keep a Changel
 
 ## [Unreleased]
 
+### Added
+
+- In-app updates: the Updates page has a button that checks for the latest version, downloads it inside Sprout and opens the Android installer. Every newer release is offered, optional or not, and a check now runs when the app opens.
+- The update section, the Today banner and the start-up prompt all download, verify and install the update inside Sprout. The app never sends you to GitHub for an update.
+
+### Changed
+
+- New fresh leaf style with a cool paper background, deep leaf green, indigo and amber accents, outlined cards with a leaf corner, serif headings and a floating bottom bar.
+
 ## [0.1.24] - 2026-12-30
 
 ### Fixed

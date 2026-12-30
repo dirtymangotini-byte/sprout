@@ -33,6 +33,12 @@ class ThemeContrastTest {
         check("light onErrorContainer/errorContainer", Palette.LIGHT_ON_ERROR_CONTAINER, Palette.LIGHT_ERROR_CONTAINER)
         check("light inverseOnSurface/inverseSurface", Palette.LIGHT_INVERSE_ON_SURFACE, Palette.LIGHT_INVERSE_SURFACE)
         check("light inversePrimary/inverseSurface", Palette.LIGHT_INVERSE_PRIMARY, Palette.LIGHT_INVERSE_SURFACE)
+        check("light primary/secondaryContainer", Palette.LIGHT_PRIMARY, Palette.LIGHT_SECONDARY_CONTAINER)
+        check("light tertiaryContainer/primary", Palette.LIGHT_TERTIARY_CONTAINER, Palette.LIGHT_PRIMARY)
+        check("light onSurface/surfaceContainer", Palette.LIGHT_ON_SURFACE, Palette.LIGHT_SURFACE_CONTAINER)
+        check("light onSecondaryContainer/secondaryContainer", Palette.LIGHT_ON_SECONDARY_CONTAINER, Palette.LIGHT_SECONDARY_CONTAINER)
+        check("light onTertiaryContainer/tertiaryContainer", Palette.LIGHT_ON_TERTIARY_CONTAINER, Palette.LIGHT_TERTIARY_CONTAINER)
+        check("light outline/background", Palette.LIGHT_OUTLINE, Palette.LIGHT_BACKGROUND, 3.0)
     }
 
     @Test

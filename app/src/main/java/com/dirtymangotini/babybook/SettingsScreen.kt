@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,6 +51,7 @@ import com.dirtymangotini.babybook.core.design.ScreenTitle
 import com.dirtymangotini.babybook.core.design.SectionTitle
 import com.dirtymangotini.babybook.core.design.SettingsRow
 import com.dirtymangotini.babybook.core.design.SettingSwitchRow
+import com.dirtymangotini.babybook.core.design.SproutCard
 import com.dirtymangotini.babybook.core.packs.resolve
 
 private const val GROUP_CHILD = "child"
@@ -104,6 +104,7 @@ fun SettingsScreen(
             subtitle = stringResource(R.string.settings_region_value, region),
             icon = Icons.Filled.Face,
             onClick = { onOpenGroup(GROUP_CHILD) },
+            tone = 0,
         )
 
         SectionTitle(stringResource(R.string.settings_group_app))
@@ -112,18 +113,21 @@ fun SettingsScreen(
             subtitle = selectedLanguageLabel(langTag),
             icon = Icons.Filled.Language,
             onClick = { onOpenGroup(GROUP_LANGUAGE) },
+            tone = 1,
         )
         SettingsRow(
             title = stringResource(R.string.unit_system),
             subtitle = stringResource(unitLabelRes(settings.unitSystem)),
             icon = Icons.Filled.Straighten,
             onClick = { onOpenGroup(GROUP_UNITS) },
+            tone = 2,
         )
         SettingsRow(
             title = stringResource(R.string.settings_update_section),
             subtitle = stringResource(R.string.settings_updates_summary),
             icon = Icons.Filled.SystemUpdate,
             onClick = { onOpenGroup(GROUP_UPDATES) },
+            tone = 0,
         )
 
         SectionTitle(stringResource(R.string.settings_group_data))
@@ -132,12 +136,14 @@ fun SettingsScreen(
             subtitle = stringResource(R.string.settings_data_summary),
             icon = Icons.Filled.Share,
             onClick = { onOpenGroup(GROUP_DATA) },
+            tone = 1,
         )
         SettingsRow(
             title = stringResource(R.string.settings_about_section),
             subtitle = stringResource(R.string.settings_about_summary),
             icon = Icons.Filled.Info,
             onClick = { onOpenGroup(GROUP_ABOUT) },
+            tone = 2,
         )
     }
 }
@@ -209,12 +215,14 @@ private fun SettingsChildGroup(
         subtitle = stringResource(R.string.region),
         icon = Icons.Filled.Edit,
         onClick = onEditChild,
+        tone = 0,
     )
     SettingsRow(
         title = stringResource(R.string.settings_add_child),
         subtitle = stringResource(R.string.add_child),
         icon = Icons.Filled.PersonAdd,
         onClick = onAddChild,
+        tone = 1,
     )
     SettingsRow(
         title = stringResource(R.string.settings_delete_child),
@@ -247,12 +255,7 @@ private fun SettingsLanguageGroup() {
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = MaterialTheme.shapes.large,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    SproutCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(vertical = 4.dp)) {
             AppLanguages.forEach { language ->
                 RadioRow(
@@ -269,12 +272,7 @@ private fun SettingsLanguageGroup() {
 @Composable
 private fun SettingsUnitsGroup(viewModel: MainViewModel) {
     val settings by viewModel.settingsState.collectAsStateWithLifecycle()
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = MaterialTheme.shapes.large,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
+    SproutCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(vertical = 4.dp)) {
             listOf(
                 Triple("region", R.string.unit_auto, Icons.Filled.Public),
@@ -295,16 +293,9 @@ private fun SettingsUnitsGroup(viewModel: MainViewModel) {
 @Composable
 private fun SettingsUpdatesGroup(viewModel: MainViewModel, onOpenWhatsNew: () -> Unit) {
     val settings by viewModel.settingsState.collectAsStateWithLifecycle()
-    val updateInfo by viewModel.updateInfo.collectAsStateWithLifecycle()
-    val uriHandler = LocalUriHandler.current
 
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = MaterialTheme.shapes.large,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+    SproutCard(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
             SettingSwitchRow(
                 title = stringResource(R.string.update_check),
                 summary = stringResource(R.string.update_check_summary),
@@ -312,25 +303,15 @@ private fun SettingsUpdatesGroup(viewModel: MainViewModel, onOpenWhatsNew: () ->
                 onCheckedChange = { viewModel.setUpdateCheckEnabled(it) },
                 icon = Icons.Filled.SystemUpdate,
             )
-            updateInfo?.let { info ->
-                Text(
-                    text = stringResource(R.string.update_available_body, info.versionName),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 4.dp),
-                )
-                TextButton(
-                    onClick = { runCatching { uriHandler.openUri(info.releaseUrl) } },
-                    modifier = Modifier.heightIn(min = MinTouchTarget),
-                ) { Text(stringResource(R.string.update_open)) }
-            }
         }
     }
+    UpdateSettingsCard(viewModel)
     SettingsRow(
         title = stringResource(R.string.settings_changelog),
         subtitle = stringResource(R.string.whats_new),
         icon = Icons.Filled.NewReleases,
         onClick = onOpenWhatsNew,
+        tone = 2,
     )
 }
 
@@ -341,12 +322,14 @@ private fun SettingsDataGroup(onOpenShare: () -> Unit, onOpenCsv: () -> Unit) {
         subtitle = stringResource(R.string.settings_data_summary),
         icon = Icons.Filled.Share,
         onClick = onOpenShare,
+        tone = 1,
     )
     SettingsRow(
         title = stringResource(R.string.csv_title),
         subtitle = stringResource(R.string.share_csv_import_open),
         icon = Icons.Filled.UploadFile,
         onClick = onOpenCsv,
+        tone = 2,
     )
 }
 
@@ -377,6 +360,7 @@ private fun SettingsAboutGroup(viewModel: MainViewModel) {
         subtitle = stringResource(R.string.pack_review_source_hint),
         icon = Icons.Filled.OpenInBrowser,
         onClick = { runCatching { uriHandler.openUri(BuildConfig.REPO_URL) } },
+        tone = 0,
     )
     Text(
         text = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),

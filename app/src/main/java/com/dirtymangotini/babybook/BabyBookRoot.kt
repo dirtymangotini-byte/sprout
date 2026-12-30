@@ -1,6 +1,7 @@
 package com.dirtymangotini.babybook
 
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,6 +74,16 @@ fun BabyBookRoot(viewModel: MainViewModel) {
     val ready by viewModel.ready.collectAsStateWithLifecycle()
     val children by viewModel.children.collectAsStateWithLifecycle()
     val backupPreview by viewModel.backupPreview.collectAsStateWithLifecycle()
+    val updateState by viewModel.updateState.collectAsStateWithLifecycle()
+    val openInstallPermission by viewModel.openInstallPermission.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    LaunchedEffect(openInstallPermission) {
+        if (openInstallPermission) {
+            UpdateInstaller.openInstallPermission(context)
+            viewModel.consumeOpenInstallPermission()
+        }
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         when {
@@ -89,6 +100,12 @@ fun BabyBookRoot(viewModel: MainViewModel) {
             onMerge = { viewModel.confirmBackupImport(BackupImportMode.MERGE) },
             onKeepBoth = { viewModel.confirmBackupImport(BackupImportMode.KEEP_BOTH) },
             onDismiss = viewModel::dismissBackupPreview,
+        )
+        UpdateDialog(
+            state = updateState,
+            onDismiss = viewModel::dismissUpdateDialog,
+            onDownload = viewModel::downloadUpdate,
+            onInstall = viewModel::installUpdate,
         )
     }
 }
@@ -154,6 +171,9 @@ private fun AppScaffold(viewModel: MainViewModel) {
                     onClick = { navController.navigate("log/${LogPreset.GENERAL.name}") },
                     icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                     text = { Text(stringResource(R.string.action_add)) },
+                    shape = MaterialTheme.shapes.large,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                 )
             }
         },
@@ -282,14 +302,19 @@ private fun AppScaffold(viewModel: MainViewModel) {
 @Composable
 private fun BottomNavBar(currentRoute: String?, onSelect: (String) -> Unit) {
     Surface(
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 10.dp),
+        color = MaterialTheme.colorScheme.surface,
         contentColor = MaterialTheme.colorScheme.onSurface,
-        tonalElevation = 3.dp,
+        shape = MaterialTheme.shapes.extraLarge,
+        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outlineVariant),
+        shadowElevation = 6.dp,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp, vertical = 4.dp),
+                .padding(horizontal = 6.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             topTabs.forEach { tab ->
@@ -303,17 +328,17 @@ private fun BottomNavBar(currentRoute: String?, onSelect: (String) -> Unit) {
                         .weight(1f)
                         .heightIn(min = 56.dp)
                         .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab.route) })
-                        .padding(horizontal = 2.dp, vertical = 6.dp),
+                        .padding(horizontal = 2.dp, vertical = 2.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer,
-                        contentColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
+                        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+                        contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                     ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Icon(
@@ -321,17 +346,16 @@ private fun BottomNavBar(currentRoute: String?, onSelect: (String) -> Unit) {
                                 contentDescription = if (largeText) label else null,
                                 modifier = Modifier.size(22.dp),
                             )
+                            if (!largeText) {
+                                Spacer(Modifier.width(2.dp))
+                                Text(
+                                    text = label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.padding(top = 2.dp),
+                                )
+                            }
                         }
-                    }
-                    if (!largeText) {
-                        Spacer(Modifier.width(2.dp))
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelMedium,
-                            textAlign = TextAlign.Center,
-                            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 4.dp),
-                        )
                     }
                 }
             }

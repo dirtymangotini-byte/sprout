@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -21,6 +20,7 @@ import com.dirtymangotini.babybook.core.packs.LocalizedText
 import com.dirtymangotini.babybook.core.packs.PackSource
 import com.dirtymangotini.babybook.core.packs.resolve
 import java.util.Locale
+import com.dirtymangotini.babybook.core.design.SproutCard
 
 @Composable
 fun PackItemCard(
@@ -37,12 +37,7 @@ fun PackItemCard(
 ) {
     val uriHandler = LocalUriHandler.current
     val ageLabel = ageRange?.resolve(langTag).orEmpty()
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = MaterialTheme.shapes.medium,
-    ) {
+    SproutCard(modifier = modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),

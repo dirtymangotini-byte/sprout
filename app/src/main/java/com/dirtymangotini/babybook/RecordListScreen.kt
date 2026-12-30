@@ -58,6 +58,7 @@ import com.dirtymangotini.babybook.core.packs.ScheduleItem
 import com.dirtymangotini.babybook.core.packs.resolve
 import java.time.LocalDate
 import java.util.Locale
+import com.dirtymangotini.babybook.core.design.SproutCard
 
 data class HealthRecordInput(
     val id: String?,
@@ -305,12 +306,7 @@ fun RecordListContent(
         ) { Text(stringResource(addResFor(kind))) }
 
         if (formOpen) {
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
+            SproutCard(modifier = Modifier.fillMaxWidth()) {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -435,12 +431,7 @@ fun RecordListContent(
             EmptyState(stringResource(emptyResFor(kind)))
         }
         recorded.forEach { record ->
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
+            SproutCard(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
                     verticalAlignment = Alignment.Top,

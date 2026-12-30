@@ -51,6 +51,7 @@ import com.dirtymangotini.babybook.core.exchange.CsvImport
 import com.dirtymangotini.babybook.core.exchange.CsvTarget
 import com.dirtymangotini.babybook.core.model.MeasurementType
 import java.time.ZoneId
+import com.dirtymangotini.babybook.core.design.SproutCard
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -224,12 +225,7 @@ fun CsvScreen(viewModel: MainViewModel, onDone: () -> Unit) {
                     SectionTitle(stringResource(R.string.csv_preview_title))
                     InfoBanner(stringResource(R.string.csv_preview_rows, parse.drafts.size, parse.skipped))
                     parse.drafts.take(5).forEach { draft ->
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            contentColor = MaterialTheme.colorScheme.onSurface,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
+                        SproutCard(modifier = Modifier.fillMaxWidth()) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 Text(
                                     text = formatEpochDateTime(draft.occurredAt, locale, ZoneId.systemDefault()),
