@@ -4,6 +4,10 @@ All notable changes to Sprout are listed here. The format follows Keep a Changel
 
 ## [Unreleased]
 
+### Fixed
+
+- Wet nappy, dirty nappy and nappy log prompts now use sentence case inside the label, and keep the German noun capital.
+
 ## [0.1.23] - 2026-12-30
 
 ### Changed
