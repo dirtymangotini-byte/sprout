@@ -446,10 +446,10 @@ private class ChartPlotBounds(
     height: Float,
     density: androidx.compose.ui.unit.Density,
 ) {
-    val left: Float = with(density) { 44.dp.toPx() }.coerceAtMost(width * 0.25f)
-    val right: Float = width - with(density) { 8.dp.toPx() }
-    val top: Float = with(density) { 34.dp.toPx() }
-    val bottom: Float = height - with(density) { 28.dp.toPx() }
+    val left: Float = with(density) { 56.dp.toPx() }.coerceAtMost(width * 0.28f)
+    val right: Float = width - with(density) { 72.dp.toPx() }
+    val top: Float = with(density) { 40.dp.toPx() }
+    val bottom: Float = height - with(density) { 36.dp.toPx() }
 
     fun x(xValue: Double, geometry: ChartResolver.ChartGeometry): Float {
         val span = (geometry.xMax - geometry.xMin).takeIf { it > 0.0 } ?: 1.0
