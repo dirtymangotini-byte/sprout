@@ -146,6 +146,7 @@ def tap_clickable_for_text(label, contains=True, index=0):
         return False
     target = clickable_containing(c[0], c[1])
     if target is None:
+        # fall back to tapping the text node itself
         tap_node(node)
         return True
     tap_node(target)
@@ -226,6 +227,7 @@ def screenshot(name):
 
 
 def input_text(text):
+    # adb input text uses %s for space
     escaped = text.replace(" ", "%s")
     adb("shell", "input", "text", escaped)
     time.sleep(0.5)
@@ -305,6 +307,7 @@ def install_and_launch(apk):
             break
     time.sleep(4)
     lc = adb("logcat", "-d", timeout=60)
+    # write full logcat to file for artifact
     try:
         os.makedirs(SHOTS_DIR, exist_ok=True)
         with open(os.path.join(SHOTS_DIR, "_logcat_full.txt"), "w") as handle:
@@ -358,13 +361,15 @@ def main():
     log(f"=== Sprout screenshot journey: {apk} ===")
     os.makedirs(SHOTS_DIR, exist_ok=True)
 
+    # 1. Fresh install + onboarding
     if not install_and_launch(apk):
         log("aborting journey: app did not launch")
         sys.exit(1)
-    wait_text("add child", 25)
+    wait_text("date of birth", 25)
     screenshot("01_onboarding.png")
     save_ui("ui_01_onboarding")
 
+    # Fill onboarding form
     root = dump_ui()
     edits = find_nodes(root, cls="EditText")
     if edits:
@@ -381,9 +386,11 @@ def main():
         tap_node(edits[2]); time.sleep(0.5)
         input_text("Child")
 
-    tap_clickable_below("date of birth")
+    # date of birth: tap the clickable field button (first 'not set' value)
+    tap_clickable_for_text("not set", contains=False)
     time.sleep(2)
     save_ui("ui_dob_open")
+    # select day 15
     tap_text("15")
     time.sleep(1)
     save_ui("ui_dob_after15")
@@ -391,27 +398,39 @@ def main():
     time.sleep(1)
     save_ui("ui_dob_after_save")
 
+    # region: tap the clickable chip containing the label
     tap_clickable_for_text("england (uk)")
     time.sleep(0.5)
 
+    # scroll down to reveal submit button
+    w, h = screen_size()
+    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.75)), str(w // 2), str(int(h * 0.25)), "400")
+    time.sleep(1)
+    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.75)), str(w // 2), str(int(h * 0.25)), "400")
+    time.sleep(1)
+    # submit
     tap_text("add child")
     time.sleep(5)
     save_ui("ui_01b_after_submit")
 
+    # 2. Today
     wait_text("add", 20)
     screenshot("02_today.png")
     save_ui("ui_02_today")
 
+    # quick log
     tap_text("wet", contains=True)
     time.sleep(2)
     screenshot("03_today_quick_log.png")
 
+    # 3. Red book
     tap_tab(1)
     time.sleep(2)
     wait_text("immunisations", 15)
     screenshot("04_redbook.png")
     save_ui("ui_04_redbook")
 
+    # record screens
     for label, slug in [("immunisations", "immunisations"),
                         ("screening and checks", "screening"),
                         ("reviews", "reviews"),
@@ -423,6 +442,7 @@ def main():
         tap_text("go back")
         time.sleep(2)
 
+    # 4. Growth
     tap_tab(2)
     time.sleep(2)
     save_ui("ui_after_tab2")
@@ -430,6 +450,7 @@ def main():
     screenshot("06_growth.png")
     save_ui("ui_06_growth")
 
+    # 5. Settings
     tap_tab(3)
     time.sleep(2)
     save_ui("ui_after_tab3")
@@ -439,6 +460,7 @@ def main():
 
     talkback_check()
 
+    # 6. 200% text scale (English)
     adb("shell", "settings", "put", "system", "font_scale", "2.0")
     time.sleep(1)
     adb("shell", "am", "force-stop", PKG)
@@ -451,12 +473,18 @@ def main():
     time.sleep(2)
     screenshot("12_large_text_growth.png")
 
+    # 7. RTL via Arabic language (last; no switch back needed)
     adb("shell", "settings", "put", "system", "font_scale", "1.0")
     time.sleep(1)
     tap_tab(3)
     time.sleep(2)
-    tap_text("العربية")
-    time.sleep(5)
+    w, h = screen_size()
+    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.75)), str(w // 2), str(int(h * 0.25)), "400")
+    time.sleep(1)
+    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.75)), str(w // 2), str(int(h * 0.25)), "400")
+    time.sleep(1)
+    tap_clickable_for_text("العربية")
+    time.sleep(6)
     global RTL
     RTL = True
     screenshot("08_rtl_settings.png")
