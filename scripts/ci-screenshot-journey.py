@@ -483,39 +483,27 @@ def main():
     time.sleep(2)
     screenshot("12_large_text_growth.png")
 
-    # 7. RTL via Arabic language (last; no switch back needed)
+    # 7. RTL via Arabic system locale
     adb("shell", "settings", "put", "system", "font_scale", "1.0")
+    adb("shell", "settings", "put", "system", "system_locales", "ar")
     time.sleep(1)
     adb("shell", "am", "force-stop", PKG)
     time.sleep(2)
     adb("shell", "am", "start", "-n", MAIN_ACTIVITY)
-    time.sleep(6)
-    wait_text("add", 20)
-    tap_tab(3)
-    time.sleep(2)
-    # reveal the Arabic language option (scroll only until it appears)
-    for _ in range(8):
-        root = dump_ui()
-        if root is not None and find_nodes(root, text="العربية"):
-            break
-        w, h = screen_size()
-        adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.65)), str(w // 2), str(int(h * 0.35)), "300")
-        time.sleep(1)
-    save_ui("ui_before_arabic")
-    tap_clickable_for_text("العربية")
     time.sleep(8)
     global RTL
     RTL = True
-    # language switch recreates the activity on the start destination (today);
-    # navigate to settings for the RTL settings screenshot
     tap_tab(3)
     time.sleep(2)
+    save_ui("ui_rtl_settings")
     screenshot("08_rtl_settings.png")
     tap_tab(0)
     time.sleep(2)
+    save_ui("ui_rtl_today")
     screenshot("09_rtl_today.png")
     tap_tab(2)
     time.sleep(2)
+    save_ui("ui_rtl_growth")
     screenshot("10_rtl_growth.png")
 
     log("=== journey complete ===")
