@@ -483,16 +483,26 @@ def main():
     time.sleep(2)
     screenshot("12_large_text_growth.png")
 
-    # 7. RTL via Arabic system locale
+    # 7. RTL via in-app Arabic language switch
     adb("shell", "settings", "put", "system", "font_scale", "1.0")
-    adb("shell", "settings", "put", "system", "system_locales", "ar")
     time.sleep(1)
     adb("shell", "am", "force-stop", PKG)
     time.sleep(2)
     adb("shell", "am", "start", "-n", MAIN_ACTIVITY)
     time.sleep(8)
+    # ensure we are on settings
+    tap_tab(3)
+    time.sleep(2)
+    # scroll just enough to reveal the Arabic option
+    w, h = screen_size()
+    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.7)), str(w // 2), str(int(h * 0.3)), "500")
+    time.sleep(2)
+    save_ui("ui_before_arabic")
+    tap_clickable_for_text("العربية")
+    time.sleep(8)
     global RTL
     RTL = True
+    # language switch recreates activity on start destination (today)
     tap_tab(3)
     time.sleep(2)
     save_ui("ui_rtl_settings")
