@@ -266,10 +266,13 @@ def main():
 
     tap_text("date of birth")
     time.sleep(2)
+    save_ui("ui_dob_open")
     tap_text("15")
-    time.sleep(0.5)
+    time.sleep(1)
+    save_ui("ui_dob_after15")
     tap_text("save")
     time.sleep(1)
+    save_ui("ui_dob_after_save")
 
     tap_text("england (uk)")
     time.sleep(0.5)
