@@ -243,34 +243,32 @@ def screen_size():
 
 def tap_tab(i):
     global RTL
+    if RTL:
+        labels = ["اليوم", "الدفتر الأحمر", "النمو", "الإعدادات"]
+    else:
+        labels = ["today", "red book", "growth", "settings"]
+    label = labels[i]
     w, h = screen_size()
     root = dump_ui()
-    items = []
+    target_c = None
     if root is not None:
         for n in root.iter("node"):
-            if n.get("clickable") != "true":
+            t = (n.get("text") or "").strip()
+            if t.lower() != label.lower():
                 continue
             c = center(n)
-            if c is None:
+            if c is None or c[1] < int(h * 0.8):
                 continue
-            if c[1] < int(h * 0.8):
-                continue
-            b = bounds(n)
-            if b and (b[2] - b[0]) < 40:
-                continue
-            items.append((n, c[0]))
-        items.sort(key=lambda x: x[1])
-        uniq = []
-        for n, x in items:
-            if not uniq or x - uniq[-1][1] > 60:
-                uniq.append((n, x))
-        items = uniq
-    idx = i
-    if RTL and items:
-        idx = len(items) - 1 - i
-    if items and 0 <= idx < len(items):
-        log(f"tap_tab({i}) rtl={RTL}: chose item {idx} of {len(items)} at x={items[idx][1]}")
-        tap_node(items[idx][0])
+            target_c = c
+            break
+    if target_c is not None:
+        clickable = clickable_containing(target_c[0], target_c[1])
+        if clickable is not None:
+            log(f"tap_tab({i}) rtl={RTL}: tapping clickable for '{label}'")
+            tap_node(clickable)
+        else:
+            log(f"tap_tab({i}) rtl={RTL}: no clickable, tapping coords {target_c}")
+            adb("shell", "input", "tap", str(target_c[0]), str(target_c[1]))
     else:
         ii = (3 - i) if RTL else i
         x = w * (2 * ii + 1) // 8
@@ -389,6 +387,10 @@ def main():
     adb("shell", "input", "keyevent", "4")
     time.sleep(1)
 
+    # select sex: male (enables growth charts)
+    tap_clickable_for_text("male")
+    time.sleep(0.5)
+
     # date of birth: tap the clickable field button (second 'not set' value;
     # the first 'not set' is the sex 'not specified' chip)
     tap_clickable_for_text("not set", contains=False, index=1)
@@ -439,11 +441,15 @@ def main():
                         ("screening and checks", "screening"),
                         ("reviews", "reviews"),
                         ("milestones", "milestones")]:
-        tap_text(label)
+        if slug in ("reviews", "milestones"):
+            w, h = screen_size()
+            adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.7)), str(w // 2), str(int(h * 0.3)), "400")
+            time.sleep(1)
+        tap_clickable_for_text(label)
         time.sleep(3)
         wait_text("go back", 15)
         screenshot(f"05_records_{slug}.png")
-        tap_text("go back")
+        tap_clickable_for_text("go back")
         time.sleep(2)
 
     # 4. Growth
