@@ -1,0 +1,154 @@
+=== gradle tail ===
+> Task :app:generateDebugResources
+> Task :app:mergeDebugResources
+> Task :app:packageDebugResources
+
+> Task :core:packs:compileKotlin
+w: file:///home/runner/work/sprout/sprout/core/packs/src/main/kotlin/com/dirtymangotini/babybook/core/packs/PackValidator.kt:150:34 Unchecked cast of 'kotlin.collections.Map<*, *>' to 'kotlin.collections.Map<kotlin.String, kotlin.String>'.
+
+> Task :core:packs:compileJava NO-SOURCE
+> Task :core:packs:classes UP-TO-DATE
+> Task :core:packs:jar
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :core:data:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :core:design:extractDeepLinksDebug
+> Task :core:design:processDebugManifest
+> Task :core:data:processDebugManifest
+> Task :core:exchange:extractDeepLinksDebug
+> Task :core:exchange:processDebugManifest
+> Task :core:data:compileDebugLibraryResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :core:data:parseDebugLocalResources
+> Task :core:design:compileDebugLibraryResources
+> Task :core:design:parseDebugLocalResources
+> Task :core:design:generateDebugRFile
+> Task :core:data:generateDebugRFile
+> Task :core:exchange:compileDebugLibraryResources
+> Task :core:data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:exchange:parseDebugLocalResources
+> Task :core:exchange:generateDebugRFile
+> Task :app:processDebugResources
+> Task :core:data:javaPreCompileDebug
+> Task :core:design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:data:kspDebugKotlin
+> Task :core:design:compileDebugKotlin
+> Task :core:design:javaPreCompileDebug
+> Task :core:design:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:design:bundleLibCompileToJarDebug
+> Task :core:exchange:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:exchange:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
+> Task :app:preDebugUnitTestBuild
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :core:data:mergeDebugShaders
+> Task :core:data:compileDebugShaders NO-SOURCE
+> Task :core:data:generateDebugAssets UP-TO-DATE
+> Task :core:data:packageDebugAssets
+> Task :core:design:mergeDebugShaders
+> Task :core:design:compileDebugShaders NO-SOURCE
+> Task :core:design:generateDebugAssets UP-TO-DATE
+> Task :core:design:packageDebugAssets
+> Task :core:exchange:mergeDebugShaders
+> Task :core:exchange:compileDebugShaders NO-SOURCE
+> Task :core:exchange:generateDebugAssets UP-TO-DATE
+> Task :core:exchange:packageDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:generateDebugUnitTestConfig
+> Task :core:design:bundleLibRuntimeToJarDebug
+> Task :core:design:processDebugJavaRes
+> Task :core:data:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:data:generateDebugUnitTestStubRFile
+> Task :core:data:javaPreCompileDebugUnitTest
+> Task :core:design:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:design:generateDebugUnitTestStubRFile
+> Task :core:design:compileDebugUnitTestKotlin
+> Task :core:design:javaPreCompileDebugUnitTest
+> Task :core:design:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core:design:processDebugUnitTestJavaRes
+> Task :core:design:testDebugUnitTest
+> Task :core:exchange:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:exchange:generateDebugUnitTestStubRFile
+> Task :core:exchange:javaPreCompileDebugUnitTest
+> Task :core:data:compileDebugKotlin
+> Task :core:data:compileDebugJavaWithJavac
+> Task :core:data:bundleLibCompileToJarDebug
+> Task :core:data:bundleLibRuntimeToJarDebug
+> Task :core:data:processDebugJavaRes
+> Task :core:data:kspDebugUnitTestKotlin
+> Task :core:data:compileDebugUnitTestKotlin
+> Task :core:data:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core:data:processDebugUnitTestJavaRes
+> Task :core:data:testDebugUnitTest
+> Task :core:exchange:compileDebugKotlin
+> Task :core:exchange:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:exchange:bundleLibCompileToJarDebug
+> Task :core:exchange:bundleLibRuntimeToJarDebug
+> Task :core:exchange:processDebugJavaRes
+> Task :core:exchange:compileDebugUnitTestKotlin
+> Task :core:exchange:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core:exchange:processDebugUnitTestJavaRes
+> Task :core:exchange:testDebugUnitTest
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/sprout/sprout/app/src/main/java/com/dirtymangotini/babybook/MainViewModel.kt:364:28 Unresolved reference 'restoreLog'.
+e: file:///home/runner/work/sprout/sprout/app/src/main/java/com/dirtymangotini/babybook/MainViewModel.kt:368:28 Unresolved reference 'restoreMeasurement'.
+e: file:///home/runner/work/sprout/sprout/app/src/main/java/com/dirtymangotini/babybook/MainViewModel.kt:372:28 Unresolved reference 'restoreNote'.
+e: file:///home/runner/work/sprout/sprout/app/src/main/java/com/dirtymangotini/babybook/MainViewModel.kt:376:28 Unresolved reference 'restoreAllergy'.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798635879138.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 11s
+96 actionable tasks: 96 executed
+=== test failures ===
+=== untracked/status ===
+ M app/src/main/assets/packs/uk-eng/pack.json
+ M app/src/main/assets/packs/usa/pack.json
+ M app/src/main/java/com/dirtymangotini/babybook/BabyBookRoot.kt
+ M app/src/main/java/com/dirtymangotini/babybook/GrowthScreen.kt
+ M app/src/main/java/com/dirtymangotini/babybook/LogScreen.kt
+ M app/src/main/java/com/dirtymangotini/babybook/MainViewModel.kt
+ M app/src/main/java/com/dirtymangotini/babybook/RedBookScreen.kt
+ M app/src/main/java/com/dirtymangotini/babybook/SettingsScreen.kt
+ M app/src/main/java/com/dirtymangotini/babybook/TodayScreen.kt
+ M app/src/main/res/values-ar/strings.xml
+ M app/src/main/res/values-de/strings.xml
+ M app/src/main/res/values-en-rUS/strings.xml
+ M app/src/main/res/values-es/strings.xml
+ M app/src/main/res/values-fr/strings.xml
+ M app/src/main/res/values-pl/strings.xml
+ M app/src/main/res/values-ur/strings.xml
+ M app/src/main/res/values/colors.xml
+ M app/src/main/res/values/strings.xml
+ M app/src/main/res/values/themes.xml
+ M app/src/test/java/com/dirtymangotini/babybook/GrowthUiTest.kt
+ M app/src/test/java/com/dirtymangotini/babybook/RecordUiTest.kt
+ M app/src/test/java/com/dirtymangotini/babybook/ScreenshotTest.kt
+ M core/design/src/main/kotlin/com/dirtymangotini/babybook/core/design/Components.kt
+ M core/design/src/main/kotlin/com/dirtymangotini/babybook/core/design/Palette.kt
+ M core/design/src/main/kotlin/com/dirtymangotini/babybook/core/design/Theme.kt
+ M core/design/src/test/kotlin/com/dirtymangotini/babybook/core/design/ThemeContrastTest.kt
+ M scripts/ci-screenshot-journey.py
+ M tools/check_accessibility.py
+?? .debug/
+?? scripts/refresh_copy.py
+?? scripts/ui-code.patch
