@@ -488,13 +488,17 @@ def main():
     time.sleep(1)
     tap_tab(3)
     time.sleep(2)
-    w, h = screen_size()
-    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.75)), str(w // 2), str(int(h * 0.25)), "400")
-    time.sleep(1)
-    adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.75)), str(w // 2), str(int(h * 0.25)), "400")
-    time.sleep(1)
+    # reveal the Arabic language option (scroll only until it appears)
+    for _ in range(8):
+        root = dump_ui()
+        if root is not None and find_nodes(root, text="العربية"):
+            break
+        w, h = screen_size()
+        adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.65)), str(w // 2), str(int(h * 0.35)), "300")
+        time.sleep(1)
+    save_ui("ui_before_arabic")
     tap_clickable_for_text("العربية")
-    time.sleep(6)
+    time.sleep(8)
     global RTL
     RTL = True
     # language switch recreates the activity on the start destination (today);
