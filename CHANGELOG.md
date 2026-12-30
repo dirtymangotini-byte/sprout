@@ -4,6 +4,8 @@ all notable changes to Sprout are listed here. the format follows keep a changel
 
 ## [Unreleased]
 
+## [0.1.10] - 2026-12-30
+
 ## [0.1.9] - 2026-12-30
 
 ## [0.1.8] - 2026-12-30
