@@ -41,6 +41,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -119,6 +121,7 @@ private fun AppScaffold(viewModel: MainViewModel) {
     val currentRoute = backStackEntry?.destination?.route
     val openWhatsNew by viewModel.openWhatsNew.collectAsStateWithLifecycle()
     val isTopLevel = topTabs.any { it.route == currentRoute }
+    val addLabel = stringResource(R.string.action_add)
 
     LaunchedEffect(Unit) {
         viewModel.messages.collect { message ->
@@ -169,6 +172,7 @@ private fun AppScaffold(viewModel: MainViewModel) {
             if (currentRoute == ROUTE_TODAY) {
                 ExtendedFloatingActionButton(
                     onClick = { navController.navigate("log/${LogPreset.GENERAL.name}") },
+                    modifier = Modifier.semantics { contentDescription = addLabel },
                     icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                     text = { Text(stringResource(R.string.action_add)) },
                     shape = MaterialTheme.shapes.large,

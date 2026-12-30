@@ -135,6 +135,25 @@ def clickable_containing(cx, cy):
     return candidates[0][0]
 
 
+def tap_clickable_for_desc(label, contains=True, index=0):
+    root = dump_ui()
+    ns = find_nodes(root, desc=label, contains=contains)
+    if not ns:
+        log(f"tap_clickable_for_desc: content-desc not found '{label}'")
+        return False
+    node = ns[index]
+    c = center(node)
+    if not c:
+        log(f"tap_clickable_for_desc: no center '{label}'")
+        return False
+    target = clickable_containing(c[0], c[1])
+    if target is None:
+        tap_node(node)
+        return True
+    tap_node(target)
+    return True
+
+
 def tap_clickable_for_text(label, contains=True, index=0):
     root = dump_ui()
     ns = find_nodes(root, text=label, contains=contains)
@@ -190,9 +209,10 @@ def tap_clickable_below(label, contains=True, index=0):
     return True
 
 
-def tap_clickable_scrolling(label, contains=True, attempts=4):
+def tap_clickable_scrolling(label, contains=True, attempts=4, by_desc=False):
     for _ in range(attempts):
-        if tap_clickable_for_text(label, contains=contains):
+        found = tap_clickable_for_desc(label, contains=contains) if by_desc else tap_clickable_for_text(label, contains=contains)
+        if found:
             return True
         w, h = screen_size()
         adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.72)), str(w // 2), str(int(h * 0.32)), "400")
@@ -519,8 +539,12 @@ def main():
     save_ui("ui_02_today")
 
     # quick log screen (opens from the Today Add button)
-    tap_clickable_scrolling("add")
-    wait_text("add to today", 15)
+    if not tap_clickable_scrolling("add", by_desc=True):
+        log("aborting: Today Add button not found")
+        sys.exit(1)
+    if not wait_text("add to today", 15):
+        log("aborting: Quick log screen did not open")
+        sys.exit(1)
     time.sleep(1)
     screenshot("03_today_quick_log.png")
     save_ui("ui_03_quick_log")
@@ -642,8 +666,12 @@ def main():
     time.sleep(1)
     save_ui("ui_11_large_text_today")
     screenshot("11_large_text_today.png")
-    tap_clickable_scrolling("add")
-    wait_text("add to today", 15)
+    if not tap_clickable_scrolling("add", by_desc=True):
+        log("aborting: large text Today Add button not found")
+        sys.exit(1)
+    if not wait_text("add to today", 15):
+        log("aborting: large text Quick log screen did not open")
+        sys.exit(1)
     time.sleep(1)
     screenshot("17_large_text_quick_log.png")
     tap_clickable_for_text("go back")
@@ -697,8 +725,12 @@ def main():
     # Arabic Today
     save_ui("ui_rtl_today")
     screenshot("09_rtl_today.png")
-    tap_clickable_scrolling("إضافة")
-    wait_text("إضافة إلى اليوم", 15)
+    if not tap_clickable_scrolling("إضافة", by_desc=True):
+        log("aborting: RTL Today Add button not found")
+        sys.exit(1)
+    if not wait_text("إضافة إلى اليوم", 15):
+        log("aborting: RTL Quick log screen did not open")
+        sys.exit(1)
     time.sleep(1)
     screenshot("14_rtl_quick_log.png")
     save_ui("ui_14_rtl_quick_log")
