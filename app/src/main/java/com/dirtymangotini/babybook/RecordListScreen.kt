@@ -286,7 +286,7 @@ fun RecordListContent(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 104.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 160.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         header()
