@@ -101,6 +101,45 @@ def tap_text(label, contains=True, index=0):
     return True
 
 
+def clickable_containing(cx, cy):
+    root = dump_ui()
+    if root is None:
+        return None
+    candidates = []
+    for n in root.iter("node"):
+        if n.get("clickable") != "true":
+            continue
+        b = bounds(n)
+        if not b:
+            continue
+        x1, y1, x2, y2 = b
+        if x1 <= cx <= x2 and y1 <= cy <= y2:
+            candidates.append((n, (x2 - x1) * (y2 - y1)))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda c: c[1])
+    return candidates[0][0]
+
+
+def tap_clickable_for_text(label, contains=True, index=0):
+    root = dump_ui()
+    ns = find_nodes(root, text=label, contains=contains)
+    if not ns:
+        log(f"tap_clickable_for_text: text not found '{label}'")
+        return False
+    node = ns[index]
+    c = center(node)
+    if not c:
+        log(f"tap_clickable_for_text: no center '{label}'")
+        return False
+    target = clickable_containing(c[0], c[1])
+    if target is None:
+        tap_node(node)
+        return True
+    tap_node(target)
+    return True
+
+
 def wait_text(label, timeout=15, contains=True):
     deadline = time.time() + timeout
     while time.time() < deadline:
@@ -264,7 +303,7 @@ def main():
         tap_node(edits[2]); time.sleep(0.5)
         input_text("Child")
 
-    tap_text("date of birth")
+    tap_clickable_for_text("date of birth")
     time.sleep(2)
     save_ui("ui_dob_open")
     tap_text("15")
@@ -274,7 +313,7 @@ def main():
     time.sleep(1)
     save_ui("ui_dob_after_save")
 
-    tap_text("england (uk)")
+    tap_clickable_for_text("england (uk)")
     time.sleep(0.5)
 
     tap_text("add child")
