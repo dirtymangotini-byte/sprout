@@ -1,6 +1,8 @@
 name: preview fresh leaf style and in-app updates
 
 on:
+  push:
+    branches: [preview/ui-update]
   workflow_dispatch:
 
 permissions:
