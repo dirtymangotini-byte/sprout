@@ -1,0 +1,59 @@
+name: record screenshot goldens
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/record-goldens.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: set up jdk 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: prepare android sdk
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          SDKMGR="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKMGR" ]; then
+            yes | "$SDKMGR" --licenses > /dev/null || true
+            "$SDKMGR" "platforms;android-35" "build-tools;35.0.0" "platform-tools" > /dev/null
+          fi
+
+      - name: set up gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: record goldens
+        run: ./gradlew testDebugUnitTest -Pscreenshot.record=true --console=plain
+
+      - name: commit goldens
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --short
+          if git diff --quiet; then
+            echo "no golden changes"
+            exit 0
+          fi
+          git add app/src/test/screenshots
+          git commit -m "test: record screenshot goldens for the new chart layout"
+          git push
