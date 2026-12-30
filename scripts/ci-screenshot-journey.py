@@ -385,6 +385,9 @@ def main():
     if len(edits) >= 3:
         tap_node(edits[2]); time.sleep(0.5)
         input_text("Child")
+    # dismiss the on-screen keyboard so taps land on the form, not the keys
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1)
 
     # date of birth: tap the clickable field button (second 'not set' value;
     # the first 'not set' is the sex 'not specified' chip)
