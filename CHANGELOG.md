@@ -4,6 +4,8 @@ All notable changes to Sprout are listed here. The format follows Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.25] - 2026-12-30
+
 ### Added
 
 - In-app updates: the Updates page has a button that checks for the latest version, downloads it inside Sprout and opens the Android installer. Every newer release is offered, optional or not, and a check now runs when the app opens.
