@@ -140,6 +140,41 @@ def tap_clickable_for_text(label, contains=True, index=0):
     return True
 
 
+def tap_clickable_below(label, contains=True, index=0):
+    root = dump_ui()
+    ns = find_nodes(root, text=label, contains=contains)
+    if not ns:
+        log(f"tap_clickable_below: text not found '{label}'")
+        return False
+    node = ns[index]
+    lb = bounds(node)
+    if not lb:
+        return False
+    label_bottom = lb[3]
+    label_cx = (lb[0] + lb[2]) // 2
+    candidates = []
+    if root is None:
+        return False
+    for n in root.iter("node"):
+        if n.get("clickable") != "true":
+            continue
+        b = bounds(n)
+        if not b:
+            continue
+        x1, y1, x2, y2 = b
+        if y1 < label_bottom - 5:
+            continue
+        if not (x1 - 20 <= label_cx <= x2 + 20):
+            continue
+        candidates.append((n, y1 - label_bottom))
+    if not candidates:
+        log(f"tap_clickable_below: no clickable below '{label}'")
+        return False
+    candidates.sort(key=lambda c: c[1])
+    tap_node(candidates[0][0])
+    return True
+
+
 def wait_text(label, timeout=15, contains=True):
     deadline = time.time() + timeout
     while time.time() < deadline:
@@ -303,7 +338,7 @@ def main():
         tap_node(edits[2]); time.sleep(0.5)
         input_text("Child")
 
-    tap_clickable_for_text("date of birth")
+    tap_clickable_below("date of birth")
     time.sleep(2)
     save_ui("ui_dob_open")
     tap_text("15")
