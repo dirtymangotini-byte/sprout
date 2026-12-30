@@ -37,10 +37,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -158,6 +158,7 @@ private fun AppScaffold(viewModel: MainViewModel) {
             }
         },
     ) { innerPadding ->
+
         NavHost(
             navController = navController,
             startDestination = ROUTE_TODAY,
@@ -280,6 +281,9 @@ private fun BottomNavBar(currentRoute: String?, onSelect: (String) -> Unit) {
             topTabs.forEach { tab ->
                 val selected = currentRoute == tab.route
                 val label = stringResource(tab.labelRes)
+                // At large text sizes show the icon only, so the label cannot clip or overlap.
+                // The icon keeps the label as its content description for screen readers.
+                val largeText = LocalDensity.current.fontScale > 1.3f
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -300,22 +304,21 @@ private fun BottomNavBar(currentRoute: String?, onSelect: (String) -> Unit) {
                         ) {
                             Icon(
                                 imageVector = tab.icon,
-                                contentDescription = null,
+                                contentDescription = if (largeText) label else null,
                                 modifier = Modifier.size(22.dp),
                             )
                         }
                     }
-                    Spacer(Modifier.width(2.dp))
-                    Text(
-                        text = label,
-                        style = MaterialTheme.typography.labelMedium,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        softWrap = false,
-                        overflow = TextOverflow.Clip,
-                        color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
+                    if (!largeText) {
+                        Spacer(Modifier.width(2.dp))
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = TextAlign.Center,
+                            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                    }
                 }
             }
         }
