@@ -16,8 +16,10 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -50,6 +52,7 @@ import com.dirtymangotini.babybook.core.data.HealthRecordEntity
 import com.dirtymangotini.babybook.core.design.ChoiceChip
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
 import com.dirtymangotini.babybook.core.design.ScreenTitle
+import com.dirtymangotini.babybook.core.design.SectionPanel
 import com.dirtymangotini.babybook.core.design.SectionTitle
 import com.dirtymangotini.babybook.core.model.RecordKind
 import com.dirtymangotini.babybook.core.packs.PackSource
@@ -58,6 +61,7 @@ import com.dirtymangotini.babybook.core.packs.ScheduleItem
 import com.dirtymangotini.babybook.core.packs.resolve
 import java.time.LocalDate
 import java.util.Locale
+import com.dirtymangotini.babybook.core.design.SproutCard
 
 data class HealthRecordInput(
     val id: String?,
@@ -289,14 +293,11 @@ fun RecordListContent(
             .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 160.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        header()
-        BackButton(onClick = onBack)
+        ScreenBackBar(onBack = onBack) {
+            header()
+        }
         ScreenTitle(stringResource(titleResFor(kind)))
-        Text(
-            text = stringResource(hintResFor(kind)),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        InfoToggle(text = stringResource(hintResFor(kind)))
 
         Button(
             onClick = { openAdd() },
@@ -305,12 +306,7 @@ fun RecordListContent(
         ) { Text(stringResource(addResFor(kind))) }
 
         if (formOpen) {
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
+            SproutCard(modifier = Modifier.fillMaxWidth()) {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -430,17 +426,16 @@ fun RecordListContent(
             }
         }
 
-        SectionTitle(stringResource(R.string.record_recorded_section))
+        SectionPanel(
+            title = stringResource(R.string.record_recorded_section),
+            icon = Icons.Filled.CheckCircle,
+            tone = 0,
+        ) {
         if (recorded.isEmpty()) {
             EmptyState(stringResource(emptyResFor(kind)))
         }
         recorded.forEach { record ->
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
+            SproutCard(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
                     verticalAlignment = Alignment.Top,
@@ -511,16 +506,17 @@ fun RecordListContent(
                 }
             }
         }
+        }
 
-        SectionTitle(stringResource(R.string.record_pack_schedule))
+        SectionPanel(
+            title = stringResource(R.string.record_pack_schedule),
+            icon = Icons.Filled.Event,
+            tone = 2,
+        ) {
         if (pack == null) {
             EmptyState(stringResource(R.string.record_no_pack))
         } else {
-            Text(
-                text = stringResource(R.string.pack_review_source_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            InfoToggle(text = stringResource(R.string.pack_review_source_hint))
             if (kind == RecordKind.MILESTONE) {
                 if (pack.milestones.isEmpty()) {
                     EmptyState(stringResource(R.string.record_no_schedule))
@@ -559,11 +555,6 @@ fun RecordListContent(
                 }
             }
         }
-
-        Text(
-            text = stringResource(R.string.disclaimer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        }
     }
 }

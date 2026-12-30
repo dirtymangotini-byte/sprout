@@ -51,6 +51,7 @@ import com.dirtymangotini.babybook.core.exchange.CsvImport
 import com.dirtymangotini.babybook.core.exchange.CsvTarget
 import com.dirtymangotini.babybook.core.model.MeasurementType
 import java.time.ZoneId
+import com.dirtymangotini.babybook.core.design.SproutCard
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -75,14 +76,11 @@ fun CsvScreen(viewModel: MainViewModel, onDone: () -> Unit) {
             .padding(horizontal = 20.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ActiveChildBar(viewModel)
-        BackButton(onClick = onDone)
+        ScreenBackBar(onBack = onDone) {
+            ActiveChildBar(viewModel)
+        }
         ScreenTitle(stringResource(R.string.csv_title))
-        Text(
-            stringResource(R.string.share_csv_import_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        InfoToggle(text = stringResource(R.string.share_csv_import_body))
 
         val done = summary
         if (done != null) {
@@ -224,12 +222,7 @@ fun CsvScreen(viewModel: MainViewModel, onDone: () -> Unit) {
                     SectionTitle(stringResource(R.string.csv_preview_title))
                     InfoBanner(stringResource(R.string.csv_preview_rows, parse.drafts.size, parse.skipped))
                     parse.drafts.take(5).forEach { draft ->
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            contentColor = MaterialTheme.colorScheme.onSurface,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
+                        SproutCard(modifier = Modifier.fillMaxWidth()) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 Text(
                                     text = formatEpochDateTime(draft.occurredAt, locale, ZoneId.systemDefault()),
@@ -260,11 +253,6 @@ fun CsvScreen(viewModel: MainViewModel, onDone: () -> Unit) {
             }
         }
 
-        Text(
-            text = stringResource(R.string.disclaimer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 

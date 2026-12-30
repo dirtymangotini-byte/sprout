@@ -4,6 +4,19 @@ All notable changes to Sprout are listed here. The format follows Keep a Changel
 
 ## [Unreleased]
 
+### Added
+
+- In-app updates: the Updates page has a button that checks for the latest version, downloads it inside Sprout and opens the Android installer. Every newer release is offered, optional or not, and a check now runs when the app opens.
+- The update section, the Today banner and the start-up prompt all download, verify and install the update inside Sprout. The app never sends you to GitHub for an update.
+
+### Changed
+
+- New fresh leaf style with a cool paper background, deep leaf green, indigo and amber accents, outlined cards with a leaf corner, serif headings and a floating bottom bar.
+- Release APK is much smaller: R8 code and resource shrinking are on, release builds ship arm64 and armv7 only, and unused library code and resources are stripped.
+- Today quick log buttons save all five core logs in one tap: breast feed, bottle feed, wet nappy, dirty nappy and sleep.
+- Every section now has its own coloured header band, border and layout tone. The active child is a compact header chip that opens the child picker.
+- Helper text, descriptions, disclaimers and source notes are hidden behind info buttons until opened, with shorter labels throughout.
+
 ## [0.1.24] - 2026-12-30
 
 ### Fixed

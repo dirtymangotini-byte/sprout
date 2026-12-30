@@ -35,7 +35,7 @@
     <string name="unit_metric">Metric (kg, cm)</string>
     <string name="unit_imperial">Imperial (lb, in)</string>
     <string name="update_check">Check for updates</string>
-    <string name="update_check_summary">Check GitHub once a day. No child data or device id is sent.</string>
+    <string name="update_check_summary">Check for a new version when the app opens. No child data or device id is sent.</string>
     <string name="whats_new">What’s new</string>
     <string name="repo_link">GitHub repository</string>
     <string name="privacy_title">Privacy</string>
@@ -94,8 +94,17 @@
     <string name="recent_entries">Recent entries</string>
     <string name="no_entries">Nothing logged yet</string>
     <string name="update_available_title">Update available</string>
-    <string name="update_available_body">Version %1$s is on GitHub. This is optional.</string>
-    <string name="update_open">Open release</string>
+    <string name="update_available_body">Version %1$s is ready to install. It downloads and installs inside Sprout.</string>
+    <string name="update_available_version">Version %1$s</string>
+    <string name="update_download_install">Download and install</string>
+    <string name="update_install">Install update</string>
+    <string name="update_later">Later</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_up_to_date">Sprout is up to date.</string>
+    <string name="update_check_failed">Could not check for updates. Try again.</string>
+    <string name="update_downloading">Downloading %1$d%%</string>
+    <string name="update_download_failed">Could not download the update. Try again.</string>
+    <string name="update_downloaded_body">Version %1$s is downloaded. Tap Install to finish.</string>
     <string name="region_not_set">Region not set</string>
     <string name="region_not_set_body">Set a region to see charts, schedules and region words.</string>
     <string name="choose_region">Change region</string>
@@ -468,4 +477,6 @@
     <string name="settings_about_summary">Privacy, sources and version</string>
     <string name="today_quick_title">Quick log</string>
     <string name="today_quick_growth">Growth chart</string>
+    <string name="action_more_info">More info</string>
+    <string name="action_hide_info">Hide info</string>
 </resources>

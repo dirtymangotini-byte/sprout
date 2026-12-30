@@ -13,6 +13,8 @@ import xml.etree.ElementTree as ET
 
 PKG = "com.dirtymangotini.babybook.debug"
 MAIN_ACTIVITY = f"{PKG}/.MainActivity"
+PKG_RELEASE = "com.dirtymangotini.babybook"
+MAIN_ACTIVITY_RELEASE = f"{PKG_RELEASE}/.MainActivity"
 UI_XML = "/sdcard/sprout-ui.xml"
 SHOTS_DIR = os.environ.get("SPROUT_SHOTS_DIR") or "out/screenshots"
 ADB = os.environ.get("ADB") or shutil.which("adb") or "adb"
@@ -133,6 +135,25 @@ def clickable_containing(cx, cy):
     return candidates[0][0]
 
 
+def tap_clickable_for_desc(label, contains=True, index=0):
+    root = dump_ui()
+    ns = find_nodes(root, desc=label, contains=contains)
+    if not ns:
+        log(f"tap_clickable_for_desc: content-desc not found '{label}'")
+        return False
+    node = ns[index]
+    c = center(node)
+    if not c:
+        log(f"tap_clickable_for_desc: no center '{label}'")
+        return False
+    target = clickable_containing(c[0], c[1])
+    if target is None:
+        tap_node(node)
+        return True
+    tap_node(target)
+    return True
+
+
 def tap_clickable_for_text(label, contains=True, index=0):
     root = dump_ui()
     ns = find_nodes(root, text=label, contains=contains)
@@ -188,9 +209,10 @@ def tap_clickable_below(label, contains=True, index=0):
     return True
 
 
-def tap_clickable_scrolling(label, contains=True, attempts=4):
+def tap_clickable_scrolling(label, contains=True, attempts=4, by_desc=False):
     for _ in range(attempts):
-        if tap_clickable_for_text(label, contains=contains):
+        found = tap_clickable_for_desc(label, contains=contains) if by_desc else tap_clickable_for_text(label, contains=contains)
+        if found:
             return True
         w, h = screen_size()
         adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.72)), str(w // 2), str(int(h * 0.32)), "400")
@@ -219,6 +241,59 @@ def save_ui(name):
             log(f"ui dump saved: {name}.xml")
     except Exception as exc:
         log(f"save_ui failed: {name}: {exc}")
+
+
+
+def find_later_node(root):
+    if root is None:
+        return None
+    for label in ("Later", "لاحقًا"):
+        ns = find_nodes(root, text=label, contains=False)
+        if ns:
+            return ns[0]
+    return None
+
+
+def dismiss_update_dialog(shot=None, timeout=5):
+    """Dismiss the start-up update prompt if it is shown. Return True when it was shown."""
+    deadline = time.time() + timeout
+    root = None
+    while time.time() < deadline:
+        candidate = dump_ui()
+        if find_later_node(candidate) is not None:
+            root = candidate
+            break
+        time.sleep(1)
+    if root is None:
+        log("update dialog: not shown")
+        return False
+    if shot:
+        time.sleep(1)
+        screenshot(shot)
+        save_ui(shot.replace(".png", ""))
+        root = dump_ui() or root
+    node = find_later_node(root)
+    if node is not None:
+        c = center(node)
+        target = clickable_containing(c[0], c[1]) if c else None
+        tap_node(target or node)
+    time.sleep(1.5)
+    log("update dialog: dismissed with Later")
+    return True
+
+
+def tap_clickable_containing_text(label, contains=False, index=0):
+    root = dump_ui()
+    ns = find_nodes(root, text=label, contains=contains)
+    if not ns:
+        log(f"tap_clickable_containing_text: not found '{label}'")
+        return False
+    node = ns[index]
+    c = center(node)
+    if not c:
+        return False
+    target = clickable_containing(c[0], c[1])
+    return tap_node(target or node)
 
 
 def screenshot(name):
@@ -454,16 +529,22 @@ def main():
     time.sleep(5)
     save_ui("ui_01b_after_submit")
 
-    # 2. Today
+    # 2. Today. On a preview build with an older build number the start-up update
+    # prompt is offered straight away. Take its screenshot and dismiss it with Later.
+    dismiss_update_dialog(shot="02_update_dialog.png", timeout=14)
     wait_text("today", 20)
     sleep_seconds = 2
     time.sleep(sleep_seconds)
     screenshot("02_today.png")
     save_ui("ui_02_today")
 
-    # quick log screen (opens from the Today action tile)
-    tap_clickable_scrolling("bottle feed")
-    wait_text("add to today", 15)
+    # quick log screen (opens from the Today Add button)
+    if not tap_clickable_scrolling("add", by_desc=True):
+        log("aborting: Today Add button not found")
+        sys.exit(1)
+    if not wait_text("add to today", 15):
+        log("aborting: Quick log screen did not open")
+        sys.exit(1)
     time.sleep(1)
     screenshot("03_today_quick_log.png")
     save_ui("ui_03_quick_log")
@@ -509,12 +590,67 @@ def main():
     screenshot("07_settings.png")
     save_ui("ui_07_settings")
     tap_clickable_for_text("language")
-    wait_text("the app language", 15)
+    wait_text("Español", 15)
     time.sleep(1)
     screenshot("13_settings_language.png")
     save_ui("ui_13_settings_language")
     tap_clickable_for_text("go back")
     time.sleep(2)
+
+    # Updates page: the manual check button, then in-app download and installer
+    tap_clickable_scrolling("updates")
+    wait_text("check for updates", 15)
+    time.sleep(1)
+    screenshot("22_settings_updates.png")
+    save_ui("ui_22_settings_updates")
+    adb("shell", "appops", "set", PKG, "REQUEST_INSTALL_PACKAGES", "allow")
+    root = dump_ui()
+    check_nodes = find_nodes(root, text="check for updates", contains=False)
+    log(f"check for updates nodes: {len(check_nodes)}")
+    if check_nodes:
+        c = center(check_nodes[-1])
+        target = clickable_containing(c[0], c[1]) if c else None
+        tap_node(target or check_nodes[-1])
+    time.sleep(2)
+    if wait_text("download and install", 20, contains=True):
+        save_ui("ui_25_update_prompt")
+        tap_clickable_containing_text("download and install", contains=True)
+        if wait_text("install update", 150, contains=False):
+            time.sleep(1)
+            save_ui("ui_25_update_downloaded")
+            screenshot("25_update_downloaded.png")
+            tap_clickable_containing_text("install update", contains=False)
+            time.sleep(5)
+            save_ui("ui_26_update_installer")
+            screenshot("26_update_installer.png")
+            # Tap Install in the Android installer, if the button is shown.
+            root = dump_ui()
+            install_nodes = find_nodes(root, text="install", contains=False) if root is not None else []
+            log(f"installer nodes named install: {len(install_nodes)}")
+            if install_nodes:
+                c = center(install_nodes[-1])
+                target = clickable_containing(c[0], c[1]) if c else None
+                tap_node(target or install_nodes[-1])
+                time.sleep(6)
+                root = dump_ui()
+                anyway = find_nodes(root, text="install anyway", contains=True) if root is not None else []
+                if anyway:
+                    c = center(anyway[0])
+                    target = clickable_containing(c[0], c[1]) if c else None
+                    tap_node(target or anyway[0])
+                    time.sleep(8)
+            installed_path = adb("shell", "pm", "path", "com.dirtymangotini.babybook").strip()
+            log(f"UPDATE INSTALL RESULT package path: {installed_path}")
+            try:
+                with open(os.path.join(SHOTS_DIR, "_update_install_result.txt"), "w") as handle:
+                    handle.write(installed_path + "\n")
+            except Exception as exc:
+                log(f"write update result failed: {exc}")
+            save_ui("ui_after_update_install")
+        else:
+            log("update download did not reach Install update in time")
+    else:
+        log("update prompt with Download and install was not shown")
 
     talkback_check()
 
@@ -525,10 +661,17 @@ def main():
         log("aborting: relaunch failed at 2x scale")
         sys.exit(1)
     time.sleep(4)
+    dismiss_update_dialog(shot="23_large_text_update_dialog.png", timeout=8)
+    wait_text("today", 15)
+    time.sleep(1)
     save_ui("ui_11_large_text_today")
     screenshot("11_large_text_today.png")
-    tap_clickable_scrolling("bottle feed")
-    wait_text("add to today", 15)
+    if not tap_clickable_scrolling("add", by_desc=True):
+        log("aborting: large text Today Add button not found")
+        sys.exit(1)
+    if not wait_text("add to today", 15):
+        log("aborting: large text Quick log screen did not open")
+        sys.exit(1)
     time.sleep(1)
     screenshot("17_large_text_quick_log.png")
     tap_clickable_for_text("go back")
@@ -545,7 +688,7 @@ def main():
     wait_text("settings", 15)
     screenshot("19_large_text_settings.png")
     tap_clickable_scrolling("language")
-    wait_text("the app language", 15)
+    wait_text("Español", 15)
     time.sleep(1)
     screenshot("20_large_text_settings_language.png")
     tap_clickable_for_text("go back")
@@ -558,13 +701,14 @@ def main():
         log("aborting: relaunch failed before RTL")
         sys.exit(1)
     time.sleep(4)
+    dismiss_update_dialog(timeout=8)
     # ensure we are on settings, then open the language group page
     tap_tab(3)
     time.sleep(2)
     wait_text("settings", 15)
     save_ui("ui_rtl_settings_before_switch")
     tap_clickable_for_text("language")
-    wait_text("the app language", 15)
+    wait_text("Español", 15)
     time.sleep(1)
     ok = tap_clickable_scrolling("العربية")
     log(f"tap Arabic result: {ok}")
@@ -574,12 +718,19 @@ def main():
     if not relaunch():
         time.sleep(4)
     time.sleep(4)
+    dismiss_update_dialog(shot="24_rtl_update_dialog.png", timeout=8)
+    wait_text("اليوم", 15)
+    time.sleep(1)
 
     # Arabic Today
     save_ui("ui_rtl_today")
     screenshot("09_rtl_today.png")
-    tap_clickable_scrolling("رضاعة بالزجاجة")
-    wait_text("إضافة إلى اليوم", 15)
+    if not tap_clickable_scrolling("إضافة", by_desc=True):
+        log("aborting: RTL Today Add button not found")
+        sys.exit(1)
+    if not wait_text("إضافة إلى اليوم", 15):
+        log("aborting: RTL Quick log screen did not open")
+        sys.exit(1)
     time.sleep(1)
     screenshot("14_rtl_quick_log.png")
     save_ui("ui_14_rtl_quick_log")
@@ -601,10 +752,43 @@ def main():
     save_ui("ui_rtl_settings")
     screenshot("08_rtl_settings.png")
     tap_clickable_for_text("اللغة")
-    wait_text("لغة التطبيق", 15)
+    wait_text("العربية", 15)
     time.sleep(1)
     screenshot("16_rtl_settings_language.png")
     save_ui("ui_16_rtl_settings_language")
+
+    # 8. Release APK smoke check: install the shrunk release build and open onboarding.
+    release_apk = sys.argv[2] if len(sys.argv) > 2 else None
+    if release_apk:
+        log("=== release smoke ===")
+        adb("shell", "settings", "put", "system", "font_scale", "1.0")
+        out = adb("install", "-r", "-g", release_apk, timeout=120)
+        log(f"release install output: {out.strip()}")
+        adb("shell", "pm", "clear", PKG_RELEASE)
+        time.sleep(3)
+        adb("logcat", "-c")
+        out = adb("shell", "am", "start", "-W", "-n", MAIN_ACTIVITY_RELEASE, timeout=30)
+        log(f"release start output: {out.strip()}")
+        time.sleep(6)
+        cur = adb("shell", "dumpsys", "activity", "activities")
+        if PKG_RELEASE not in cur:
+            log("release smoke failed: app not in foreground")
+            sys.exit(1)
+        if not wait_text("calm place", 25):
+            log("release smoke failed: onboarding title not found")
+            sys.exit(1)
+        lc = adb("logcat", "-d", timeout=60)
+        relevant = [
+            ln for ln in lc.splitlines()
+            if any(k.lower() in ln.lower() for k in ("AndroidRuntime", "FATAL", "babybook", "SQLite", "Room"))
+        ]
+        try:
+            with open(os.path.join(SHOTS_DIR, "_release_logcat.txt"), "w") as handle:
+                handle.write("\n".join(relevant[-200:]))
+        except Exception as exc:
+            log(f"write release logcat failed: {exc}")
+        log("release smoke ok: onboarding visible")
+        adb("shell", "am", "force-stop", PKG_RELEASE)
 
     log("=== journey complete ===")
 

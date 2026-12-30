@@ -12,12 +12,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,7 +39,8 @@ import com.dirtymangotini.babybook.core.data.MeasurementEntity
 import com.dirtymangotini.babybook.core.design.ChoiceChip
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
 import com.dirtymangotini.babybook.core.design.ScreenTitle
-import com.dirtymangotini.babybook.core.design.SectionTitle
+import com.dirtymangotini.babybook.core.design.SectionPanel
+import com.dirtymangotini.babybook.core.design.SproutCard
 import com.dirtymangotini.babybook.core.model.AgeRules
 import com.dirtymangotini.babybook.core.model.Sex
 import com.dirtymangotini.babybook.core.packs.RegionPack
@@ -118,38 +120,35 @@ fun GrowthContent(
     val preterm = remember(child, dob, due) { dob != null && AgeRules.isPreterm(dob, due, child.gestationWeeks) }
     val correctedWindow = pack?.growth?.correctionWindowYears ?: 2
 
+    val infoText = if (pack == null) {
+        ""
+    } else {
+        buildList {
+            val banner = pack.growth.banner.resolve(langTag)
+            if (banner.isNotBlank()) add(banner)
+            val notice = pack.growth.notice.resolve(langTag)
+            if (notice.isNotBlank()) add(notice)
+            if (preterm && correctedWindow > 0) {
+                add(stringResource(R.string.growth_corrected_note, correctedWindow))
+            }
+        }.joinToString("\n\n")
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 160.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 160.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        header()
-        ScreenTitle(stringResource(R.string.tab_growth))
+        ScreenHeader(title = stringResource(R.string.tab_growth)) {
+            header()
+        }
 
         if (pack == null) {
             InfoBanner(stringResource(R.string.growth_region_needed))
-        } else {
-            val banner = pack.growth.banner.resolve(langTag)
-            if (banner.isNotBlank()) {
-                InfoBanner(banner)
-            }
-            val notice = pack.growth.notice.resolve(langTag)
-            if (notice.isNotBlank()) {
-                Text(
-                    text = notice,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            if (preterm && correctedWindow > 0) {
-                Text(
-                    text = stringResource(R.string.growth_corrected_note, correctedWindow),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+        } else if (infoText.isNotBlank()) {
+            InfoToggle(text = infoText)
         }
 
         Button(
@@ -157,112 +156,102 @@ fun GrowthContent(
             modifier = Modifier.heightIn(min = MinTouchTarget + 8.dp),
         ) { Text(stringResource(R.string.growth_add)) }
 
-        SectionTitle(stringResource(R.string.growth_chart_title))
-        if (pack == null) {
-            EmptyState(stringResource(R.string.growth_region_needed))
-        } else if (child.sex == Sex.UNKNOWN) {
-            EmptyState(stringResource(R.string.growth_sex_needed))
-        } else if (availableMeasures.isEmpty()) {
-            EmptyState(stringResource(R.string.growth_no_chart_data))
-        } else {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                availableMeasures.forEach { group ->
-                    ChoiceChip(
-                        label = stringResource(group.titleRes),
-                        selected = group == selectedMeasure,
-                        onClick = { selectedMeasureName = group.name },
+        SectionPanel(
+            title = stringResource(R.string.growth_chart_title),
+            icon = Icons.AutoMirrored.Filled.ShowChart,
+            tone = 0,
+        ) {
+            if (pack == null) {
+                EmptyState(stringResource(R.string.growth_region_needed))
+            } else if (child.sex == Sex.UNKNOWN) {
+                EmptyState(stringResource(R.string.growth_sex_needed))
+            } else if (availableMeasures.isEmpty()) {
+                EmptyState(stringResource(R.string.growth_no_chart_data))
+            } else {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    availableMeasures.forEach { group ->
+                        ChoiceChip(
+                            label = stringResource(group.titleRes),
+                            selected = group == selectedMeasure,
+                            onClick = { selectedMeasureName = group.name },
+                        )
+                    }
+                }
+                val chart = geometry
+                if (chart != null) {
+                    GrowthChartCard(
+                        geometry = chart,
+                        imperial = imperial,
+                        locale = locale,
                     )
                 }
             }
-            val chart = geometry
-            if (chart != null) {
-                GrowthChartCard(
-                    geometry = chart,
-                    imperial = imperial,
-                    locale = locale,
-                )
-            }
         }
 
-        SectionTitle(stringResource(R.string.growth_table))
-        if (measurements.isEmpty()) {
-            EmptyState(stringResource(R.string.growth_none))
-        } else {
-            measurements
-                .groupBy { it.type }
-                .toList()
-                .sortedBy { it.first.ordinal }
-                .forEach { (type, list) ->
-                    Text(
-                        text = measureLabel(context, type),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    list.sortedByDescending { it.measuredAt }.forEach { item ->
-                        val stat = stats[item.id]
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                            contentColor = MaterialTheme.colorScheme.onSurface,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = measurementValueText(type, item.valueMilli, imperial, locale),
-                                        style = MaterialTheme.typography.titleMedium,
-                                    )
-                                    Text(
-                                        text = formatEpochDate(item.measuredAt, locale, ZoneId.systemDefault()),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                    )
-                                    if (stat != null) {
+        SectionPanel(
+            title = stringResource(R.string.growth_table),
+            icon = Icons.Filled.Straighten,
+            tone = 1,
+        ) {
+            if (measurements.isEmpty()) {
+                EmptyState(stringResource(R.string.growth_none))
+            } else {
+                measurements
+                    .groupBy { it.type }
+                    .toList()
+                    .sortedBy { it.first.ordinal }
+                    .forEach { (type, list) ->
+                        Text(
+                            text = measureLabel(context, type),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        list.sortedByDescending { it.measuredAt }.forEach { item ->
+                            val stat = stats[item.id]
+                            SproutCard(modifier = Modifier.fillMaxWidth()) {
+                                Row(
+                                    modifier = Modifier.padding(start = 14.dp, top = 8.dp, bottom = 8.dp, end = 2.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "${stringResource(R.string.growth_centile_label)}: ${formatNumber(stat.centile * 100.0, locale, 0)}",
+                                            text = measurementValueText(type, item.valueMilli, imperial, locale),
+                                            style = MaterialTheme.typography.titleMedium,
+                                        )
+                                        Text(
+                                            text = formatEpochDate(item.measuredAt, locale, ZoneId.systemDefault()),
                                             style = MaterialTheme.typography.bodyMedium,
                                         )
-                                        Text(
-                                            text = "${stringResource(R.string.growth_z_label)}: ${formatSignedNumber(stat.zScore, locale)}",
-                                            style = MaterialTheme.typography.bodyMedium,
-                                        )
-                                    } else {
-                                        Text(
-                                            text = stringResource(R.string.growth_no_stat),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        if (stat != null) {
+                                            Text(
+                                                text = "${stringResource(R.string.growth_centile_label)}: ${formatNumber(stat.centile * 100.0, locale, 0)}",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                            )
+                                            Text(
+                                                text = "${stringResource(R.string.growth_z_label)}: ${formatSignedNumber(stat.zScore, locale)}",
+                                                style = MaterialTheme.typography.bodyMedium,
+                                            )
+                                        } else {
+                                            Text(
+                                                text = stringResource(R.string.growth_no_stat),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                    }
+                                    IconButton(onClick = { onDeleteMeasurement(item.id) }) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Delete,
+                                            contentDescription = stringResource(R.string.measure_remove),
                                         )
                                     }
-                                    val inputText = listOf(item.inputValue, item.inputUnit).filter { it.isNotBlank() }.joinToString(" ")
-                                    if (inputText.isNotBlank()) {
-                                        Text(
-                                            text = inputText,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                                }
-                                IconButton(onClick = { onDeleteMeasurement(item.id) }) {
-                                    Icon(
-                                        imageVector = Icons.Filled.Delete,
-                                        contentDescription = stringResource(R.string.measure_remove),
-                                    )
                                 }
                             }
                         }
                     }
-                }
+            }
         }
-
-        Text(
-            text = stringResource(R.string.disclaimer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
-
 }

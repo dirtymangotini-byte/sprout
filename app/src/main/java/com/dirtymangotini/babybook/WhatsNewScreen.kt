@@ -34,8 +34,9 @@ fun WhatsNewScreen(viewModel: MainViewModel, onDone: () -> Unit) {
             .padding(horizontal = 20.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ActiveChildBar(viewModel)
-        BackButton(onClick = onDone)
+        ScreenBackBar(onBack = onDone) {
+            ActiveChildBar(viewModel)
+        }
         ScreenTitle(stringResource(R.string.whats_new_title))
         Text(
             text = stringResource(R.string.whats_new_current, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),

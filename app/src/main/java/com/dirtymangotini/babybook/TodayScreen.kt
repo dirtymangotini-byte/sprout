@@ -9,48 +9,42 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.filled.ShowChart
+import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.ChangeCircle
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LocalDrink
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.dirtymangotini.babybook.core.data.ChildEntity
 import com.dirtymangotini.babybook.core.design.MinTouchTarget
-import com.dirtymangotini.babybook.core.design.ScreenTitle
-import com.dirtymangotini.babybook.core.design.SectionTitle
+import com.dirtymangotini.babybook.core.design.SectionPanel
+import com.dirtymangotini.babybook.core.design.SproutCard
 import com.dirtymangotini.babybook.core.model.LogType
 import com.dirtymangotini.babybook.core.packs.ScheduleResolver
 import com.dirtymangotini.babybook.core.packs.resolve
@@ -58,7 +52,7 @@ import java.time.LocalDate
 
 private data class RecentEntry(val time: Long, val label: String, val detail: String)
 
-private data class QuickAction(val label: String, val icon: ImageVector, val onClick: () -> Unit)
+private data class QuickAction(val label: String, val icon: ImageVector, val tone: Int, val onClick: () -> Unit)
 
 @Composable
 fun TodayScreen(
@@ -69,26 +63,22 @@ fun TodayScreen(
     onOpenRedBook: () -> Unit,
     onOpenGrowth: () -> Unit,
 ) {
-    val children by viewModel.children.collectAsStateWithLifecycle()
     val child by viewModel.activeChild.collectAsStateWithLifecycle()
     val pack by viewModel.activePack.collectAsStateWithLifecycle()
     val logs by viewModel.logs.collectAsStateWithLifecycle()
     val measurements by viewModel.measurements.collectAsStateWithLifecycle()
     val notes by viewModel.notes.collectAsStateWithLifecycle()
-    val updateInfo by viewModel.updateInfo.collectAsStateWithLifecycle()
     val imperial by viewModel.useImperial.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
     val langTag = locale.toLanguageTag()
-    val uriHandler = LocalUriHandler.current
     val today = remember { LocalDate.now() }
     val nappyWord = regionWordNappy(pack)
     val nappyWordSentence = nappyWordInSentence(nappyWord, locale)
     val largeText = LocalDensity.current.fontScale > 1.3f
-    var showSwitcher by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(child?.id) {
-        viewModel.maybeCheckForUpdate()
+        viewModel.maybeCheckForUpdate(force = true)
     }
 
     if (child == null) return
@@ -133,80 +123,49 @@ fun TodayScreen(
     }
 
     val quickActions = listOf(
-        QuickAction(stringResource(R.string.quick_breast_feed), Icons.Filled.Favorite) {
+        QuickAction(stringResource(R.string.quick_breast_feed), Icons.Filled.Favorite, 0) {
             viewModel.quickLog(LogType.BREAST_FEED)
         },
-        QuickAction(stringResource(R.string.quick_bottle_feed), Icons.Filled.LocalDrink) {
-            onAddLog(LogPreset.BOTTLE_FEED)
+        QuickAction(stringResource(R.string.quick_bottle_feed), Icons.Filled.LocalDrink, 1) {
+            viewModel.quickLog(LogType.BOTTLE_FEED)
         },
-        QuickAction(stringResource(R.string.quick_wet_nappy, nappyWordSentence), Icons.Filled.WaterDrop) {
+        QuickAction(stringResource(R.string.quick_wet_nappy, nappyWordSentence), Icons.Filled.WaterDrop, 2) {
             viewModel.quickLog(LogType.NAPPY_WET)
         },
-        QuickAction(stringResource(R.string.quick_dirty_nappy, nappyWordSentence), Icons.Filled.ChangeCircle) {
+        QuickAction(stringResource(R.string.quick_dirty_nappy, nappyWordSentence), Icons.Filled.ChangeCircle, 0) {
             viewModel.quickLog(LogType.NAPPY_DIRTY)
         },
-        QuickAction(stringResource(R.string.log_sleep), Icons.Filled.Bedtime) {
-            onAddLog(LogPreset.SLEEP)
-        },
-        QuickAction(stringResource(R.string.tab_red_book), Icons.AutoMirrored.Filled.MenuBook) {
-            onOpenRedBook()
-        },
-        QuickAction(stringResource(R.string.today_quick_growth), Icons.AutoMirrored.Filled.ShowChart) {
-            onOpenGrowth()
+        QuickAction(stringResource(R.string.log_sleep), Icons.Filled.Bedtime, 1) {
+            viewModel.quickLog(LogType.SLEEP)
         },
     )
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 160.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 160.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item(key = "child") {
-            ActiveChildHeader(child = active, onSwitch = { showSwitcher = true })
-        }
-        item(key = "title") {
-            Column {
-                ScreenTitle(stringResource(R.string.today_title))
+        item(key = "header") {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                ScreenHeader(title = stringResource(R.string.today_title)) {
+                    ActiveChildBar(viewModel, onAdd = onAddChild)
+                }
                 Text(
                     text = ageText(active, today),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
 
-        updateInfo?.let { info ->
-            item(key = "update") {
-                Surface(
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    shape = MaterialTheme.shapes.large,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = stringResource(R.string.update_available_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = stringResource(R.string.update_available_body, info.versionName),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        TextButton(
-                            onClick = { runCatching { uriHandler.openUri(info.releaseUrl) } },
-                            modifier = Modifier.heightIn(min = MinTouchTarget),
-                        ) {
-                            Text(stringResource(R.string.update_open))
-                        }
-                    }
-                }
-            }
-        }
+        item(key = "update") { TodayUpdateBanner(viewModel) }
 
         item(key = "quick") {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                SectionTitle(stringResource(R.string.today_quick_title))
+            SectionPanel(
+                title = stringResource(R.string.today_quick_title),
+                icon = Icons.Filled.AddCircle,
+                tone = 0,
+            ) {
                 if (largeText) {
                     quickActions.forEach { action ->
                         QuickActionTile(action = action, modifier = Modifier.fillMaxWidth())
@@ -228,95 +187,31 @@ fun TodayScreen(
 
         if (currentPack != null) {
             item(key = "review") {
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    shape = MaterialTheme.shapes.large,
-                    modifier = Modifier.fillMaxWidth(),
+                SectionPanel(
+                    title = stringResource(R.string.next_review),
+                    icon = Icons.Filled.Event,
+                    tone = 1,
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
+                    if (review == null) {
+                        Text(stringResource(R.string.no_review), style = MaterialTheme.typography.bodyLarge)
+                    } else {
                         Text(
-                            text = stringResource(R.string.next_review),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
+                            text = review.item.title.resolve(langTag).ifBlank { review.item.id },
+                            style = MaterialTheme.typography.titleMedium,
                         )
-                        Spacer(Modifier.height(4.dp))
-                        if (review == null) {
-                            Text(stringResource(R.string.no_review), style = MaterialTheme.typography.bodyLarge)
-                        } else {
+                        val start = formatIsoDate(review.windowStart.toString(), locale)
+                        val end = review.windowEnd?.let { formatIsoDate(it.toString(), locale) }
+                        Text(
+                            text = if (end == null) {
+                                stringResource(R.string.next_review_open, start)
+                            } else {
+                                stringResource(R.string.next_review_window, start, end)
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        if (review.usesCorrectedAge) {
                             Text(
-                                text = review.item.title.resolve(langTag).ifBlank { review.item.id },
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                            Spacer(Modifier.height(2.dp))
-                            val start = formatIsoDate(review.windowStart.toString(), locale)
-                            val end = review.windowEnd?.let { formatIsoDate(it.toString(), locale) }
-                            Text(
-                                text = if (end == null) {
-                                    stringResource(R.string.next_review_open, start)
-                                } else {
-                                    stringResource(R.string.next_review_window, start, end)
-                                },
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                            if (review.usesCorrectedAge) {
-                                Text(
-                                    text = stringResource(R.string.next_review_corrected),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        } else {
-            item(key = "region") {
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    shape = MaterialTheme.shapes.large,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(stringResource(R.string.region_not_set), style = MaterialTheme.typography.titleMedium)
-                        Text(stringResource(R.string.region_not_set_body), style = MaterialTheme.typography.bodyMedium)
-                        Button(
-                            onClick = onEditChild,
-                            modifier = Modifier.heightIn(min = MinTouchTarget),
-                        ) { Text(stringResource(R.string.choose_region)) }
-                    }
-                }
-            }
-        }
-
-        item(key = "recent-title") {
-            SectionTitle(stringResource(R.string.recent_entries))
-        }
-        if (recent.isEmpty()) {
-            item(key = "recent-empty") { EmptyState(stringResource(R.string.no_entries)) }
-        } else {
-            items(recent, key = { "${it.time}-${it.label}-${it.detail.hashCode()}" }) { entry ->
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    shape = MaterialTheme.shapes.medium,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(14.dp),
-                        verticalAlignment = Alignment.Top,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(entry.label, style = MaterialTheme.typography.titleSmall)
-                            if (entry.detail.isNotBlank()) {
-                                Text(entry.detail, style = MaterialTheme.typography.bodyMedium)
-                            }
-                            Text(
-                                text = formatEpochDateTime(entry.time, locale, java.time.ZoneId.systemDefault()),
+                                text = stringResource(R.string.next_review_corrected),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -324,53 +219,97 @@ fun TodayScreen(
                     }
                 }
             }
+        } else {
+            item(key = "region") {
+                SectionPanel(
+                    title = stringResource(R.string.region_not_set),
+                    icon = Icons.Filled.Public,
+                    tone = 2,
+                ) {
+                    Text(stringResource(R.string.region_not_set_body), style = MaterialTheme.typography.bodyMedium)
+                    Button(
+                        onClick = onEditChild,
+                        modifier = Modifier.heightIn(min = MinTouchTarget),
+                    ) { Text(stringResource(R.string.choose_region)) }
+                }
+            }
         }
 
-        item(key = "disclaimer") {
-            Text(
-                text = stringResource(R.string.disclaimer),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp),
-            )
+        item(key = "recent") {
+            SectionPanel(
+                title = stringResource(R.string.recent_entries),
+                icon = Icons.Filled.History,
+                tone = 2,
+            ) {
+                if (recent.isEmpty()) {
+                    EmptyState(stringResource(R.string.no_entries))
+                } else {
+                    recent.forEach { entry ->
+                        SproutCard(
+                            color = MaterialTheme.colorScheme.surface,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(12.dp),
+                                verticalAlignment = Alignment.Top,
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(entry.label, style = MaterialTheme.typography.titleSmall)
+                                    if (entry.detail.isNotBlank()) {
+                                        Text(entry.detail, style = MaterialTheme.typography.bodyMedium)
+                                    }
+                                    Text(
+                                        text = formatEpochDateTime(entry.time, locale, java.time.ZoneId.systemDefault()),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
-    }
-
-    if (showSwitcher) {
-        ChildSwitcherSheet(
-            children = children,
-            activeId = active.id,
-            onSelect = viewModel::setActiveChild,
-            onAdd = onAddChild,
-            onDismiss = { showSwitcher = false },
-        )
     }
 }
 
 @Composable
 private fun QuickActionTile(action: QuickAction, modifier: Modifier = Modifier) {
-    Surface(
-        modifier = modifier
-            .heightIn(min = 64.dp)
-            .clickable(role = Role.Button, onClick = action.onClick),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = MaterialTheme.shapes.large,
+    val container = when (action.tone % 3) {
+        1 -> MaterialTheme.colorScheme.secondaryContainer
+        2 -> MaterialTheme.colorScheme.tertiaryContainer
+        else -> MaterialTheme.colorScheme.primaryContainer
+    }
+    val onContainer = when (action.tone % 3) {
+        1 -> MaterialTheme.colorScheme.onSecondaryContainer
+        2 -> MaterialTheme.colorScheme.onTertiaryContainer
+        else -> MaterialTheme.colorScheme.onPrimaryContainer
+    }
+    SproutCard(
+        modifier = modifier.heightIn(min = 72.dp),
+        color = container,
+        contentColor = onContainer,
+        borderColor = MaterialTheme.colorScheme.outlineVariant,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 72.dp)
+                .clickable(role = Role.Button, onClick = action.onClick)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.surface,
+                contentColor = onContainer,
             ) {
-                Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.size(44.dp), contentAlignment = Alignment.Center) {
                     Icon(
                         imageVector = action.icon,
                         contentDescription = null,
-                        modifier = Modifier.size(22.dp),
+                        modifier = Modifier.size(24.dp),
                     )
                 }
             }

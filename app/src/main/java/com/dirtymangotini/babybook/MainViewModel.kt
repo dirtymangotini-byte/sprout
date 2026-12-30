@@ -61,11 +61,13 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.io.IOException
 import java.math.BigDecimal
 import java.time.Instant
@@ -132,6 +134,22 @@ data class CsvImportSummaryUi(
     val skipped: Int,
 )
 
+enum class UpdateCheckStatus { IDLE, CHECKING, UP_TO_DATE, FAILED }
+
+sealed interface UpdateDownloadState {
+    data object Idle : UpdateDownloadState
+    data class Downloading(val percent: Int) : UpdateDownloadState
+    data object Downloaded : UpdateDownloadState
+    data object Failed : UpdateDownloadState
+}
+
+data class UpdateUiState(
+    val info: UpdateInfo? = null,
+    val checkStatus: UpdateCheckStatus = UpdateCheckStatus.IDLE,
+    val download: UpdateDownloadState = UpdateDownloadState.Idle,
+    val showDialog: Boolean = false,
+)
+
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val app = application
     private val container = (application as BabyBookApp).container
@@ -153,8 +171,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _changelog = MutableStateFlow("")
     val changelog: StateFlow<String> = _changelog.asStateFlow()
 
-    private val _updateInfo = MutableStateFlow<UpdateInfo?>(null)
-    val updateInfo: StateFlow<UpdateInfo?> = _updateInfo.asStateFlow()
+    private val _updateState = MutableStateFlow(UpdateUiState())
+    val updateState: StateFlow<UpdateUiState> = _updateState.asStateFlow()
+
+    private val _openInstallPermission = MutableStateFlow(false)
+    val openInstallPermission: StateFlow<Boolean> = _openInstallPermission.asStateFlow()
+
+    private var updateSessionDismissed = false
+    private var downloadedApk: File? = null
+    private var pendingInstall = false
 
     private val _backupPreview = MutableStateFlow<BackupPreviewUi?>(null)
     val backupPreview: StateFlow<BackupPreviewUi?> = _backupPreview.asStateFlow()
@@ -251,7 +276,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 _openWhatsNew.value = true
                 settingsStore.setLastSeenVersionCode(BuildConfig.VERSION_CODE)
             }
-            if (firstChildren.isNotEmpty()) maybeCheckForUpdate()
+            if (firstChildren.isNotEmpty()) maybeCheckForUpdate(force = true)
         }
     }
 
@@ -568,19 +593,119 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /**
+     * Automatic check. At app open (force = true) it offers a newer release straight away,
+     * whatever its optional or pre-release flag is. The manual button always works, even
+     * when the automatic check switch is off.
+     */
     fun maybeCheckForUpdate(force: Boolean = false) {
         viewModelScope.launch {
             val prefs = settingsStore.current()
-            if (!prefs.updateCheckEnabled) {
-                _updateInfo.value = null
-                return@launch
-            }
+            if (!prefs.updateCheckEnabled) return@launch
+            if (_updateState.value.checkStatus == UpdateCheckStatus.CHECKING) return@launch
+            if (_updateState.value.info != null) return@launch
             val now = System.currentTimeMillis()
             if (!force && now - prefs.lastUpdateCheckAt < DAY_MILLIS) return@launch
-            settingsStore.setLastUpdateCheckAt(now)
-            _updateInfo.value = runCatching {
-                updateChecker.check(BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME)
-            }.getOrNull()
+            performUpdateCheck(manual = false)
+        }
+    }
+
+    fun checkForUpdates() {
+        viewModelScope.launch { performUpdateCheck(manual = true) }
+    }
+
+    private suspend fun performUpdateCheck(manual: Boolean) {
+        if (_updateState.value.checkStatus == UpdateCheckStatus.CHECKING) return
+        _updateState.update { it.copy(checkStatus = UpdateCheckStatus.CHECKING) }
+        settingsStore.setLastUpdateCheckAt(System.currentTimeMillis())
+        runCatching {
+            updateChecker.check(BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME)
+        }.onSuccess { info ->
+            if (info == null) {
+                _updateState.update {
+                    it.copy(
+                        info = null,
+                        checkStatus = if (manual) UpdateCheckStatus.UP_TO_DATE else UpdateCheckStatus.IDLE,
+                        download = UpdateDownloadState.Idle,
+                        showDialog = false,
+                    )
+                }
+            } else {
+                val changed = _updateState.value.info?.versionCode != info.versionCode
+                if (changed) updateSessionDismissed = false
+                _updateState.update { state ->
+                    state.copy(
+                        info = info,
+                        checkStatus = UpdateCheckStatus.IDLE,
+                        download = if (changed) UpdateDownloadState.Idle else state.download,
+                        showDialog = !updateSessionDismissed || manual,
+                    )
+                }
+            }
+        }.onFailure {
+            _updateState.update {
+                it.copy(checkStatus = if (manual) UpdateCheckStatus.FAILED else UpdateCheckStatus.IDLE)
+            }
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        updateSessionDismissed = true
+        _updateState.update { it.copy(showDialog = false) }
+    }
+
+    fun downloadUpdate() {
+        val info = _updateState.value.info ?: return
+        if (_updateState.value.download is UpdateDownloadState.Downloading) return
+        _updateState.update { it.copy(download = UpdateDownloadState.Downloading(0)) }
+        viewModelScope.launch {
+            runCatching {
+                container.updateDownloader.download(
+                    info = info,
+                    destDir = File(app.filesDir, "updates"),
+                    versionName = BuildConfig.VERSION_NAME,
+                ) { percent ->
+                    _updateState.update { state ->
+                        if (state.download is UpdateDownloadState.Downloading) {
+                            state.copy(download = UpdateDownloadState.Downloading(percent))
+                        } else {
+                            state
+                        }
+                    }
+                }
+            }.onSuccess { file ->
+                downloadedApk = file
+                _updateState.update { it.copy(download = UpdateDownloadState.Downloaded) }
+            }.onFailure {
+                _updateState.update { it.copy(download = UpdateDownloadState.Failed) }
+            }
+        }
+    }
+
+    /** Opens the Android installer, first asking for the install permission when it is off. */
+    fun installUpdate() {
+        val file = downloadedApk
+        if (file == null || !file.isFile) return
+        if (!UpdateInstaller.canInstall(app)) {
+            pendingInstall = true
+            _openInstallPermission.value = true
+            return
+        }
+        pendingInstall = false
+        UpdateInstaller.install(app, file)
+    }
+
+    fun consumeOpenInstallPermission() {
+        _openInstallPermission.value = false
+    }
+
+    /** Called when the app comes back after the install permission screen. */
+    fun onAppResumed() {
+        if (!pendingInstall) return
+        val file = downloadedApk ?: return
+        if (file.isFile && UpdateInstaller.canInstall(app)) {
+            pendingInstall = false
+            UpdateInstaller.install(app, file)
         }
     }
 
@@ -588,9 +713,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             settingsStore.setUpdateCheckEnabled(enabled)
             if (!enabled) {
-                _updateInfo.value = null
+                updateSessionDismissed = false
+                _updateState.update {
+                    it.copy(info = null, showDialog = false, download = UpdateDownloadState.Idle, checkStatus = UpdateCheckStatus.IDLE)
+                }
             } else {
                 settingsStore.setLastUpdateCheckAt(0L)
+                _updateState.update { it.copy(checkStatus = UpdateCheckStatus.IDLE) }
                 maybeCheckForUpdate(force = true)
             }
         }

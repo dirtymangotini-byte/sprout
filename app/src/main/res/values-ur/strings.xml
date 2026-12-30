@@ -35,7 +35,7 @@
     <string name="unit_metric">میٹرک (kg، cm)</string>
     <string name="unit_imperial">امپیریل (lb، in)</string>
     <string name="update_check">اپ ڈیٹ کی جانچ کریں</string>
-    <string name="update_check_summary">دن میں ایک بار GitHub سے جانچ کریں۔ بچے کا ڈیٹا یا ڈیوائس آئی ڈی نہیں بھیجا جاتا۔</string>
+    <string name="update_check_summary">ایپ کھلنے پر نئے ورژن کی جانچ کرتا ہے۔ بچے کا ڈیٹا یا ڈیوائس آئی ڈی نہیں بھیجا جاتا۔</string>
     <string name="whats_new">نیا کیا ہے</string>
     <string name="repo_link">GitHub ریپوزٹری</string>
     <string name="privacy_title">رازداری</string>
@@ -94,8 +94,17 @@
     <string name="recent_entries">حالیہ اندراجات</string>
     <string name="no_entries">ابھی کچھ درج نہیں</string>
     <string name="update_available_title">اپ ڈیٹ دستیاب ہے</string>
-    <string name="update_available_body">ورژن %1$s GitHub پر ہے۔ یہ اختیاری ہے۔</string>
-    <string name="update_open">ریلیز کھولیں</string>
+    <string name="update_available_body">ورژن %1$s انسٹال کے لیے تیار ہے۔ یہ Sprout کے اندر ڈاؤن لوڈ اور انسٹال ہوتا ہے۔</string>
+    <string name="update_available_version">ورژن %1$s</string>
+    <string name="update_download_install">ڈاؤن لوڈ اور انسٹال کریں</string>
+    <string name="update_install">اپ ڈیٹ انسٹال کریں</string>
+    <string name="update_later">بعد میں</string>
+    <string name="update_checking">اپ ڈیٹ کی جانچ ہو رہی ہے…</string>
+    <string name="update_up_to_date">Sprout تازہ ترین ورژن پر ہے۔</string>
+    <string name="update_check_failed">اپ ڈیٹ کی جانچ نہیں ہو سکی۔ دوبارہ کوشش کریں۔</string>
+    <string name="update_downloading">ڈاؤن لوڈ %1$d%%</string>
+    <string name="update_download_failed">اپ ڈیٹ ڈاؤن لوڈ نہیں ہو سکی۔ دوبارہ کوشش کریں۔</string>
+    <string name="update_downloaded_body">ورژن %1$s ڈاؤن لوڈ ہو گیا۔ مکمل کرنے کے لیے انسٹال دبائیں۔</string>
     <string name="region_not_set">علاقہ مقرر نہیں</string>
     <string name="region_not_set_body">چارٹس، شیڈول اور علاقے کے الفاظ دیکھنے کے لیے علاقہ مقرر کریں۔</string>
     <string name="choose_region">علاقہ بدلیں</string>
@@ -468,4 +477,6 @@
     <string name="settings_about_summary">رازداری، ذرائع اور ورژن</string>
     <string name="today_quick_title">فوری اندراج</string>
     <string name="today_quick_growth">نمو کا چارٹ</string>
+    <string name="action_more_info">مزید معلومات</string>
+    <string name="action_hide_info">معلومات چھپائیں</string>
 </resources>
