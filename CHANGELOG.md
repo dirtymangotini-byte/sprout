@@ -1,8 +1,22 @@
-# changelog
+# Changelog
 
-all notable changes to Sprout are listed here. the format follows keep a changelog.
+All notable changes to Sprout are listed here. The format follows Keep a Changelog.
 
 ## [Unreleased]
+
+### Changed
+
+- Every label, heading, button and message is now in sentence case in all eight languages, and region pack content follows the same rule.
+- A calm, warm light theme with ivory surfaces, terracotta primary, sage secondary and soft iris accents. The dark theme is removed.
+- Settings is now a short page with three groups: Child and region, App, and Data and about. Each group opens its own small page and every option has its own icon.
+- The Today screen now starts with a quick log grid for breast feed, bottle feed, wet and dirty nappy, sleep, the red book and growth.
+- Deleting a log, measurement, note or allergy now shows an undo message instead of a confirmation dialog. Deleting a child still asks first.
+
+### Fixed
+
+- Growth chart labels and axis numbers keep clear of the right edge at 200% text.
+- Bottom navigation labels no longer wrap or overlap at 200% text.
+- Content no longer sits under the floating add button at large text sizes.
 
 ## [0.1.22] - 2026-12-30
 
