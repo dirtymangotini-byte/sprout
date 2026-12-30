@@ -252,7 +252,7 @@ class ScreenshotTest {
                 onBack = {},
             )
         }
-        rule.onNodeWithText("add milestone").performClick()
+        rule.onNodeWithText("Add milestone").performClick()
         capture("records_milestone_form")
     }
 }

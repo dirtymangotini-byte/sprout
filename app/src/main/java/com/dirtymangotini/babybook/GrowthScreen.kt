@@ -91,7 +91,6 @@ fun GrowthContent(
     header: @Composable () -> Unit = {},
 ) {
     val context = LocalContext.current
-    var pendingDelete by remember { mutableStateOf<String?>(null) }
     var selectedMeasureName by rememberSaveable { mutableStateOf<String?>(null) }
     val today = remember { LocalDate.now() }
     val availableMeasures = remember(pack, tables, child.sex) {
@@ -247,7 +246,7 @@ fun GrowthContent(
                                         )
                                     }
                                 }
-                                IconButton(onClick = { pendingDelete = item.id }) {
+                                IconButton(onClick = { onDeleteMeasurement(item.id) }) {
                                     Icon(
                                         imageVector = Icons.Filled.Delete,
                                         contentDescription = stringResource(R.string.measure_remove),
@@ -266,16 +265,4 @@ fun GrowthContent(
         )
     }
 
-    pendingDelete?.let { id ->
-        ConfirmDialog(
-            title = stringResource(R.string.measure_delete_confirm),
-            body = stringResource(R.string.measure_delete_body),
-            confirmLabel = stringResource(R.string.action_delete),
-            onConfirm = {
-                pendingDelete = null
-                onDeleteMeasurement(id)
-            },
-            onDismiss = { pendingDelete = null },
-        )
-    }
 }

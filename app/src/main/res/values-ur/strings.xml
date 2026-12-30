@@ -35,11 +35,11 @@
     <string name="unit_metric">میٹرک (kg، cm)</string>
     <string name="unit_imperial">امپیریل (lb، in)</string>
     <string name="update_check">اپ ڈیٹ کی جانچ کریں</string>
-    <string name="update_check_summary">دن میں ایک بار github سے جانچ کریں۔ بچے کا ڈیٹا یا ڈیوائس آئی ڈی نہیں بھیجا جاتا۔</string>
+    <string name="update_check_summary">دن میں ایک بار GitHub سے جانچ کریں۔ بچے کا ڈیٹا یا ڈیوائس آئی ڈی نہیں بھیجا جاتا۔</string>
     <string name="whats_new">نیا کیا ہے</string>
-    <string name="repo_link">github ریپوزٹری</string>
+    <string name="repo_link">GitHub ریپوزٹری</string>
     <string name="privacy_title">رازداری</string>
-    <string name="privacy_body">مفت۔ کوئی اشتہار نہیں۔ کوئی سبسکرپشن نہیں۔ کوئی اکاؤنٹ نہیں۔ کوئی تجزیہ نہیں۔ کوئی کریش رپورٹنگ نہیں۔ ریکارڈز اس فون کے خفیہ کردہ ڈیٹابیس میں رہتے ہیں۔ pdf اور csv فائلیں خفیہ نہیں ہوتیں۔</string>
+    <string name="privacy_body">مفت۔ کوئی اشتہار نہیں۔ کوئی سبسکرپشن نہیں۔ کوئی اکاؤنٹ نہیں۔ کوئی تجزیہ نہیں۔ کوئی کریش رپورٹنگ نہیں۔ ریکارڈز اس فون کے خفیہ کردہ ڈیٹابیس میں رہتے ہیں۔ PDF اور CSV فائلیں خفیہ نہیں ہوتیں۔</string>
     <string name="tab_today">آج</string>
     <string name="tab_red_book">ریڈ بک</string>
     <string name="tab_growth">نشوونما</string>
@@ -94,7 +94,7 @@
     <string name="recent_entries">حالیہ اندراجات</string>
     <string name="no_entries">ابھی کچھ درج نہیں</string>
     <string name="update_available_title">اپ ڈیٹ دستیاب ہے</string>
-    <string name="update_available_body">ورژن %1$s github پر ہے۔ یہ اختیاری ہے۔</string>
+    <string name="update_available_body">ورژن %1$s GitHub پر ہے۔ یہ اختیاری ہے۔</string>
     <string name="update_open">ریلیز کھولیں</string>
     <string name="region_not_set">علاقہ مقرر نہیں</string>
     <string name="region_not_set_body">چارٹس، شیڈول اور علاقے کے الفاظ دیکھنے کے لیے علاقہ مقرر کریں۔</string>
@@ -150,7 +150,7 @@
     <string name="note_gp">جی پی یا ڈاکٹر</string>
     <string name="note_pediatrician">بچوں کا ڈاکٹر</string>
     <string name="note_general">عام</string>
-    <string name="log_include_export">ڈاکٹر کے pdf میں شامل کریں</string>
+    <string name="log_include_export">ڈاکٹر کے PDF میں شامل کریں</string>
     <string name="log_pinned">یہ نوٹ پن کریں</string>
     <string name="log_save">اندراج محفوظ کریں</string>
     <string name="error_value_required">قابل اجازت حد کے اندر قدر لکھیں۔</string>
@@ -228,7 +228,7 @@
     <string name="birth_none">ابھی پیدائش کی تفصیلات نہیں</string>
     <string name="remove_note">نوٹ حذف کریں</string>
     <string name="remove_allergy">الرجی ہٹائیں</string>
-    <string name="include_export_short">pdf میں</string>
+    <string name="include_export_short">PDF میں</string>
     <string name="age_from_birth">پیدائش سے</string>
     <string name="age_at_least">%1$s سے</string>
     <string name="section_wait_note">اس حصے کی ریکارڈنگ علاقے کے پیک کی اگلی اپ ڈیٹ کے ساتھ آئے گی۔ پیک کے آئٹم ابھی نیچے دکھائے گئے ہیں۔</string>
@@ -263,31 +263,31 @@
     <string name="settings_build_date">تیار کردہ %1$s</string>
     <string name="settings_packs">پیک: %1$s</string>
     <string name="about_disclaimer">یہ ایپ ایک آزاد، والدین کے پاس رکھنے والا ساتھی ہے۔ یہ سرکاری nhs یا ریاستی ریکارڈ نہیں۔ یہ تشخیص نہیں کرتی اور نہ خوراک کا حساب لگاتی ہے۔</string>
-    <string name="language_en_gb">english (uk)</string>
-    <string name="language_en_us">english (us)</string>
-    <string name="language_es">español</string>
-    <string name="language_fr">français</string>
-    <string name="language_de">deutsch</string>
-    <string name="language_pl">polski</string>
+    <string name="language_en_gb">English (UK)</string>
+    <string name="language_en_us">English (US)</string>
+    <string name="language_es">Español</string>
+    <string name="language_fr">Français</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_pl">Polski</string>
     <string name="language_ur">اردو</string>
     <string name="language_ar">العربية</string>
 
     <string name="share_title">شیئر اور بیک اپ</string>
-    <string name="share_pdf_title">ڈاکٹر کے لیے خلاصہ (pdf)</string>
+    <string name="share_pdf_title">ڈاکٹر کے لیے خلاصہ (PDF)</string>
     <string name="share_pdf_body">ایک بچہ، عام طور پر دو صفحے، اسی فون پر تیار۔ تازہ ترین پیمائشیں، الرجی اور منتخب نوٹس۔ کوئی تصویر نہیں۔</string>
-    <string name="share_pdf_save">pdf محفوظ کریں</string>
-    <string name="share_csv_title">اسپریڈ شیٹ برآمدات (csv)</string>
+    <string name="share_pdf_save">PDF محفوظ کریں</string>
+    <string name="share_csv_title">اسپریڈ شیٹ برآمدات (CSV)</string>
     <string name="share_csv_body">دودھ، ڈائپر، نیند، نشوونما اور نوٹس میٹرک اکائیوں میں، ذریعے کے کالم کے ساتھ۔ خفیہ نہیں۔</string>
     <string name="share_csv_child">یہ بچہ</string>
     <string name="share_csv_all">تمام بچے</string>
-    <string name="share_csv_save">csv محفوظ کریں</string>
+    <string name="share_csv_save">CSV محفوظ کریں</string>
     <string name="share_backup_title">خفیہ مکمل بیک اپ</string>
     <string name="share_backup_body">تمام بچے، دیکھ بھال کرنے والے اور ریکارڈ ایک پاس فریز سے محفوظ فائل میں۔ پاس فریز بحال نہیں ہو سکتا۔ اسے سنبھال کر رکھیں۔</string>
     <string name="share_passphrase">پاس فریز (کم از کم 8 حروف)</string>
     <string name="share_passphrase_confirm">پاس فریز کی تصدیق کریں</string>
     <string name="share_backup_save">خفیہ بیک اپ محفوظ کریں</string>
     <string name="share_backup_restore_hint">بیک اپ فائل منتخب کریں، پھر اس کا پاس فریز لکھیں۔</string>
-    <string name="share_unencrypted_warning">pdf اور csv فائلیں خفیہ نہیں ہوتیں۔</string>
+    <string name="share_unencrypted_warning">PDF اور CSV فائلیں خفیہ نہیں ہوتیں۔</string>
     <string name="share_export_done">فائل محفوظ ہو گئی</string>
     <string name="share_export_failed">فائل محفوظ نہیں ہو سکی</string>
     <string name="share_passphrase_short">کم از کم 8 حروف استعمال کریں۔</string>
@@ -300,9 +300,9 @@
     <string name="share_backup_merge_hint">ضم کرنے سے مقامی ریکارڈ رہتے ہیں۔ دونوں رکھیں سے پہلے سے موجود ہر بچے کی ایک اور کاپی شامل ہوتی ہے۔ کچھ حذف نہیں ہوتا۔</string>
     <string name="share_backup_merge">اس فون میں ضم کریں</string>
     <string name="share_backup_keep_both">دونوں رکھیں</string>
-    <string name="share_csv_import_title">دوسری ایپ سے csv درآمد کریں</string>
+    <string name="share_csv_import_title">دوسری ایپ سے CSV درآمد کریں</string>
     <string name="share_csv_import_body">کالم ملائیں، قطاریں دیکھیں، پھر درآمد کریں۔ درآمد شدہ قطاریں ایک ساتھ واپس لی جا سکتی ہیں۔ کوئی ریکارڈ اوور رائٹ نہیں ہوتا۔</string>
-    <string name="share_csv_import_open">csv فائل منتخب کریں</string>
+    <string name="share_csv_import_open">CSV فائل منتخب کریں</string>
     <string name="share_sync_title">قریب سے سنک</string>
     <string name="share_sync_body">قریبی سنک اور فولڈر سنک بعد کے بلڈز میں ہیں۔ ابھی کچھ نہیں بھیجا جاتا۔</string>
     <string name="restore_dialog_title">بیک اپ کا پاس فریز لکھیں</string>
@@ -311,7 +311,7 @@
     <string name="restore_file_unknown">بیک اپ فائل</string>
     <string name="restore_failed">بیک اپ فائل پڑھی نہیں جا سکی۔</string>
 
-    <string name="csv_title">csv درآمد</string>
+    <string name="csv_title">CSV درآمد</string>
     <string name="csv_choose">فائل منتخب کریں</string>
     <string name="csv_target">فائل میں کیا ہے؟</string>
     <string name="csv_target_feed">دودھ پلانا</string>
@@ -458,4 +458,14 @@
     <string name="error_record_item_required">ایک آئٹم منتخب کریں۔</string>
     <string name="error_record_date_required">تاریخ منتخب کریں۔</string>
     <string name="error_record_reason_required">وجہ درج کریں۔</string>
+
+    <string name="restored">بحال کر دیا گیا</string>
+    <string name="settings_group_child">بچہ اور علاقہ</string>
+    <string name="settings_group_app">ایپ</string>
+    <string name="settings_group_data">ڈیٹا اور تعارف</string>
+    <string name="settings_updates_summary">اپ ڈیٹس دیکھیں اور نیا کیا ہے</string>
+    <string name="settings_data_summary">ڈیٹا شیئر، بیک اپ اور درآمد کریں</string>
+    <string name="settings_about_summary">رازداری، ذرائع اور ورژن</string>
+    <string name="today_quick_title">فوری اندراج</string>
+    <string name="today_quick_growth">نمو کا چارٹ</string>
 </resources>

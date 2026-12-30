@@ -76,8 +76,6 @@ fun RedBookScreen(
     val langTag = locale.toLanguageTag()
     val imperial by viewModel.useImperial.collectAsStateWithLifecycle()
     var openSection by rememberSaveable { mutableStateOf<String?>(null) }
-    var pendingNote by remember { mutableStateOf<String?>(null) }
-    var pendingAllergy by remember { mutableStateOf<String?>(null) }
 
     val active = child ?: return
     val currentPack = pack
@@ -247,7 +245,7 @@ fun RedBookScreen(
                                         )
                                     }
                                 }
-                                IconButton(onClick = { pendingAllergy = allergy.id }) {
+                                IconButton(onClick = { viewModel.deleteAllergy(allergy.id) }) {
                                     Icon(
                                         imageVector = Icons.Filled.Delete,
                                         contentDescription = stringResource(R.string.remove_allergy),
@@ -310,7 +308,7 @@ fun RedBookScreen(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
                                     }
-                                    IconButton(onClick = { pendingNote = note.id }) {
+                                    IconButton(onClick = { viewModel.deleteNote(note.id) }) {
                                         Icon(
                                             imageVector = Icons.Filled.Delete,
                                             contentDescription = stringResource(R.string.remove_note),
@@ -331,30 +329,6 @@ fun RedBookScreen(
         )
     }
 
-    pendingNote?.let { id ->
-        ConfirmDialog(
-            title = stringResource(R.string.note_delete_title),
-            body = stringResource(R.string.note_delete_body),
-            confirmLabel = stringResource(R.string.remove_note),
-            onConfirm = {
-                pendingNote = null
-                viewModel.deleteNote(id)
-            },
-            onDismiss = { pendingNote = null },
-        )
-    }
-    pendingAllergy?.let { id ->
-        ConfirmDialog(
-            title = stringResource(R.string.allergy_delete_title),
-            body = stringResource(R.string.allergy_delete_body),
-            confirmLabel = stringResource(R.string.remove_allergy),
-            onConfirm = {
-                pendingAllergy = null
-                viewModel.deleteAllergy(id)
-            },
-            onDismiss = { pendingAllergy = null },
-        )
-    }
 }
 
 @Composable

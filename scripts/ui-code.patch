@@ -1,0 +1,713 @@
+diff --git a/app/src/main/java/com/dirtymangotini/babybook/BabyBookRoot.kt b/app/src/main/java/com/dirtymangotini/babybook/BabyBookRoot.kt
+index 9dd02f4..55d8ea9 100644
+--- a/app/src/main/java/com/dirtymangotini/babybook/BabyBookRoot.kt
++++ b/app/src/main/java/com/dirtymangotini/babybook/BabyBookRoot.kt
+@@ -14,11 +14,11 @@ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.layout.width
+ import androidx.compose.material.icons.Icons
++import androidx.compose.material.icons.automirrored.filled.ShowChart
+ import androidx.compose.material.icons.filled.Add
+ import androidx.compose.material.icons.filled.DateRange
+ import androidx.compose.material.icons.filled.Home
+ import androidx.compose.material.icons.filled.Settings
+-import androidx.compose.material.icons.filled.ShowChart
+ import androidx.compose.material3.ExtendedFloatingActionButton
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+@@ -64,7 +64,7 @@ private data class TopTab(val route: String, val labelRes: Int, val icon: ImageV
+ private val topTabs = listOf(
+     TopTab(ROUTE_TODAY, R.string.tab_today, Icons.Filled.Home),
+     TopTab(ROUTE_RED_BOOK, R.string.tab_red_book, Icons.Filled.DateRange),
+-    TopTab(ROUTE_GROWTH, R.string.tab_growth, Icons.Filled.ShowChart),
++    TopTab(ROUTE_GROWTH, R.string.tab_growth, Icons.AutoMirrored.Filled.ShowChart),
+     TopTab(ROUTE_SETTINGS, R.string.tab_settings, Icons.Filled.Settings),
+ )
+ 
+@@ -172,6 +172,8 @@ private fun AppScaffold(viewModel: MainViewModel) {
+                     onAddLog = { preset -> navController.navigate("log/${preset.name}") },
+                     onAddChild = { navController.navigate("child") },
+                     onEditChild = { editActiveChild() },
++                    onOpenRedBook = { goTop(ROUTE_RED_BOOK) },
++                    onOpenGrowth = { goTop(ROUTE_GROWTH) },
+                 )
+             }
+             composable(ROUTE_RED_BOOK) {
+@@ -194,6 +196,18 @@ private fun AppScaffold(viewModel: MainViewModel) {
+             composable(ROUTE_SETTINGS) {
+                 SettingsScreen(
+                     viewModel = viewModel,
++                    onOpenGroup = { group -> navController.navigate("settings/$group") },
++                )
++            }
++            composable(
++                route = "settings/{group}",
++                arguments = listOf(navArgument("group") { type = NavType.StringType }),
++            ) { entry ->
++                val group = entry.arguments?.getString("group").orEmpty()
++                SettingsGroupScreen(
++                    group = group,
++                    viewModel = viewModel,
++                    onBack = { navController.popBackStack() },
+                     onEditChild = { editActiveChild() },
+                     onAddChild = { navController.navigate("child") },
+                     onOpenShare = { navController.navigate("share") },
+diff --git a/app/src/main/java/com/dirtymangotini/babybook/GrowthScreen.kt b/app/src/main/java/com/dirtymangotini/babybook/GrowthScreen.kt
+index 565e1e4..4c19618 100644
+--- a/app/src/main/java/com/dirtymangotini/babybook/GrowthScreen.kt
++++ b/app/src/main/java/com/dirtymangotini/babybook/GrowthScreen.kt
+@@ -91,7 +91,6 @@ fun GrowthContent(
+     header: @Composable () -> Unit = {},
+ ) {
+     val context = LocalContext.current
+-    var pendingDelete by remember { mutableStateOf<String?>(null) }
+     var selectedMeasureName by rememberSaveable { mutableStateOf<String?>(null) }
+     val today = remember { LocalDate.now() }
+     val availableMeasures = remember(pack, tables, child.sex) {
+@@ -247,7 +246,7 @@ fun GrowthContent(
+                                         )
+                                     }
+                                 }
+-                                IconButton(onClick = { pendingDelete = item.id }) {
++                                IconButton(onClick = { onDeleteMeasurement(item.id) }) {
+                                     Icon(
+                                         imageVector = Icons.Filled.Delete,
+                                         contentDescription = stringResource(R.string.measure_remove),
+@@ -266,16 +265,4 @@ fun GrowthContent(
+         )
+     }
+ 
+-    pendingDelete?.let { id ->
+-        ConfirmDialog(
+-            title = stringResource(R.string.measure_delete_confirm),
+-            body = stringResource(R.string.measure_delete_body),
+-            confirmLabel = stringResource(R.string.action_delete),
+-            onConfirm = {
+-                pendingDelete = null
+-                onDeleteMeasurement(id)
+-            },
+-            onDismiss = { pendingDelete = null },
+-        )
+-    }
+ }
+diff --git a/app/src/main/java/com/dirtymangotini/babybook/LogScreen.kt b/app/src/main/java/com/dirtymangotini/babybook/LogScreen.kt
+index 713dbfb..e8d5532 100644
+--- a/app/src/main/java/com/dirtymangotini/babybook/LogScreen.kt
++++ b/app/src/main/java/com/dirtymangotini/babybook/LogScreen.kt
+@@ -105,7 +105,6 @@ fun LogScreen(
+     var pinned by rememberSaveable { mutableStateOf(false) }
+     var errorRes by rememberSaveable { mutableStateOf<Int?>(null) }
+     var showSwitcher by rememberSaveable { mutableStateOf(false) }
+-    var pendingDelete by remember { mutableStateOf<String?>(null) }
+ 
+     val measureType = MeasurementType.valueOf(measureTypeName)
+     LaunchedEffect(kind, measureType, imperial) {
+@@ -487,7 +486,7 @@ fun LogScreen(
+                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                             )
+                         }
+-                        IconButton(onClick = { pendingDelete = log.id }) {
++                        IconButton(onClick = { viewModel.deleteLog(log.id) }) {
+                             Icon(
+                                 imageVector = Icons.Filled.Delete,
+                                 contentDescription = stringResource(R.string.delete_entry),
+@@ -504,19 +503,6 @@ fun LogScreen(
+         )
+     }
+ 
+-    pendingDelete?.let { id ->
+-        ConfirmDialog(
+-            title = stringResource(R.string.log_delete_title),
+-            body = stringResource(R.string.log_delete_body),
+-            confirmLabel = stringResource(R.string.delete_entry),
+-            onConfirm = {
+-                pendingDelete = null
+-                viewModel.deleteLog(id)
+-            },
+-            onDismiss = { pendingDelete = null },
+-        )
+-    }
+-
+     if (showSwitcher) {
+         ChildSwitcherSheet(
+             children = children,
+diff --git a/app/src/main/java/com/dirtymangotini/babybook/MainViewModel.kt b/app/src/main/java/com/dirtymangotini/babybook/MainViewModel.kt
+index 479a1ed..0348262 100644
+--- a/app/src/main/java/com/dirtymangotini/babybook/MainViewModel.kt
++++ b/app/src/main/java/com/dirtymangotini/babybook/MainViewModel.kt
+@@ -78,6 +78,10 @@ import java.util.Locale
+ sealed interface UndoAction {
+     data class DeleteLog(val id: String) : UndoAction
+     data class DeleteHealthRecord(val id: String) : UndoAction
++    data class RestoreLog(val id: String) : UndoAction
++    data class RestoreMeasurement(val id: String) : UndoAction
++    data class RestoreNote(val id: String) : UndoAction
++    data class RestoreAllergy(val id: String) : UndoAction
+ }
+ 
+ data class UiMessage(
+@@ -354,7 +358,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
+             }
+             is UndoAction.DeleteHealthRecord -> viewModelScope.launch {
+                 repository.restoreHealthRecord(action.id)
+-                _messages.emit(UiMessage(R.string.saved))
++                _messages.emit(UiMessage(R.string.restored))
++            }
++            is UndoAction.RestoreLog -> viewModelScope.launch {
++                repository.restoreLog(action.id)
++                _messages.emit(UiMessage(R.string.restored))
++            }
++            is UndoAction.RestoreMeasurement -> viewModelScope.launch {
++                repository.restoreMeasurement(action.id)
++                _messages.emit(UiMessage(R.string.restored))
++            }
++            is UndoAction.RestoreNote -> viewModelScope.launch {
++                repository.restoreNote(action.id)
++                _messages.emit(UiMessage(R.string.restored))
++            }
++            is UndoAction.RestoreAllergy -> viewModelScope.launch {
++                repository.restoreAllergy(action.id)
++                _messages.emit(UiMessage(R.string.restored))
+             }
+         }
+     }
+@@ -389,7 +409,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
+     fun deleteLog(id: String) {
+         viewModelScope.launch {
+             repository.deleteLog(id)
+-            _messages.emit(UiMessage(R.string.deleted))
++            _messages.emit(UiMessage(R.string.deleted, undo = UndoAction.RestoreLog(id)))
+         }
+     }
+ 
+@@ -421,7 +441,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
+     fun deleteMeasurement(id: String) {
+         viewModelScope.launch {
+             repository.deleteMeasurement(id)
+-            _messages.emit(UiMessage(R.string.deleted))
++            _messages.emit(UiMessage(R.string.deleted, undo = UndoAction.RestoreMeasurement(id)))
+         }
+     }
+ 
+@@ -444,7 +464,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
+     fun deleteNote(id: String) {
+         viewModelScope.launch {
+             repository.deleteNote(id)
+-            _messages.emit(UiMessage(R.string.deleted))
++            _messages.emit(UiMessage(R.string.deleted, undo = UndoAction.RestoreNote(id)))
+         }
+     }
+ 
+@@ -479,7 +499,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
+     fun deleteAllergy(id: String) {
+         viewModelScope.launch {
+             repository.deleteAllergy(id)
+-            _messages.emit(UiMessage(R.string.deleted))
++            _messages.emit(UiMessage(R.string.deleted, undo = UndoAction.RestoreAllergy(id)))
+         }
+     }
+ 
+@@ -1069,4 +1089,3 @@ fun noteTypeLabel(context: Context, type: NoteType): String = when (type) {
+ }
+ 
+ private fun RegionPack.nameOrId(tag: String): String = name.resolve(tag).ifBlank { id }
+-private fun LocalizedText.lowerOrEmpty(): String = resolve("en").lowercase()
+diff --git a/app/src/main/java/com/dirtymangotini/babybook/RedBookScreen.kt b/app/src/main/java/com/dirtymangotini/babybook/RedBookScreen.kt
+index 99a7477..e7a1f01 100644
+--- a/app/src/main/java/com/dirtymangotini/babybook/RedBookScreen.kt
++++ b/app/src/main/java/com/dirtymangotini/babybook/RedBookScreen.kt
+@@ -76,8 +76,6 @@ fun RedBookScreen(
+     val langTag = locale.toLanguageTag()
+     val imperial by viewModel.useImperial.collectAsStateWithLifecycle()
+     var openSection by rememberSaveable { mutableStateOf<String?>(null) }
+-    var pendingNote by remember { mutableStateOf<String?>(null) }
+-    var pendingAllergy by remember { mutableStateOf<String?>(null) }
+ 
+     val active = child ?: return
+     val currentPack = pack
+@@ -247,7 +245,7 @@ fun RedBookScreen(
+                                         )
+                                     }
+                                 }
+-                                IconButton(onClick = { pendingAllergy = allergy.id }) {
++                                IconButton(onClick = { viewModel.deleteAllergy(allergy.id) }) {
+                                     Icon(
+                                         imageVector = Icons.Filled.Delete,
+                                         contentDescription = stringResource(R.string.remove_allergy),
+@@ -310,7 +308,7 @@ fun RedBookScreen(
+                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                         )
+                                     }
+-                                    IconButton(onClick = { pendingNote = note.id }) {
++                                    IconButton(onClick = { viewModel.deleteNote(note.id) }) {
+                                         Icon(
+                                             imageVector = Icons.Filled.Delete,
+                                             contentDescription = stringResource(R.string.remove_note),
+@@ -331,30 +329,6 @@ fun RedBookScreen(
+         )
+     }
+ 
+-    pendingNote?.let { id ->
+-        ConfirmDialog(
+-            title = stringResource(R.string.note_delete_title),
+-            body = stringResource(R.string.note_delete_body),
+-            confirmLabel = stringResource(R.string.remove_note),
+-            onConfirm = {
+-                pendingNote = null
+-                viewModel.deleteNote(id)
+-            },
+-            onDismiss = { pendingNote = null },
+-        )
+-    }
+-    pendingAllergy?.let { id ->
+-        ConfirmDialog(
+-            title = stringResource(R.string.allergy_delete_title),
+-            body = stringResource(R.string.allergy_delete_body),
+-            confirmLabel = stringResource(R.string.remove_allergy),
+-            onConfirm = {
+-                pendingAllergy = null
+-                viewModel.deleteAllergy(id)
+-            },
+-            onDismiss = { pendingAllergy = null },
+-        )
+-    }
+ }
+ 
+ @Composable
+diff --git a/app/src/test/java/com/dirtymangotini/babybook/GrowthUiTest.kt b/app/src/test/java/com/dirtymangotini/babybook/GrowthUiTest.kt
+index 3dd5afe..52bc693 100644
+--- a/app/src/test/java/com/dirtymangotini/babybook/GrowthUiTest.kt
++++ b/app/src/test/java/com/dirtymangotini/babybook/GrowthUiTest.kt
+@@ -78,14 +78,14 @@ class GrowthUiTest {
+         )
+         setGrowth(uk, child, measurements)
+ 
+-        rule.onNodeWithText("this is the who standard, not the uk-who chart in your red book.").assertExists()
+-        rule.onAllNodesWithText("weight for age").onFirst().assertExists()
+-        rule.onAllNodesWithText("centile: ", substring = true).onFirst().assertExists()
+-        rule.onAllNodesWithText("z-score: ", substring = true).onFirst().assertExists()
++        rule.onNodeWithText("This is the WHO standard, not the UK-WHO chart in your red book.").assertExists()
++        rule.onAllNodesWithText("Weight for age").onFirst().assertExists()
++        rule.onAllNodesWithText("Percentile: ", substring = true).onFirst().assertExists()
++        rule.onAllNodesWithText("Z-score: ", substring = true).onFirst().assertExists()
+         rule.onNodeWithTag("growth_chart_WEIGHT")
+             .assertExists()
+             .assertContentDescriptionContains("centile lines", substring = true)
+-        rule.onAllNodesWithText("length and height for age").onFirst().assertExists()
++        rule.onAllNodesWithText("Length and height for age").onFirst().assertExists()
+     }
+ 
+     @Test
+@@ -123,10 +123,10 @@ class GrowthUiTest {
+         val width = node.size.width.toFloat()
+         val height = node.size.height.toFloat()
+         val density = rule.density.density
+-        val left = (44.0 * density).toFloat().coerceAtMost(width * 0.25f)
+-        val right = width - (8.0 * density).toFloat()
+-        val top = (16.0 * density).toFloat()
+-        val bottom = height - (28.0 * density).toFloat()
++        val left = (56.0 * density).toFloat().coerceAtMost(width * 0.28f)
++        val right = width - (72.0 * density).toFloat()
++        val top = (40.0 * density).toFloat()
++        val bottom = height - (36.0 * density).toFloat()
+         val point = geometry.points.first()
+         val xSpan = geometry.xMax - geometry.xMin
+         val px = left + ((point.x - geometry.xMin) / xSpan * (right - left)).toFloat()
+@@ -135,10 +135,10 @@ class GrowthUiTest {
+         rule.onNodeWithTag("growth_chart_WEIGHT").performTouchInput { click(Offset(px, py)) }
+         rule.waitForIdle()
+         rule.onNodeWithTag("growth_chart_WEIGHT")
+-            .assertContentDescriptionContains("selected:", substring = true)
++            .assertContentDescriptionContains("Selected:", substring = true)
+         assertTrue(rule.onAllNodesWithText("9.6 kg").fetchSemanticsNodes().size >= 2)
+-        rule.onAllNodesWithText("centile: ", substring = true).onFirst().assertExists()
+-        rule.onAllNodesWithText("z-score: ", substring = true).onFirst().assertExists()
++        rule.onAllNodesWithText("Percentile: ", substring = true).onFirst().assertExists()
++        rule.onAllNodesWithText("Z-score: ", substring = true).onFirst().assertExists()
+     }
+ 
+     @Test
+@@ -150,11 +150,11 @@ class GrowthUiTest {
+         )
+         setGrowth(usa, child, measurements)
+ 
+-        rule.onNodeWithText("the who chart stops at 2 years. the cdc chart starts at 2 years. points are not joined across the change.").assertExists()
++        rule.onNodeWithText("The WHO chart stops at 2 years. The CDC chart starts at 2 years. Points are not joined across the change.").assertExists()
+         rule.onNodeWithText(
+-            "chart source changes at 2 years: WHO 2006 before, CDC 2000 after. points are not joined across the change.",
++            "Chart source changes at 2 years: WHO 2006 before, CDC 2000 after. Points are not joined across the change.",
+         ).assertExists()
+-        rule.onNodeWithText("sources: WHO 2006 · CDC 2000").assertExists()
++        rule.onNodeWithText("Sources: WHO 2006 · CDC 2000").assertExists()
+     }
+ 
+     @Test
+@@ -169,7 +169,7 @@ class GrowthUiTest {
+         val measurement = TestFixtures.measurement("w1", MeasurementType.WEIGHT, LocalDate.now().minusDays(30), 6_500L)
+         setGrowth(uk, child, listOf(measurement))
+ 
+-        rule.onNodeWithText("born early. the chart uses corrected age", substring = true).assertExists()
++        rule.onNodeWithText("Born early. The chart uses corrected age", substring = true).assertExists()
+         val corrected = AgeRules.chartAgeDays(
+             LocalDate.parse(child.dateOfBirth),
+             LocalDate.parse(child.dueDate),
+@@ -186,7 +186,7 @@ class GrowthUiTest {
+         val child = TestFixtures.child(sex = Sex.MALE, dob = "2020-01-01", regionId = "usa")
+         val weight = TestFixtures.measurement("w1", MeasurementType.WEIGHT, LocalDate.of(2039, 6, 1), 55_000L)
+         setGrowth(usa, child, listOf(weight))
+-        rule.onNodeWithText("not on a chart for this age").assertExists()
++        rule.onNodeWithText("Not on a chart for this age").assertExists()
+         assertEquals(2, ChartResolver.segments(usa, tables, Sex.MALE, ChartMeasure.WEIGHT).size)
+     }
+ }
+diff --git a/app/src/test/java/com/dirtymangotini/babybook/RecordUiTest.kt b/app/src/test/java/com/dirtymangotini/babybook/RecordUiTest.kt
+index b7e39af..2bde158 100644
+--- a/app/src/test/java/com/dirtymangotini/babybook/RecordUiTest.kt
++++ b/app/src/test/java/com/dirtymangotini/babybook/RecordUiTest.kt
+@@ -93,10 +93,10 @@ class RecordUiTest {
+     @Test
+     fun emptyStateAndAddGivenImmunisation() {
+         setRecords(RecordKind.IMMUNISATION)
+-        rule.onNodeWithText("no immunisations recorded yet.").assertExists()
++        rule.onNodeWithText("No immunisations recorded yet.").assertExists()
+ 
+-        rule.onNodeWithText("add immunisation").performClick()
+-        rule.onNodeWithText("save record").performClick()
++        rule.onNodeWithText("Add immunisation").performClick()
++        rule.onNodeWithText("Save record").performClick()
+ 
+         val result = saved!!
+         assertEquals(RecordKind.IMMUNISATION, result.kind)
+@@ -110,14 +110,14 @@ class RecordUiTest {
+     @Test
+     fun notGivenNeedsAReason() {
+         setRecords(RecordKind.IMMUNISATION)
+-        rule.onNodeWithText("add immunisation").performClick()
+-        rule.onNodeWithText("not given").performClick()
+-        rule.onNodeWithText("save record").performClick()
+-        rule.onNodeWithText("enter a reason.").assertExists()
++        rule.onNodeWithText("Add immunisation").performClick()
++        rule.onNodeWithText("Not given").performClick()
++        rule.onNodeWithText("Save record").performClick()
++        rule.onNodeWithText("Enter a reason.").assertExists()
+         assertNull(saved)
+ 
+         rule.onAllNodes(hasSetTextAction())[0].performTextInput("baby was unwell")
+-        rule.onNodeWithText("save record").performClick()
++        rule.onNodeWithText("Save record").performClick()
+         val result = saved!!
+         assertEquals(false, result.done)
+         assertEquals("baby was unwell", result.reason)
+@@ -127,12 +127,12 @@ class RecordUiTest {
+     @Test
+     fun editRecordKeepsIdAndUpdatesFields() {
+         setRecords(RecordKind.IMMUNISATION, records = listOf(record("r1", notes = "left thigh")))
+-        rule.onNodeWithContentDescription("edit 8 week immunisations").assertExists()
+-        rule.onNodeWithContentDescription("edit 8 week immunisations").performClick()
+-        rule.onNodeWithText("edit record").assertExists()
+-        rule.onNodeWithText("not given").performClick()
++        rule.onNodeWithContentDescription("Edit 8 week immunisations").assertExists()
++        rule.onNodeWithContentDescription("Edit 8 week immunisations").performClick()
++        rule.onNodeWithText("Edit record").assertExists()
++        rule.onNodeWithText("Not given").performClick()
+         rule.onAllNodes(hasSetTextAction())[0].performTextInput("clinic moved the visit")
+-        rule.onNodeWithText("save record").performClick()
++        rule.onNodeWithText("Save record").performClick()
+         val result = saved!!
+         assertEquals("r1", result.id)
+         assertEquals(false, result.done)
+@@ -142,31 +142,31 @@ class RecordUiTest {
+     @Test
+     fun deleteRecordCallsUndoableDelete() {
+         setRecords(RecordKind.IMMUNISATION, records = listOf(record("r1")))
+-        rule.onNodeWithContentDescription("delete 8 week immunisations").performClick()
++        rule.onNodeWithContentDescription("Delete 8 week immunisations").performClick()
+         assertEquals("r1", deleted)
+     }
+ 
+     @Test
+     fun screeningAndReviewEmptyStatesAndTitles() {
+         setRecords(RecordKind.SCREENING)
+-        rule.onNodeWithText("screening and checks").assertExists()
+-        rule.onNodeWithText("no screening or checks recorded yet.").assertExists()
++        rule.onNodeWithText("Screening and checks").assertExists()
++        rule.onNodeWithText("No screening or checks recorded yet.").assertExists()
+     }
+ 
+     @Test
+     fun reviewEmptyState() {
+         setRecords(RecordKind.REVIEW)
+-        rule.onNodeWithText("reviews").assertExists()
+-        rule.onNodeWithText("no reviews recorded yet.").assertExists()
++        rule.onNodeWithText("Reviews").assertExists()
++        rule.onNodeWithText("No reviews recorded yet.").assertExists()
+     }
+ 
+     @Test
+     fun addScreeningAndReviewRecords() {
+         setRecords(RecordKind.SCREENING)
+-        rule.onNodeWithText("add screening").performClick()
+-        rule.onNodeWithText("done").assertExists()
+-        rule.onNodeWithText("not done").assertExists()
+-        rule.onNodeWithText("save record").performClick()
++        rule.onNodeWithText("Add screening").performClick()
++        rule.onNodeWithText("Done").assertExists()
++        rule.onNodeWithText("Not done").assertExists()
++        rule.onNodeWithText("Save record").performClick()
+         assertEquals(RecordKind.SCREENING, saved!!.kind)
+         assertTrue(saved!!.done)
+         assertTrue(saved!!.itemId.isNotBlank())
+@@ -175,15 +175,15 @@ class RecordUiTest {
+     @Test
+     fun milestoneTickAndDate() {
+         setRecords(RecordKind.MILESTONE, pack = uk)
+-        rule.onNodeWithText("no milestones recorded yet.").assertExists()
+-        rule.onNodeWithText("add milestone").performClick()
+-        rule.onNodeWithText("reached").assertExists()
+-        rule.onNodeWithText("age reached (date)").assertExists()
+-        rule.onNodeWithText("save record").performClick()
++        rule.onNodeWithText("No milestones recorded yet.").assertExists()
++        rule.onNodeWithText("Add milestone").performClick()
++        rule.onNodeWithText("Reached").assertExists()
++        rule.onNodeWithText("Age reached (date)").assertExists()
++        rule.onNodeWithText("Save record").performClick()
+         val result = saved!!
+         assertEquals(RecordKind.MILESTONE, result.kind)
+         assertEquals("first-smile", result.itemId)
+-        assertEquals("first smile", result.itemTitle)
++        assertEquals("First smile", result.itemTitle)
+         assertTrue(result.done)
+         assertEquals(LocalDate.now().toString(), result.occurredDate)
+     }
+@@ -198,22 +198,22 @@ class RecordUiTest {
+                     "m1",
+                     kind = RecordKind.MILESTONE,
+                     itemId = "first-smile",
+-                    title = "first smile",
++                    title = "First smile",
+                     done = true,
+                     date = "2025-04-01",
+                 ),
+             ),
+         )
+-        rule.onNodeWithText("age reached: 3 months").assertExists()
++        rule.onNodeWithText("Age reached: 3 months").assertExists()
+     }
+ 
+     @Test
+     fun usaMilestonesComeFromTheUsaPack() {
+         setRecords(RecordKind.MILESTONE, pack = usa)
+-        rule.onNodeWithText("add milestone").performClick()
+-        rule.onNodeWithText("first smile").performClick()
+-        rule.onNodeWithText("save record").performClick()
++        rule.onNodeWithText("Add milestone").performClick()
++        rule.onNodeWithText("First smile").performClick()
++        rule.onNodeWithText("Save record").performClick()
+         assertEquals("first-smile", saved!!.itemId)
+-        assertEquals("first smile", saved!!.itemTitle)
++        assertEquals("First smile", saved!!.itemTitle)
+     }
+ }
+diff --git a/app/src/test/java/com/dirtymangotini/babybook/ScreenshotTest.kt b/app/src/test/java/com/dirtymangotini/babybook/ScreenshotTest.kt
+index abb0d74..28f861c 100644
+--- a/app/src/test/java/com/dirtymangotini/babybook/ScreenshotTest.kt
++++ b/app/src/test/java/com/dirtymangotini/babybook/ScreenshotTest.kt
+@@ -252,7 +252,7 @@ class ScreenshotTest {
+                 onBack = {},
+             )
+         }
+-        rule.onNodeWithText("add milestone").performClick()
++        rule.onNodeWithText("Add milestone").performClick()
+         capture("records_milestone_form")
+     }
+ }
+diff --git a/scripts/ci-screenshot-journey.py b/scripts/ci-screenshot-journey.py
+index 882c86b..ae1366e 100644
+--- a/scripts/ci-screenshot-journey.py
++++ b/scripts/ci-screenshot-journey.py
+@@ -188,6 +188,16 @@ def tap_clickable_below(label, contains=True, index=0):
+     return True
+ 
+ 
++def tap_clickable_scrolling(label, contains=True, attempts=4):
++    for _ in range(attempts):
++        if tap_clickable_for_text(label, contains=contains):
++            return True
++        w, h = screen_size()
++        adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.72)), str(w // 2), str(int(h * 0.32)), "400")
++        time.sleep(1.5)
++    return False
++
++
+ def wait_text(label, timeout=15, contains=True):
+     deadline = time.time() + timeout
+     while time.time() < deadline:
+@@ -445,14 +455,20 @@ def main():
+     save_ui("ui_01b_after_submit")
+ 
+     # 2. Today
+-    wait_text("add", 20)
++    wait_text("today", 20)
++    sleep_seconds = 2
++    time.sleep(sleep_seconds)
+     screenshot("02_today.png")
+     save_ui("ui_02_today")
+ 
+-    # quick log
+-    tap_text("wet", contains=True)
+-    time.sleep(2)
++    # quick log screen (opens from the Today action tile)
++    tap_clickable_scrolling("bottle feed")
++    wait_text("add to today", 15)
++    time.sleep(1)
+     screenshot("03_today_quick_log.png")
++    save_ui("ui_03_quick_log")
++    tap_clickable_for_text("go back")
++    time.sleep(2)
+ 
+     # 3. Red book
+     tap_tab(1)
+@@ -485,13 +501,20 @@ def main():
+     screenshot("06_growth.png")
+     save_ui("ui_06_growth")
+ 
+-    # 5. Settings
++    # 5. Settings main page and one group page
+     tap_tab(3)
+     time.sleep(2)
+     save_ui("ui_after_tab3")
+     wait_text("settings", 15)
+     screenshot("07_settings.png")
+     save_ui("ui_07_settings")
++    tap_clickable_for_text("language")
++    wait_text("the app language", 15)
++    time.sleep(1)
++    screenshot("13_settings_language.png")
++    save_ui("ui_13_settings_language")
++    tap_clickable_for_text("go back")
++    time.sleep(2)
+ 
+     talkback_check()
+ 
+@@ -504,10 +527,29 @@ def main():
+     time.sleep(4)
+     save_ui("ui_11_large_text_today")
+     screenshot("11_large_text_today.png")
++    tap_clickable_scrolling("bottle feed")
++    wait_text("add to today", 15)
++    time.sleep(1)
++    screenshot("17_large_text_quick_log.png")
++    tap_clickable_for_text("go back")
++    time.sleep(2)
++    tap_tab(1)
++    time.sleep(2)
++    screenshot("18_large_text_redbook.png")
+     tap_tab(2)
+     time.sleep(3)
+     save_ui("ui_12_large_text_growth")
+     screenshot("12_large_text_growth.png")
++    tap_tab(3)
++    time.sleep(2)
++    wait_text("settings", 15)
++    screenshot("19_large_text_settings.png")
++    tap_clickable_scrolling("language")
++    wait_text("the app language", 15)
++    time.sleep(1)
++    screenshot("20_large_text_settings_language.png")
++    tap_clickable_for_text("go back")
++    time.sleep(2)
+ 
+     # 7. RTL via in-app Arabic language switch
+     adb("shell", "settings", "put", "system", "font_scale", "1.0")
+@@ -516,44 +558,55 @@ def main():
+         log("aborting: relaunch failed before RTL")
+         sys.exit(1)
+     time.sleep(4)
+-    # ensure we are on settings
++    # ensure we are on settings, then open the language group page
+     tap_tab(3)
+     time.sleep(2)
+     wait_text("settings", 15)
+     save_ui("ui_rtl_settings_before_switch")
+-    # scroll to reveal the Arabic option
+-    w, h = screen_size()
+-    for _ in range(2):
+-        adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.7)), str(w // 2), str(int(h * 0.3)), "500")
+-        time.sleep(1.5)
+-    save_ui("ui_before_arabic")
+-    ok = tap_clickable_for_text("العربية")
++    tap_clickable_for_text("language")
++    wait_text("the app language", 15)
++    time.sleep(1)
++    ok = tap_clickable_scrolling("العربية")
+     log(f"tap Arabic result: {ok}")
+     time.sleep(10)
+     global RTL
+     RTL = True
+-    # language switch recreates activity on start destination (today)
+-    # verify foreground
+-    cur = adb("shell", "dumpsys", "activity", "activities")
+-    if PKG not in cur:
+-        log("app not foreground after language switch; relaunching")
+-        relaunch()
++    if not relaunch():
+         time.sleep(4)
+-    tap_tab(3)
+-    time.sleep(2)
+-    save_ui("ui_rtl_settings")
+-    screenshot("08_rtl_settings.png")
+-    tap_tab(0)
+-    time.sleep(2)
++    time.sleep(4)
++
++    # Arabic Today
+     save_ui("ui_rtl_today")
+     screenshot("09_rtl_today.png")
++    tap_clickable_scrolling("رضاعة بالزجاجة")
++    wait_text("إضافة إلى اليوم", 15)
++    time.sleep(1)
++    screenshot("14_rtl_quick_log.png")
++    save_ui("ui_14_rtl_quick_log")
++    tap_clickable_for_text("رجوع")
++    time.sleep(2)
++    # Arabic Red book
++    tap_tab(1)
++    time.sleep(2)
++    save_ui("ui_15_rtl_redbook")
++    screenshot("15_rtl_redbook.png")
++    # Arabic Growth
+     tap_tab(2)
+     time.sleep(2)
+     save_ui("ui_rtl_growth")
+     screenshot("10_rtl_growth.png")
++    # Arabic Settings main page and language page
++    tap_tab(3)
++    time.sleep(2)
++    save_ui("ui_rtl_settings")
++    screenshot("08_rtl_settings.png")
++    tap_clickable_for_text("اللغة")
++    wait_text("لغة التطبيق", 15)
++    time.sleep(1)
++    screenshot("16_rtl_settings_language.png")
++    save_ui("ui_16_rtl_settings_language")
+ 
+     log("=== journey complete ===")
+ 
+-
+ if __name__ == "__main__":
+     main()
+diff --git a/tools/check_accessibility.py b/tools/check_accessibility.py
+index 0135152..dd54834 100644
+--- a/tools/check_accessibility.py
++++ b/tools/check_accessibility.py
+@@ -136,6 +136,10 @@ def check_strings() -> None:
+             fail(f"values/strings.xml: {name} is blank")
+         if "'" in value:
+             fail(f"values/strings.xml: {name} has an unescaped ascii apostrophe; use the typographic apostrophe")
++        stripped = value.lstrip()
++        unit_keys = {"unit_ml"}
++        if name not in unit_keys and stripped[:1].isalpha() and stripped[:1].islower():
++            fail(f"values/strings.xml: {name} must use sentence case (starts with a lowercase letter)")
+     for locale in EXPECTED_LOCALES:
+         path = RES / locale / "strings.xml"
+         if not path.is_file():

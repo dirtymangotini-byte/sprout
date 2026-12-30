@@ -78,14 +78,14 @@ class GrowthUiTest {
         )
         setGrowth(uk, child, measurements)
 
-        rule.onNodeWithText("this is the who standard, not the uk-who chart in your red book.").assertExists()
-        rule.onAllNodesWithText("weight for age").onFirst().assertExists()
-        rule.onAllNodesWithText("centile: ", substring = true).onFirst().assertExists()
-        rule.onAllNodesWithText("z-score: ", substring = true).onFirst().assertExists()
+        rule.onNodeWithText("This is the WHO standard, not the UK-WHO chart in your red book.").assertExists()
+        rule.onAllNodesWithText("Weight for age").onFirst().assertExists()
+        rule.onAllNodesWithText("Percentile: ", substring = true).onFirst().assertExists()
+        rule.onAllNodesWithText("Z-score: ", substring = true).onFirst().assertExists()
         rule.onNodeWithTag("growth_chart_WEIGHT")
             .assertExists()
             .assertContentDescriptionContains("centile lines", substring = true)
-        rule.onAllNodesWithText("length and height for age").onFirst().assertExists()
+        rule.onAllNodesWithText("Length and height for age").onFirst().assertExists()
     }
 
     @Test
@@ -123,10 +123,10 @@ class GrowthUiTest {
         val width = node.size.width.toFloat()
         val height = node.size.height.toFloat()
         val density = rule.density.density
-        val left = (44.0 * density).toFloat().coerceAtMost(width * 0.25f)
-        val right = width - (8.0 * density).toFloat()
-        val top = (16.0 * density).toFloat()
-        val bottom = height - (28.0 * density).toFloat()
+        val left = (56.0 * density).toFloat().coerceAtMost(width * 0.28f)
+        val right = width - (72.0 * density).toFloat()
+        val top = (40.0 * density).toFloat()
+        val bottom = height - (36.0 * density).toFloat()
         val point = geometry.points.first()
         val xSpan = geometry.xMax - geometry.xMin
         val px = left + ((point.x - geometry.xMin) / xSpan * (right - left)).toFloat()
@@ -135,10 +135,10 @@ class GrowthUiTest {
         rule.onNodeWithTag("growth_chart_WEIGHT").performTouchInput { click(Offset(px, py)) }
         rule.waitForIdle()
         rule.onNodeWithTag("growth_chart_WEIGHT")
-            .assertContentDescriptionContains("selected:", substring = true)
+            .assertContentDescriptionContains("Selected:", substring = true)
         assertTrue(rule.onAllNodesWithText("9.6 kg").fetchSemanticsNodes().size >= 2)
-        rule.onAllNodesWithText("centile: ", substring = true).onFirst().assertExists()
-        rule.onAllNodesWithText("z-score: ", substring = true).onFirst().assertExists()
+        rule.onAllNodesWithText("Percentile: ", substring = true).onFirst().assertExists()
+        rule.onAllNodesWithText("Z-score: ", substring = true).onFirst().assertExists()
     }
 
     @Test
@@ -150,11 +150,11 @@ class GrowthUiTest {
         )
         setGrowth(usa, child, measurements)
 
-        rule.onNodeWithText("the who chart stops at 2 years. the cdc chart starts at 2 years. points are not joined across the change.").assertExists()
+        rule.onNodeWithText("The WHO chart stops at 2 years. The CDC chart starts at 2 years. Points are not joined across the change.").assertExists()
         rule.onNodeWithText(
-            "chart source changes at 2 years: WHO 2006 before, CDC 2000 after. points are not joined across the change.",
+            "Chart source changes at 2 years: WHO 2006 before, CDC 2000 after. Points are not joined across the change.",
         ).assertExists()
-        rule.onNodeWithText("sources: WHO 2006 · CDC 2000").assertExists()
+        rule.onNodeWithText("Sources: WHO 2006 · CDC 2000").assertExists()
     }
 
     @Test
@@ -169,7 +169,7 @@ class GrowthUiTest {
         val measurement = TestFixtures.measurement("w1", MeasurementType.WEIGHT, LocalDate.now().minusDays(30), 6_500L)
         setGrowth(uk, child, listOf(measurement))
 
-        rule.onNodeWithText("born early. the chart uses corrected age", substring = true).assertExists()
+        rule.onNodeWithText("Born early. The chart uses corrected age", substring = true).assertExists()
         val corrected = AgeRules.chartAgeDays(
             LocalDate.parse(child.dateOfBirth),
             LocalDate.parse(child.dueDate),
@@ -186,7 +186,7 @@ class GrowthUiTest {
         val child = TestFixtures.child(sex = Sex.MALE, dob = "2020-01-01", regionId = "usa")
         val weight = TestFixtures.measurement("w1", MeasurementType.WEIGHT, LocalDate.of(2039, 6, 1), 55_000L)
         setGrowth(usa, child, listOf(weight))
-        rule.onNodeWithText("not on a chart for this age").assertExists()
+        rule.onNodeWithText("Not on a chart for this age").assertExists()
         assertEquals(2, ChartResolver.segments(usa, tables, Sex.MALE, ChartMeasure.WEIGHT).size)
     }
 }

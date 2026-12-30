@@ -1,9 +1,9 @@
 package com.dirtymangotini.babybook
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,11 +12,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.ShowChart
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.ChangeCircle
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.LocalDrink
+import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -30,31 +38,36 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dirtymangotini.babybook.core.data.ChildEntity
+import com.dirtymangotini.babybook.core.design.MinTouchTarget
 import com.dirtymangotini.babybook.core.design.ScreenTitle
 import com.dirtymangotini.babybook.core.design.SectionTitle
-import com.dirtymangotini.babybook.core.design.MinTouchTarget
 import com.dirtymangotini.babybook.core.model.LogType
 import com.dirtymangotini.babybook.core.packs.ScheduleResolver
 import com.dirtymangotini.babybook.core.packs.resolve
-import java.time.Instant
 import java.time.LocalDate
 
 private data class RecentEntry(val time: Long, val label: String, val detail: String)
 
-@OptIn(ExperimentalLayoutApi::class)
+private data class QuickAction(val label: String, val icon: ImageVector, val onClick: () -> Unit)
+
 @Composable
 fun TodayScreen(
     viewModel: MainViewModel,
     onAddLog: (LogPreset) -> Unit,
     onAddChild: () -> Unit,
     onEditChild: () -> Unit,
+    onOpenRedBook: () -> Unit,
+    onOpenGrowth: () -> Unit,
 ) {
     val children by viewModel.children.collectAsStateWithLifecycle()
     val child by viewModel.activeChild.collectAsStateWithLifecycle()
@@ -70,6 +83,7 @@ fun TodayScreen(
     val uriHandler = LocalUriHandler.current
     val today = remember { LocalDate.now() }
     val nappyWord = regionWordNappy(pack)
+    val largeText = LocalDensity.current.fontScale > 1.3f
     var showSwitcher by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(child?.id) {
@@ -117,6 +131,30 @@ fun TodayScreen(
         null
     }
 
+    val quickActions = listOf(
+        QuickAction(stringResource(R.string.quick_breast_feed), Icons.Filled.Favorite) {
+            viewModel.quickLog(LogType.BREAST_FEED)
+        },
+        QuickAction(stringResource(R.string.quick_bottle_feed), Icons.Filled.LocalDrink) {
+            onAddLog(LogPreset.BOTTLE_FEED)
+        },
+        QuickAction(stringResource(R.string.quick_wet_nappy, nappyWord), Icons.Filled.WaterDrop) {
+            viewModel.quickLog(LogType.NAPPY_WET)
+        },
+        QuickAction(stringResource(R.string.quick_dirty_nappy, nappyWord), Icons.Filled.ChangeCircle) {
+            viewModel.quickLog(LogType.NAPPY_DIRTY)
+        },
+        QuickAction(stringResource(R.string.log_sleep), Icons.Filled.Bedtime) {
+            onAddLog(LogPreset.SLEEP)
+        },
+        QuickAction(stringResource(R.string.tab_red_book), Icons.AutoMirrored.Filled.MenuBook) {
+            onOpenRedBook()
+        },
+        QuickAction(stringResource(R.string.today_quick_growth), Icons.AutoMirrored.Filled.ShowChart) {
+            onOpenGrowth()
+        },
+    )
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 160.dp),
@@ -125,6 +163,17 @@ fun TodayScreen(
         item(key = "child") {
             ActiveChildHeader(child = active, onSwitch = { showSwitcher = true })
         }
+        item(key = "title") {
+            Column {
+                ScreenTitle(stringResource(R.string.today_title))
+                Text(
+                    text = ageText(active, today),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+
         updateInfo?.let { info ->
             item(key = "update") {
                 Surface(
@@ -153,14 +202,26 @@ fun TodayScreen(
                 }
             }
         }
-        item(key = "title") {
-            Column {
-                ScreenTitle(stringResource(R.string.today_title))
-                Text(
-                    text = ageText(active, today),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+
+        item(key = "quick") {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                SectionTitle(stringResource(R.string.today_quick_title))
+                if (largeText) {
+                    quickActions.forEach { action ->
+                        QuickActionTile(action = action, modifier = Modifier.fillMaxWidth())
+                    }
+                } else {
+                    quickActions.chunked(2).forEach { pair ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            pair.forEach { action ->
+                                QuickActionTile(action = action, modifier = Modifier.weight(1f))
+                            }
+                            if (pair.size == 1) {
+                                Spacer(Modifier.weight(1f))
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -231,41 +292,6 @@ fun TodayScreen(
             }
         }
 
-        item(key = "quick") {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                SectionTitle(stringResource(R.string.log_what))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    FilledTonalButton(
-                        onClick = { viewModel.quickLog(LogType.NAPPY_WET) },
-                        modifier = Modifier.heightIn(min = MinTouchTarget),
-                    ) { Text(stringResource(R.string.quick_wet_nappy, nappyWord)) }
-                    FilledTonalButton(
-                        onClick = { viewModel.quickLog(LogType.NAPPY_DIRTY) },
-                        modifier = Modifier.heightIn(min = MinTouchTarget),
-                    ) { Text(stringResource(R.string.quick_dirty_nappy, nappyWord)) }
-                    FilledTonalButton(
-                        onClick = { viewModel.quickLog(LogType.BREAST_FEED) },
-                        modifier = Modifier.heightIn(min = MinTouchTarget),
-                    ) { Text(stringResource(R.string.quick_breast_feed)) }
-                    FilledTonalButton(
-                        onClick = { onAddLog(LogPreset.BOTTLE_FEED) },
-                        modifier = Modifier.heightIn(min = MinTouchTarget),
-                    ) { Text(stringResource(R.string.quick_bottle_feed)) }
-                    FilledTonalButton(
-                        onClick = { onAddLog(LogPreset.SLEEP) },
-                        modifier = Modifier.heightIn(min = MinTouchTarget),
-                    ) { Text(stringResource(R.string.log_sleep)) }
-                    FilledTonalButton(
-                        onClick = { onAddLog(LogPreset.GROWTH) },
-                        modifier = Modifier.heightIn(min = MinTouchTarget),
-                    ) { Text(stringResource(R.string.log_growth)) }
-                }
-            }
-        }
-
         item(key = "recent-title") {
             SectionTitle(stringResource(R.string.recent_entries))
         }
@@ -317,6 +343,43 @@ fun TodayScreen(
             onAdd = onAddChild,
             onDismiss = { showSwitcher = false },
         )
+    }
+}
+
+@Composable
+private fun QuickActionTile(action: QuickAction, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier
+            .heightIn(min = 64.dp)
+            .clickable(role = Role.Button, onClick = action.onClick),
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            ) {
+                Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                    Icon(
+                        imageVector = action.icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+            }
+            Spacer(Modifier.size(10.dp))
+            Text(
+                text = action.label,
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 

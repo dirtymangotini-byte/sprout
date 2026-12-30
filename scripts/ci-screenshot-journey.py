@@ -188,6 +188,16 @@ def tap_clickable_below(label, contains=True, index=0):
     return True
 
 
+def tap_clickable_scrolling(label, contains=True, attempts=4):
+    for _ in range(attempts):
+        if tap_clickable_for_text(label, contains=contains):
+            return True
+        w, h = screen_size()
+        adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.72)), str(w // 2), str(int(h * 0.32)), "400")
+        time.sleep(1.5)
+    return False
+
+
 def wait_text(label, timeout=15, contains=True):
     deadline = time.time() + timeout
     while time.time() < deadline:
@@ -445,14 +455,20 @@ def main():
     save_ui("ui_01b_after_submit")
 
     # 2. Today
-    wait_text("add", 20)
+    wait_text("today", 20)
+    sleep_seconds = 2
+    time.sleep(sleep_seconds)
     screenshot("02_today.png")
     save_ui("ui_02_today")
 
-    # quick log
-    tap_text("wet", contains=True)
-    time.sleep(2)
+    # quick log screen (opens from the Today action tile)
+    tap_clickable_scrolling("bottle feed")
+    wait_text("add to today", 15)
+    time.sleep(1)
     screenshot("03_today_quick_log.png")
+    save_ui("ui_03_quick_log")
+    tap_clickable_for_text("go back")
+    time.sleep(2)
 
     # 3. Red book
     tap_tab(1)
@@ -485,13 +501,20 @@ def main():
     screenshot("06_growth.png")
     save_ui("ui_06_growth")
 
-    # 5. Settings
+    # 5. Settings main page and one group page
     tap_tab(3)
     time.sleep(2)
     save_ui("ui_after_tab3")
     wait_text("settings", 15)
     screenshot("07_settings.png")
     save_ui("ui_07_settings")
+    tap_clickable_for_text("language")
+    wait_text("the app language", 15)
+    time.sleep(1)
+    screenshot("13_settings_language.png")
+    save_ui("ui_13_settings_language")
+    tap_clickable_for_text("go back")
+    time.sleep(2)
 
     talkback_check()
 
@@ -504,10 +527,29 @@ def main():
     time.sleep(4)
     save_ui("ui_11_large_text_today")
     screenshot("11_large_text_today.png")
+    tap_clickable_scrolling("bottle feed")
+    wait_text("add to today", 15)
+    time.sleep(1)
+    screenshot("17_large_text_quick_log.png")
+    tap_clickable_for_text("go back")
+    time.sleep(2)
+    tap_tab(1)
+    time.sleep(2)
+    screenshot("18_large_text_redbook.png")
     tap_tab(2)
     time.sleep(3)
     save_ui("ui_12_large_text_growth")
     screenshot("12_large_text_growth.png")
+    tap_tab(3)
+    time.sleep(2)
+    wait_text("settings", 15)
+    screenshot("19_large_text_settings.png")
+    tap_clickable_scrolling("language")
+    wait_text("the app language", 15)
+    time.sleep(1)
+    screenshot("20_large_text_settings_language.png")
+    tap_clickable_for_text("go back")
+    time.sleep(2)
 
     # 7. RTL via in-app Arabic language switch
     adb("shell", "settings", "put", "system", "font_scale", "1.0")
@@ -516,44 +558,55 @@ def main():
         log("aborting: relaunch failed before RTL")
         sys.exit(1)
     time.sleep(4)
-    # ensure we are on settings
+    # ensure we are on settings, then open the language group page
     tap_tab(3)
     time.sleep(2)
     wait_text("settings", 15)
     save_ui("ui_rtl_settings_before_switch")
-    # scroll to reveal the Arabic option
-    w, h = screen_size()
-    for _ in range(2):
-        adb("shell", "input", "swipe", str(w // 2), str(int(h * 0.7)), str(w // 2), str(int(h * 0.3)), "500")
-        time.sleep(1.5)
-    save_ui("ui_before_arabic")
-    ok = tap_clickable_for_text("العربية")
+    tap_clickable_for_text("language")
+    wait_text("the app language", 15)
+    time.sleep(1)
+    ok = tap_clickable_scrolling("العربية")
     log(f"tap Arabic result: {ok}")
     time.sleep(10)
     global RTL
     RTL = True
-    # language switch recreates activity on start destination (today)
-    # verify foreground
-    cur = adb("shell", "dumpsys", "activity", "activities")
-    if PKG not in cur:
-        log("app not foreground after language switch; relaunching")
-        relaunch()
+    if not relaunch():
         time.sleep(4)
-    tap_tab(3)
-    time.sleep(2)
-    save_ui("ui_rtl_settings")
-    screenshot("08_rtl_settings.png")
-    tap_tab(0)
-    time.sleep(2)
+    time.sleep(4)
+
+    # Arabic Today
     save_ui("ui_rtl_today")
     screenshot("09_rtl_today.png")
+    tap_clickable_scrolling("رضاعة بالزجاجة")
+    wait_text("إضافة إلى اليوم", 15)
+    time.sleep(1)
+    screenshot("14_rtl_quick_log.png")
+    save_ui("ui_14_rtl_quick_log")
+    tap_clickable_for_text("رجوع")
+    time.sleep(2)
+    # Arabic Red book
+    tap_tab(1)
+    time.sleep(2)
+    save_ui("ui_15_rtl_redbook")
+    screenshot("15_rtl_redbook.png")
+    # Arabic Growth
     tap_tab(2)
     time.sleep(2)
     save_ui("ui_rtl_growth")
     screenshot("10_rtl_growth.png")
+    # Arabic Settings main page and language page
+    tap_tab(3)
+    time.sleep(2)
+    save_ui("ui_rtl_settings")
+    screenshot("08_rtl_settings.png")
+    tap_clickable_for_text("اللغة")
+    wait_text("لغة التطبيق", 15)
+    time.sleep(1)
+    screenshot("16_rtl_settings_language.png")
+    save_ui("ui_16_rtl_settings_language")
 
     log("=== journey complete ===")
-
 
 if __name__ == "__main__":
     main()

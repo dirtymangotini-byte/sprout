@@ -14,11 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -64,7 +64,7 @@ private data class TopTab(val route: String, val labelRes: Int, val icon: ImageV
 private val topTabs = listOf(
     TopTab(ROUTE_TODAY, R.string.tab_today, Icons.Filled.Home),
     TopTab(ROUTE_RED_BOOK, R.string.tab_red_book, Icons.Filled.DateRange),
-    TopTab(ROUTE_GROWTH, R.string.tab_growth, Icons.Filled.ShowChart),
+    TopTab(ROUTE_GROWTH, R.string.tab_growth, Icons.AutoMirrored.Filled.ShowChart),
     TopTab(ROUTE_SETTINGS, R.string.tab_settings, Icons.Filled.Settings),
 )
 
@@ -172,6 +172,8 @@ private fun AppScaffold(viewModel: MainViewModel) {
                     onAddLog = { preset -> navController.navigate("log/${preset.name}") },
                     onAddChild = { navController.navigate("child") },
                     onEditChild = { editActiveChild() },
+                    onOpenRedBook = { goTop(ROUTE_RED_BOOK) },
+                    onOpenGrowth = { goTop(ROUTE_GROWTH) },
                 )
             }
             composable(ROUTE_RED_BOOK) {
@@ -194,6 +196,18 @@ private fun AppScaffold(viewModel: MainViewModel) {
             composable(ROUTE_SETTINGS) {
                 SettingsScreen(
                     viewModel = viewModel,
+                    onOpenGroup = { group -> navController.navigate("settings/$group") },
+                )
+            }
+            composable(
+                route = "settings/{group}",
+                arguments = listOf(navArgument("group") { type = NavType.StringType }),
+            ) { entry ->
+                val group = entry.arguments?.getString("group").orEmpty()
+                SettingsGroupScreen(
+                    group = group,
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
                     onEditChild = { editActiveChild() },
                     onAddChild = { navController.navigate("child") },
                     onOpenShare = { navController.navigate("share") },

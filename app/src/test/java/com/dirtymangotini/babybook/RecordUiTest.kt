@@ -93,10 +93,10 @@ class RecordUiTest {
     @Test
     fun emptyStateAndAddGivenImmunisation() {
         setRecords(RecordKind.IMMUNISATION)
-        rule.onNodeWithText("no immunisations recorded yet.").assertExists()
+        rule.onNodeWithText("No immunisations recorded yet.").assertExists()
 
-        rule.onNodeWithText("add immunisation").performClick()
-        rule.onNodeWithText("save record").performClick()
+        rule.onNodeWithText("Add immunisation").performClick()
+        rule.onNodeWithText("Save record").performClick()
 
         val result = saved!!
         assertEquals(RecordKind.IMMUNISATION, result.kind)
@@ -110,14 +110,14 @@ class RecordUiTest {
     @Test
     fun notGivenNeedsAReason() {
         setRecords(RecordKind.IMMUNISATION)
-        rule.onNodeWithText("add immunisation").performClick()
-        rule.onNodeWithText("not given").performClick()
-        rule.onNodeWithText("save record").performClick()
-        rule.onNodeWithText("enter a reason.").assertExists()
+        rule.onNodeWithText("Add immunisation").performClick()
+        rule.onNodeWithText("Not given").performClick()
+        rule.onNodeWithText("Save record").performClick()
+        rule.onNodeWithText("Enter a reason.").assertExists()
         assertNull(saved)
 
         rule.onAllNodes(hasSetTextAction())[0].performTextInput("baby was unwell")
-        rule.onNodeWithText("save record").performClick()
+        rule.onNodeWithText("Save record").performClick()
         val result = saved!!
         assertEquals(false, result.done)
         assertEquals("baby was unwell", result.reason)
@@ -127,12 +127,12 @@ class RecordUiTest {
     @Test
     fun editRecordKeepsIdAndUpdatesFields() {
         setRecords(RecordKind.IMMUNISATION, records = listOf(record("r1", notes = "left thigh")))
-        rule.onNodeWithContentDescription("edit 8 week immunisations").assertExists()
-        rule.onNodeWithContentDescription("edit 8 week immunisations").performClick()
-        rule.onNodeWithText("edit record").assertExists()
-        rule.onNodeWithText("not given").performClick()
+        rule.onNodeWithContentDescription("Edit 8 week immunisations").assertExists()
+        rule.onNodeWithContentDescription("Edit 8 week immunisations").performClick()
+        rule.onNodeWithText("Edit record").assertExists()
+        rule.onNodeWithText("Not given").performClick()
         rule.onAllNodes(hasSetTextAction())[0].performTextInput("clinic moved the visit")
-        rule.onNodeWithText("save record").performClick()
+        rule.onNodeWithText("Save record").performClick()
         val result = saved!!
         assertEquals("r1", result.id)
         assertEquals(false, result.done)
@@ -142,31 +142,31 @@ class RecordUiTest {
     @Test
     fun deleteRecordCallsUndoableDelete() {
         setRecords(RecordKind.IMMUNISATION, records = listOf(record("r1")))
-        rule.onNodeWithContentDescription("delete 8 week immunisations").performClick()
+        rule.onNodeWithContentDescription("Delete 8 week immunisations").performClick()
         assertEquals("r1", deleted)
     }
 
     @Test
     fun screeningAndReviewEmptyStatesAndTitles() {
         setRecords(RecordKind.SCREENING)
-        rule.onNodeWithText("screening and checks").assertExists()
-        rule.onNodeWithText("no screening or checks recorded yet.").assertExists()
+        rule.onNodeWithText("Screening and checks").assertExists()
+        rule.onNodeWithText("No screening or checks recorded yet.").assertExists()
     }
 
     @Test
     fun reviewEmptyState() {
         setRecords(RecordKind.REVIEW)
-        rule.onNodeWithText("reviews").assertExists()
-        rule.onNodeWithText("no reviews recorded yet.").assertExists()
+        rule.onNodeWithText("Reviews").assertExists()
+        rule.onNodeWithText("No reviews recorded yet.").assertExists()
     }
 
     @Test
     fun addScreeningAndReviewRecords() {
         setRecords(RecordKind.SCREENING)
-        rule.onNodeWithText("add screening").performClick()
-        rule.onNodeWithText("done").assertExists()
-        rule.onNodeWithText("not done").assertExists()
-        rule.onNodeWithText("save record").performClick()
+        rule.onNodeWithText("Add screening").performClick()
+        rule.onNodeWithText("Done").assertExists()
+        rule.onNodeWithText("Not done").assertExists()
+        rule.onNodeWithText("Save record").performClick()
         assertEquals(RecordKind.SCREENING, saved!!.kind)
         assertTrue(saved!!.done)
         assertTrue(saved!!.itemId.isNotBlank())
@@ -175,15 +175,15 @@ class RecordUiTest {
     @Test
     fun milestoneTickAndDate() {
         setRecords(RecordKind.MILESTONE, pack = uk)
-        rule.onNodeWithText("no milestones recorded yet.").assertExists()
-        rule.onNodeWithText("add milestone").performClick()
-        rule.onNodeWithText("reached").assertExists()
-        rule.onNodeWithText("age reached (date)").assertExists()
-        rule.onNodeWithText("save record").performClick()
+        rule.onNodeWithText("No milestones recorded yet.").assertExists()
+        rule.onNodeWithText("Add milestone").performClick()
+        rule.onNodeWithText("Reached").assertExists()
+        rule.onNodeWithText("Age reached (date)").assertExists()
+        rule.onNodeWithText("Save record").performClick()
         val result = saved!!
         assertEquals(RecordKind.MILESTONE, result.kind)
         assertEquals("first-smile", result.itemId)
-        assertEquals("first smile", result.itemTitle)
+        assertEquals("First smile", result.itemTitle)
         assertTrue(result.done)
         assertEquals(LocalDate.now().toString(), result.occurredDate)
     }
@@ -198,22 +198,22 @@ class RecordUiTest {
                     "m1",
                     kind = RecordKind.MILESTONE,
                     itemId = "first-smile",
-                    title = "first smile",
+                    title = "First smile",
                     done = true,
                     date = "2025-04-01",
                 ),
             ),
         )
-        rule.onNodeWithText("age reached: 3 months").assertExists()
+        rule.onNodeWithText("Age reached: 3 months").assertExists()
     }
 
     @Test
     fun usaMilestonesComeFromTheUsaPack() {
         setRecords(RecordKind.MILESTONE, pack = usa)
-        rule.onNodeWithText("add milestone").performClick()
-        rule.onNodeWithText("first smile").performClick()
-        rule.onNodeWithText("save record").performClick()
+        rule.onNodeWithText("Add milestone").performClick()
+        rule.onNodeWithText("First smile").performClick()
+        rule.onNodeWithText("Save record").performClick()
         assertEquals("first-smile", saved!!.itemId)
-        assertEquals("first smile", saved!!.itemTitle)
+        assertEquals("First smile", saved!!.itemTitle)
     }
 }

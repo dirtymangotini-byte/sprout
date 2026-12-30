@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "uk-eng",
   "name": {
-    "en": "england (uk)",
-    "en-US": "england (uk)",
-    "es": "inglaterra (reino unido)",
-    "fr": "angleterre (royaume-uni)",
-    "de": "england (vereinigtes königreich)",
-    "pl": "anglia (wielka brytania)",
+    "en": "England (UK)",
+    "en-US": "England (UK)",
+    "es": "Inglaterra (Reino Unido)",
+    "fr": "Angleterre (Royaume-Uni)",
+    "de": "England (Vereinigtes Königreich)",
+    "pl": "Anglia (Wielka Brytania)",
     "ur": "انگلینڈ (برطانیہ)",
     "ar": "إنجلترا (المملكة المتحدة)"
   },
@@ -15,42 +15,42 @@
   "effectiveFrom": "2026-12-29",
   "labels": {
     "nappy": {
-      "en": "nappy",
-      "en-US": "nappy",
-      "es": "pañal",
-      "fr": "couche",
-      "de": "windel",
-      "pl": "pielucha",
+      "en": "Nappy",
+      "en-US": "Nappy",
+      "es": "Pañal",
+      "fr": "Couche",
+      "de": "Windel",
+      "pl": "Pielucha",
       "ur": "ڈائپر",
       "ar": "حفاض"
     },
     "centile": {
-      "en": "centile",
-      "en-US": "centile",
-      "es": "percentil",
-      "fr": "centile",
-      "de": "perzentile",
-      "pl": "centyl",
+      "en": "Centile",
+      "en-US": "Centile",
+      "es": "Percentil",
+      "fr": "Centile",
+      "de": "Perzentile",
+      "pl": "Centyl",
       "ur": "سینٹائل",
       "ar": "مئين"
     },
     "healthProfessional": {
-      "en": "health visitor",
-      "en-US": "health visitor",
-      "es": "enfermera de salud infantil",
-      "fr": "infirmière puéricultrice",
-      "de": "kinderkrankenschwester",
-      "pl": "położna środowiskowa",
+      "en": "Health visitor",
+      "en-US": "Health visitor",
+      "es": "Enfermera de salud infantil",
+      "fr": "Infirmière puéricultrice",
+      "de": "Kinderkrankenschwester",
+      "pl": "Położna środowiskowa",
       "ur": "ہیلتھ وزیرٹر",
       "ar": "ممرضة صحة الطفل"
     },
     "recordBook": {
-      "en": "red book",
-      "en-US": "red book",
-      "es": "libro rojo",
-      "fr": "carnet de santé",
-      "de": "rotes buch",
-      "pl": "czerwona książeczka",
+      "en": "Red book",
+      "en-US": "Red book",
+      "es": "Libro rojo",
+      "fr": "Carnet de santé",
+      "de": "Rotes Buch",
+      "pl": "Czerwona książeczka",
       "ur": "سرخ کتاب",
       "ar": "الكتاب الأحمر"
     }
@@ -61,80 +61,80 @@
   "sources": [
     {
       "id": "nhs-reviews",
-      "title": "baby reviews and the red book",
-      "publisher": "nhs",
+      "title": "Baby reviews and the red book",
+      "publisher": "NHS",
       "url": "https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-reviews",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "nhs-newborn-screening",
-      "title": "newborn screening overview",
-      "publisher": "nhs",
+      "title": "Newborn screening overview",
+      "publisher": "NHS",
       "url": "https://www.nhs.uk/baby/newborn-screening/overview",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "govuk-immunisation-schedule",
-      "title": "complete routine immunisation schedule from 1 july 2026",
-      "publisher": "gov.uk",
+      "title": "Complete routine immunisation schedule from 1 july 2026",
+      "publisher": "Gov.UK",
       "url": "https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule/complete-routine-immunisation-schedule-from-1-july-2026",
       "sourceDate": "2026-07-01",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "nhs-vitamin-d",
-      "title": "vitamin d",
-      "publisher": "nhs",
+      "title": "Vitamin D",
+      "publisher": "NHS",
       "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "nhs-baby-development",
-      "title": "baby and toddler development",
-      "publisher": "nhs",
+      "title": "Baby and toddler development",
+      "publisher": "NHS",
       "url": "https://www.nhs.uk/baby/babys-development/",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "who-2006",
-      "title": "who child growth standards",
-      "publisher": "world health organization",
+      "title": "WHO child growth standards",
+      "publisher": "World Health Organization",
       "url": "https://www.who.int/tools/child-growth-standards",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "who-2007",
-      "title": "who growth reference data for 5 to 19 years",
-      "publisher": "world health organization",
+      "title": "Who growth reference data for 5 to 19 years",
+      "publisher": "World Health Organization",
       "url": "https://www.who.int/tools/growth-reference-data-for-5to19-years",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "rcpch-0-4",
-      "title": "uk-who growth charts 0 to 4 years",
-      "publisher": "rcpch",
+      "title": "UK-WHO growth charts 0 to 4 years",
+      "publisher": "RCPCH",
       "url": "https://www.rcpch.ac.uk/resources/uk-who-growth-charts-0-4-years",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "rcpch-2-18",
-      "title": "uk-who growth charts 2 to 18 years",
-      "publisher": "rcpch",
+      "title": "UK-WHO growth charts 2 to 18 years",
+      "publisher": "RCPCH",
       "url": "https://www.rcpch.ac.uk/resources/uk-who-growth-charts-2-18-years",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "rcpch-licensing",
-      "title": "growth references and licensing",
-      "publisher": "rcpch",
+      "title": "Growth references and licensing",
+      "publisher": "RCPCH",
       "url": "https://growth.rcpch.ac.uk/clinician/growth-references",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
@@ -144,7 +144,7 @@
     {
       "id": "new-baby",
       "title": {
-        "en": "new baby review"
+        "en": "New baby review"
       },
       "ageRange": {
         "minDays": 10,
@@ -159,13 +159,13 @@
       "reviewDate": "2026-12-29",
       "questions": [
         {
-          "en": "how are feeds going?"
+          "en": "How are feeds going?"
         },
         {
-          "en": "how are you feeling?"
+          "en": "How are you feeling?"
         },
         {
-          "en": "what would you like to ask?"
+          "en": "What would you like to ask?"
         }
       ]
     },
@@ -187,13 +187,13 @@
       "reviewDate": "2026-12-29",
       "questions": [
         {
-          "en": "how are feeds and weight gains going?"
+          "en": "How are feeds and weight gains going?"
         },
         {
-          "en": "how is sleep?"
+          "en": "How is sleep?"
         },
         {
-          "en": "what would you like to ask?"
+          "en": "What would you like to ask?"
         }
       ]
     },
@@ -215,13 +215,13 @@
       "reviewDate": "2026-12-29",
       "questions": [
         {
-          "en": "how is your baby moving and communicating?"
+          "en": "How is your baby moving and communicating?"
         },
         {
-          "en": "what foods are they trying?"
+          "en": "What foods are they trying?"
         },
         {
-          "en": "what would you like to ask?"
+          "en": "What would you like to ask?"
         }
       ]
     },
@@ -243,20 +243,20 @@
       "reviewDate": "2026-12-29",
       "questions": [
         {
-          "en": "how is your child talking and playing?"
+          "en": "How is your child talking and playing?"
         },
         {
-          "en": "how are they eating and sleeping?"
+          "en": "How are they eating and sleeping?"
         },
         {
-          "en": "what would you like to ask?"
+          "en": "What would you like to ask?"
         }
       ]
     },
     {
       "id": "school-entry",
       "title": {
-        "en": "school entry review"
+        "en": "School entry review"
       },
       "ageRange": {
         "minDays": 1460,
@@ -270,7 +270,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "the school health service usually carries this out. this app stores a parent note only."
+        "en": "The school health service usually carries this out. This app stores a parent note only."
       }
     }
   ],
@@ -302,7 +302,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "ask your clinic which vaccines are offered at this visit."
+        "en": "Ask your clinic which vaccines are offered at this visit."
       }
     },
     {
@@ -322,7 +322,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "ask your clinic which vaccines are offered at this visit."
+        "en": "Ask your clinic which vaccines are offered at this visit."
       }
     },
     {
@@ -342,13 +342,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "ask your clinic which vaccines are offered at this visit."
+        "en": "Ask your clinic which vaccines are offered at this visit."
       }
     },
     {
       "id": "1-year",
       "title": {
-        "en": "immunisations at 1 year"
+        "en": "Immunisations at 1 year"
       },
       "ageRange": {
         "minDays": 365,
@@ -362,13 +362,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "ask your clinic which vaccines are offered at this visit."
+        "en": "Ask your clinic which vaccines are offered at this visit."
       }
     },
     {
       "id": "18-months",
       "title": {
-        "en": "immunisations at 18 months"
+        "en": "Immunisations at 18 months"
       },
       "ageRange": {
         "minDays": 547,
@@ -382,13 +382,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "ask your clinic which vaccines are offered at this visit."
+        "en": "Ask your clinic which vaccines are offered at this visit."
       }
     },
     {
       "id": "3-years-4-months",
       "title": {
-        "en": "immunisations at 3 years 4 months"
+        "en": "Immunisations at 3 years 4 months"
       },
       "ageRange": {
         "minDays": 1216,
@@ -402,19 +402,19 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "the pre-school booster is offered around this age. ask your clinic for the current offer."
+        "en": "The pre-school booster is offered around this age. Ask your clinic for the current offer."
       }
     },
     {
       "id": "annual-flu",
       "title": {
-        "en": "annual flu offer from age 2"
+        "en": "Annual flu offer from age 2"
       },
       "ageRange": {
         "minDays": 730,
         "maxDays": null,
         "label": {
-          "en": "from age 2, each autumn"
+          "en": "From age 2, each autumn"
         }
       },
       "sourceIds": [
@@ -422,13 +422,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "the offer can change each season. ask your clinic."
+        "en": "The offer can change each season. Ask your clinic."
       }
     },
     {
       "id": "hpv",
       "title": {
-        "en": "hpv immunisation"
+        "en": "Hpv immunisation"
       },
       "ageRange": {
         "minDays": 4383,
@@ -442,7 +442,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "usually offered through the school immunisation programme."
+        "en": "Usually offered through the school immunisation programme."
       }
     },
     {
@@ -462,7 +462,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "usually offered through the school immunisation programme."
+        "en": "Usually offered through the school immunisation programme."
       }
     }
   ],
@@ -470,13 +470,13 @@
     {
       "id": "newborn-physical-exam",
       "title": {
-        "en": "newborn physical examination"
+        "en": "Newborn physical examination"
       },
       "ageRange": {
         "minDays": 0,
         "maxDays": 3,
         "label": {
-          "en": "within 72 hours"
+          "en": "Within 72 hours"
         }
       },
       "sourceIds": [
@@ -484,13 +484,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "the clinician checks the baby and records the result."
+        "en": "The clinician checks the baby and records the result."
       }
     },
     {
       "id": "six-to-eight-week-exam",
       "title": {
-        "en": "physical examination at 6 to 8 weeks"
+        "en": "Physical examination at 6 to 8 weeks"
       },
       "ageRange": {
         "minDays": 42,
@@ -504,19 +504,19 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "a second physical examination is usually offered."
+        "en": "A second physical examination is usually offered."
       }
     },
     {
       "id": "blood-spot",
       "title": {
-        "en": "newborn blood spot test"
+        "en": "Newborn blood spot test"
       },
       "ageRange": {
         "minDays": 5,
         "maxDays": 8,
         "label": {
-          "en": "day 5, between days 5 and 8"
+          "en": "Day 5, between days 5 and 8"
         }
       },
       "sourceIds": [
@@ -524,19 +524,19 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "the result comes from the newborn screening service."
+        "en": "The result comes from the newborn screening service."
       }
     },
     {
       "id": "hearing",
       "title": {
-        "en": "newborn hearing test"
+        "en": "Newborn hearing test"
       },
       "ageRange": {
         "minDays": 0,
         "maxDays": 28,
         "label": {
-          "en": "by 4 weeks"
+          "en": "By 4 weeks"
         }
       },
       "sourceIds": [
@@ -544,19 +544,19 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "a hearing screen is offered soon after birth."
+        "en": "A hearing screen is offered soon after birth."
       }
     },
     {
       "id": "pulse-oximetry",
       "title": {
-        "en": "pulse oximetry"
+        "en": "Pulse oximetry"
       },
       "ageRange": {
         "minDays": 0,
         "maxDays": 2,
         "label": {
-          "en": "soon after birth, where offered"
+          "en": "Soon after birth, where offered"
         }
       },
       "sourceIds": [
@@ -564,13 +564,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "this check is done where the local service provides it."
+        "en": "This check is done where the local service provides it."
       }
     },
     {
       "id": "vision-school-entry",
       "title": {
-        "en": "vision check at school entry"
+        "en": "Vision check at school entry"
       },
       "ageRange": {
         "minDays": 1460,
@@ -584,7 +584,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "record the result as a parent note or ask your clinic where it was done."
+        "en": "Record the result as a parent note or ask your clinic where it was done."
       }
     }
   ],
@@ -592,7 +592,7 @@
     {
       "id": "firsts-0-3-months",
       "title": {
-        "en": "firsts, 0 to 3 months"
+        "en": "Firsts, 0 to 3 months"
       },
       "ageRange": {
         "minDays": 0,
@@ -605,24 +605,24 @@
         {
           "id": "first-smile",
           "label": {
-            "en": "first smile"
+            "en": "First smile"
           }
         },
         {
           "id": "holds-head-up",
           "label": {
-            "en": "holds head up for a short time"
+            "en": "Holds head up for a short time"
           }
         },
         {
           "id": "follows-with-eyes",
           "label": {
-            "en": "follows you with their eyes"
+            "en": "Follows you with their eyes"
           }
         }
       ],
       "disclaimer": {
-        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+        "en": "Parent-recorded firsts. This is not a screening test and the app does not score development."
       },
       "sourceIds": [
         "nhs-baby-development"
@@ -632,7 +632,7 @@
     {
       "id": "firsts-4-6-months",
       "title": {
-        "en": "firsts, 4 to 6 months"
+        "en": "Firsts, 4 to 6 months"
       },
       "ageRange": {
         "minDays": 92,
@@ -645,24 +645,24 @@
         {
           "id": "laughs",
           "label": {
-            "en": "laughs out loud"
+            "en": "Laughs out loud"
           }
         },
         {
           "id": "reaches-for-toys",
           "label": {
-            "en": "reaches for a toy"
+            "en": "Reaches for a toy"
           }
         },
         {
           "id": "rolls-over",
           "label": {
-            "en": "rolls over"
+            "en": "Rolls over"
           }
         }
       ],
       "disclaimer": {
-        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+        "en": "Parent-recorded firsts. This is not a screening test and the app does not score development."
       },
       "sourceIds": [
         "nhs-baby-development"
@@ -672,7 +672,7 @@
     {
       "id": "firsts-7-12-months",
       "title": {
-        "en": "firsts, 7 to 12 months"
+        "en": "Firsts, 7 to 12 months"
       },
       "ageRange": {
         "minDays": 183,
@@ -685,24 +685,24 @@
         {
           "id": "sits-without-support",
           "label": {
-            "en": "sits without support"
+            "en": "Sits without support"
           }
         },
         {
           "id": "first-tooth",
           "label": {
-            "en": "first tooth"
+            "en": "First tooth"
           }
         },
         {
           "id": "first-word",
           "label": {
-            "en": "first word or babble"
+            "en": "First word or babble"
           }
         }
       ],
       "disclaimer": {
-        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+        "en": "Parent-recorded firsts. This is not a screening test and the app does not score development."
       },
       "sourceIds": [
         "nhs-baby-development"
@@ -712,7 +712,7 @@
     {
       "id": "firsts-12-24-months",
       "title": {
-        "en": "firsts, 12 to 24 months"
+        "en": "Firsts, 12 to 24 months"
       },
       "ageRange": {
         "minDays": 366,
@@ -725,24 +725,24 @@
         {
           "id": "first-steps",
           "label": {
-            "en": "first steps"
+            "en": "First steps"
           }
         },
         {
           "id": "points-to-ask",
           "label": {
-            "en": "points to ask for something"
+            "en": "Points to ask for something"
           }
         },
         {
           "id": "walks-alone",
           "label": {
-            "en": "walks alone"
+            "en": "Walks alone"
           }
         }
       ],
       "disclaimer": {
-        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+        "en": "Parent-recorded firsts. This is not a screening test and the app does not score development."
       },
       "sourceIds": [
         "nhs-baby-development"
@@ -754,13 +754,13 @@
     {
       "id": "vitamin-d-baby",
       "title": {
-        "en": "vitamin d for babies"
+        "en": "Vitamin D for babies"
       },
       "ageRange": {
         "minDays": 0,
         "maxDays": 365,
         "label": {
-          "en": "birth to 1 year"
+          "en": "Birth to 1 year"
         }
       },
       "sourceIds": [
@@ -768,13 +768,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "8.5 to 10 micrograms daily for breastfed babies, and for formula-fed babies who have less than 500 ml a day. show the nhs source. the app does not calculate a dose."
+        "en": "8.5 to 10 micrograms daily for breastfed babies, and for formula-fed babies who have less than 500 ml a day. Show the NHS source. The app does not calculate a dose."
       }
     },
     {
       "id": "vitamin-d-child",
       "title": {
-        "en": "vitamin d from age 1"
+        "en": "Vitamin D from age 1"
       },
       "ageRange": {
         "minDays": 365,
@@ -788,7 +788,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "10 micrograms daily. show the nhs source. the app does not calculate a dose."
+        "en": "10 micrograms daily. Show the NHS source. The app does not calculate a dose."
       }
     }
   ],
@@ -796,24 +796,24 @@
   "signposts": [],
   "growth": {
     "notice": {
-      "en": "who charts only. the licensed uk-who and uk 1990 charts are not included. who 2007 weight-for-age ends at 10 years; later weight stays in the table."
+      "en": "WHO charts only. The licensed UK-WHO and UK 1990 charts are not included. WHO 2007 weight-for-age ends at 10 years; later weight stays in the table."
     },
     "banner": {
-      "en": "this is the who standard, not the uk-who chart in your red book.",
-      "en-US": "this is the who standard, not the uk-who chart in your red book.",
-      "es": "este es el estándar de la oms, no la gráfica uk-who de tu libro rojo.",
-      "fr": "il s’agit de la norme de l’oms, et non de la courbe uk-who de votre carnet de santé.",
-      "de": "dies ist der who-standard, nicht die uk-who-kurve in ihrem roten buch.",
-      "pl": "to jest standard who, a nie wykres uk-who z twojej czerwonej książeczki.",
-      "ur": "یہ who کا معیار ہے، آپ کی سرخ کتاب والا uk-who چارٹ نہیں۔",
-      "ar": "هذا هو معيار منظمة الصحة العالمية، وليس مخطط uk-who الموجود في كتابك الأحمر."
+      "en": "This is the WHO standard, not the UK-WHO chart in your red book.",
+      "en-US": "This is the WHO standard, not the UK-WHO chart in your red book.",
+      "es": "Este es el estándar de la OMS, no la gráfica UK-WHO de tu libro rojo.",
+      "fr": "Il s’agit de la norme de l’OMS, et non de la courbe UK-WHO de votre carnet de santé.",
+      "de": "Dies ist der WHO-Standard, nicht die UK-WHO-Kurve in ihrem roten Buch.",
+      "pl": "To jest standard WHO, a nie wykres UK-WHO z twojej czerwonej książeczki.",
+      "ur": "یہ WHO کا معیار ہے، آپ کی سرخ کتاب والا UK-WHO چارٹ نہیں۔",
+      "ar": "هذا هو معيار منظمة الصحة العالمية، وليس مخطط UK-WHO الموجود في كتابك الأحمر."
     },
     "correctionWindowYears": 2,
     "links": [
       {
         "id": "rcpch-0-4",
         "title": {
-          "en": "official rcpch uk-who chart, 0 to 4 years"
+          "en": "Official RCPCH UK-WHO chart, 0 to 4 years"
         },
         "url": "https://www.rcpch.ac.uk/resources/uk-who-growth-charts-0-4-years",
         "reviewDate": "2026-12-29"
@@ -821,7 +821,7 @@
       {
         "id": "rcpch-2-18",
         "title": {
-          "en": "official rcpch chart, 2 to 18 years"
+          "en": "Official RCPCH chart, 2 to 18 years"
         },
         "url": "https://www.rcpch.ac.uk/resources/uk-who-growth-charts-2-18-years",
         "reviewDate": "2026-12-29"
@@ -829,7 +829,7 @@
       {
         "id": "nhs-red-book",
         "title": {
-          "en": "nhs page about reviews and the red book"
+          "en": "NHS page about reviews and the red book"
         },
         "url": "https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-reviews",
         "reviewDate": "2026-12-29"
@@ -1228,8 +1228,8 @@
   "emergency": {
     "number": "999",
     "wording": {
-      "en": "call 999 or go to a&e for an emergency.",
-      "es": "llama al 999 o ve a urgencias en una emergencia.",
+      "en": "Call 999 or go to a&e for an emergency.",
+      "es": "Llama al 999 o ve a urgencias en una emergencia.",
       "ar": "اتصل بالرقم 999 أو اذهب إلى قسم الطوارئ في الحالات الطارئة."
     },
     "link": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/"
@@ -1237,21 +1237,21 @@
   "export": {
     "pageSize": "a4",
     "title": {
-      "en": "parent-held summary",
-      "es": "resumen para el personal clínico",
-      "fr": "résumé pour le soignant",
-      "de": "zusammenfassung für die behandlung",
-      "pl": "podsumowanie dla lekarza",
+      "en": "Parent-held summary",
+      "es": "Resumen para el personal clínico",
+      "fr": "Résumé pour le soignant",
+      "de": "Zusammenfassung für die behandlung",
+      "pl": "Podsumowanie dla lekarza",
       "ur": "طبی عملے کے لیے خلاصہ",
       "ar": "ملخص لمقدم الرعاية الصحية"
     },
     "disclaimer": {
-      "en": "parent-held summary. entered by a parent or carer. not an official medical record. confirm with the official record.",
-      "en-US": "parent-held summary. entered by a parent or carer. not an official medical record. confirm with the official record.",
-      "es": "resumen en poder de los padres. introducido por un padre, madre o cuidador. no es un historial médico oficial. confírmalo con el historial oficial.",
-      "fr": "résumé conservé par les parents. saisi par un parent ou un proche. ce n’est pas un dossier médical officiel. vérifiez avec le dossier officiel.",
-      "de": "zusammenfassung in elternhand. von einem elternteil oder einer betreuungsperson eingetragen. keine offizielle patientenakte. bitte mit der offiziellen akte abgleichen.",
-      "pl": "podsumowanie prowadzone przez rodziców. wpisane przez rodzica lub opiekuna. to nie jest oficjalna dokumentacja medyczna. potwierdź w oficjalnej dokumentacji.",
+      "en": "Parent-held summary. Entered by a parent or carer. Not an official medical record. Confirm with the official record.",
+      "en-US": "Parent-held summary. Entered by a parent or carer. Not an official medical record. Confirm with the official record.",
+      "es": "Resumen en poder de los padres. Introducido por un padre, madre o cuidador. No es un historial médico oficial. Confírmalo con el historial oficial.",
+      "fr": "Résumé conservé par les parents. Saisi par un parent ou un proche. Ce n’est pas un dossier médical officiel. Vérifiez avec le dossier officiel.",
+      "de": "Zusammenfassung in elternhand. Von einem Elternteil oder einer Betreuungsperson eingetragen. Keine offizielle patientenakte. Bitte mit der offiziellen Akte abgleichen.",
+      "pl": "Podsumowanie prowadzone przez rodziców. Wpisane przez rodzica lub opiekuna. To nie jest oficjalna dokumentacja medyczna. Potwierdź w oficjalnej dokumentacji.",
       "ur": "والدین کے پاس رکھا گیا خلاصہ۔ والد یا نگہداشت کنندہ نے درج کیا۔ یہ سرکاری طبی ریکارڈ نہیں۔ سرکاری ریکارڈ سے تصدیق کریں۔",
       "ar": "ملخص يحتفظ به الوالدان. أدخله أحد الوالدين أو مقدم الرعاية. ليس سجلاً طبياً رسمياً. تحقق منه مع السجل الرسمي."
     }

@@ -136,6 +136,10 @@ def check_strings() -> None:
             fail(f"values/strings.xml: {name} is blank")
         if "'" in value:
             fail(f"values/strings.xml: {name} has an unescaped ascii apostrophe; use the typographic apostrophe")
+        stripped = value.lstrip()
+        unit_keys = {"unit_ml"}
+        if name not in unit_keys and stripped[:1].isalpha() and stripped[:1].islower():
+            fail(f"values/strings.xml: {name} must use sentence case (starts with a lowercase letter)")
     for locale in EXPECTED_LOCALES:
         path = RES / locale / "strings.xml"
         if not path.is_file():

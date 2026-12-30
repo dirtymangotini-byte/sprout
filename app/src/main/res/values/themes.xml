@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.BabyBook" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.BabyBook" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_light</item>
         <item name="android:statusBarColor">@color/window_light</item>
         <item name="android:navigationBarColor">@color/window_light</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
-        <item name="colorPrimary">#6B4226</item>
-        <item name="colorAccent">#6B4226</item>
+        <item name="colorPrimary">#A64B2A</item>
+        <item name="colorAccent">#A64B2A</item>
     </style>
 </resources>

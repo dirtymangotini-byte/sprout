@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "usa",
   "name": {
-    "en": "united states",
-    "en-US": "united states",
-    "es": "estados unidos",
-    "fr": "états-unis",
-    "de": "vereinigte staaten",
-    "pl": "stany zjednoczone",
+    "en": "United States",
+    "en-US": "United States",
+    "es": "Estados Unidos",
+    "fr": "États-Unis",
+    "de": "Vereinigte Staaten",
+    "pl": "Stany Zjednoczone",
     "ur": "ریاستہائے متحدہ",
     "ar": "الولايات المتحدة"
   },
@@ -15,42 +15,42 @@
   "effectiveFrom": "2026-12-29",
   "labels": {
     "nappy": {
-      "en": "diaper",
-      "en-US": "diaper",
-      "es": "pañal",
-      "fr": "couche",
-      "de": "windel",
-      "pl": "pielucha",
+      "en": "Diaper",
+      "en-US": "Diaper",
+      "es": "Pañal",
+      "fr": "Couche",
+      "de": "Windel",
+      "pl": "Pielucha",
       "ur": "ڈائپر",
       "ar": "حفاض"
     },
     "centile": {
-      "en": "percentile",
-      "en-US": "percentile",
-      "es": "percentil",
-      "fr": "centile",
-      "de": "perzentile",
-      "pl": "centyl",
+      "en": "Percentile",
+      "en-US": "Percentile",
+      "es": "Percentil",
+      "fr": "Centile",
+      "de": "Perzentile",
+      "pl": "Centyl",
       "ur": "پرسنٹائل",
       "ar": "مئين"
     },
     "healthProfessional": {
-      "en": "pediatrician",
-      "en-US": "pediatrician",
-      "es": "pediatra",
-      "fr": "pédiatre",
-      "de": "kinderarzt",
-      "pl": "pediatra",
+      "en": "Pediatrician",
+      "en-US": "Pediatrician",
+      "es": "Pediatra",
+      "fr": "Pédiatre",
+      "de": "Kinderarzt",
+      "pl": "Pediatra",
       "ur": "بچوں کا ڈاکٹر",
       "ar": "طبيب أطفال"
     },
     "recordBook": {
-      "en": "record book",
-      "en-US": "record book",
-      "es": "libro de registro",
-      "fr": "carnet de suivi",
-      "de": "vorsorgeheft",
-      "pl": "książeczka zdrowia",
+      "en": "Record book",
+      "en-US": "Record book",
+      "es": "Libro de registro",
+      "fr": "Carnet de suivi",
+      "de": "Vorsorgeheft",
+      "pl": "Książeczka zdrowia",
       "ur": "ریکارڈ بک",
       "ar": "دفتر السجلات"
     }
@@ -61,64 +61,64 @@
   "sources": [
     {
       "id": "aap-periodicity",
-      "title": "aap periodicity schedule",
-      "publisher": "american academy of pediatrics",
+      "title": "Aap periodicity schedule",
+      "publisher": "American academy of pediatrics",
       "url": "https://publications.aap.org/pediatriccare/pages/periodicity-schedule",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "cdc-milestones",
-      "title": "cdc milestones",
-      "publisher": "cdc",
+      "title": "CDC milestones",
+      "publisher": "CDC",
       "url": "https://www.cdc.gov/act-early/milestones/index.html",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "cdc-schedule",
-      "title": "child and adolescent immunisation schedule",
-      "publisher": "cdc",
+      "title": "Child and adolescent immunisation schedule",
+      "publisher": "CDC",
       "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/index.html",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "hrsa-newborn-screening",
-      "title": "newborn screening process",
-      "publisher": "hrsa",
+      "title": "Newborn screening process",
+      "publisher": "Hrsa",
       "url": "https://newbornscreening.hrsa.gov/newborn-screening-process",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "cdc-vitamin-d",
-      "title": "vitamin d",
-      "publisher": "cdc",
+      "title": "Vitamin D",
+      "publisher": "CDC",
       "url": "https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "who-2006",
-      "title": "who child growth standards",
-      "publisher": "world health organization",
+      "title": "WHO child growth standards",
+      "publisher": "World Health Organization",
       "url": "https://www.who.int/tools/child-growth-standards",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "cdc-2000",
-      "title": "cdc growth charts",
-      "publisher": "cdc",
+      "title": "CDC growth charts",
+      "publisher": "CDC",
       "url": "https://www.cdc.gov/growth-chart-training/hcp/overview/recommended.html",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
     },
     {
       "id": "state-newborn-screening",
-      "title": "state newborn screening links",
-      "publisher": "hrsa",
+      "title": "State newborn screening links",
+      "publisher": "Hrsa",
       "url": "https://newbornscreening.hrsa.gov/your-state",
       "sourceDate": "2026-12-29",
       "reviewDate": "2026-12-29"
@@ -128,7 +128,7 @@
     {
       "id": "3-to-5-days",
       "title": {
-        "en": "newborn visit"
+        "en": "Newborn visit"
       },
       "ageRange": {
         "minDays": 3,
@@ -366,13 +366,13 @@
     {
       "id": "6-to-18-years",
       "title": {
-        "en": "yearly visits from 6 to 18 years"
+        "en": "Yearly visits from 6 to 18 years"
       },
       "ageRange": {
         "minDays": 2190,
         "maxDays": 6574,
         "label": {
-          "en": "yearly from 6 to 18 years"
+          "en": "Yearly from 6 to 18 years"
         }
       },
       "sourceIds": [
@@ -380,7 +380,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "the 11 to 12 year and 16 year visits are key points. this app stores reviews and parent notes, not checklists."
+        "en": "The 11 to 12 year and 16 year visits are key points. This app stores reviews and parent notes, not checklists."
       }
     }
   ],
@@ -394,13 +394,13 @@
     {
       "id": "birth-to-2-years",
       "title": {
-        "en": "childhood immunisations, birth to 2 years"
+        "en": "Childhood immunisations, birth to 2 years"
       },
       "ageRange": {
         "minDays": 0,
         "maxDays": 730,
         "label": {
-          "en": "birth to 2 years"
+          "en": "Birth to 2 years"
         }
       },
       "sourceIds": [
@@ -408,13 +408,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "follow the current cdc child schedule and your clinic. the app does not calculate doses or catch-up schedules."
+        "en": "Follow the current CDC child schedule and your clinic. The app does not calculate doses or catch-up schedules."
       }
     },
     {
       "id": "2-to-6-years",
       "title": {
-        "en": "childhood immunisations, 2 to 6 years"
+        "en": "Childhood immunisations, 2 to 6 years"
       },
       "ageRange": {
         "minDays": 730,
@@ -428,13 +428,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "follow the current cdc child schedule and your clinic."
+        "en": "Follow the current CDC child schedule and your clinic."
       }
     },
     {
       "id": "7-to-10-years",
       "title": {
-        "en": "immunisations, 7 to 10 years"
+        "en": "Immunisations, 7 to 10 years"
       },
       "ageRange": {
         "minDays": 2555,
@@ -448,13 +448,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "follow the current cdc schedule and your clinic."
+        "en": "Follow the current CDC schedule and your clinic."
       }
     },
     {
       "id": "11-to-12-years",
       "title": {
-        "en": "immunisations, 11 to 12 years"
+        "en": "Immunisations, 11 to 12 years"
       },
       "ageRange": {
         "minDays": 4015,
@@ -468,13 +468,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "follow the current cdc adolescent schedule and your clinic."
+        "en": "Follow the current CDC adolescent schedule and your clinic."
       }
     },
     {
       "id": "13-to-15-years",
       "title": {
-        "en": "immunisations, 13 to 15 years"
+        "en": "Immunisations, 13 to 15 years"
       },
       "ageRange": {
         "minDays": 4748,
@@ -488,13 +488,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "follow the current cdc adolescent schedule and your clinic."
+        "en": "Follow the current CDC adolescent schedule and your clinic."
       }
     },
     {
       "id": "16-to-18-years",
       "title": {
-        "en": "immunisations, 16 to 18 years"
+        "en": "Immunisations, 16 to 18 years"
       },
       "ageRange": {
         "minDays": 5844,
@@ -508,7 +508,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "follow the current cdc adolescent schedule and your clinic."
+        "en": "Follow the current CDC adolescent schedule and your clinic."
       }
     }
   ],
@@ -516,13 +516,13 @@
     {
       "id": "newborn-blood-spot",
       "title": {
-        "en": "newborn blood spot screening"
+        "en": "Newborn blood spot screening"
       },
       "ageRange": {
         "minDays": 0,
         "maxDays": 2,
         "label": {
-          "en": "before discharge"
+          "en": "Before discharge"
         }
       },
       "sourceIds": [
@@ -531,19 +531,19 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "the panel varies by state. use the link for your state's screening programme."
+        "en": "The panel varies by state. Use the link for your state's screening programme."
       }
     },
     {
       "id": "newborn-pulse-oximetry",
       "title": {
-        "en": "newborn pulse oximetry screening"
+        "en": "Newborn pulse oximetry screening"
       },
       "ageRange": {
         "minDays": 0,
         "maxDays": 2,
         "label": {
-          "en": "before discharge"
+          "en": "Before discharge"
         }
       },
       "sourceIds": [
@@ -551,19 +551,19 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "usually done before discharge. the hospital records the result."
+        "en": "Usually done before discharge. The hospital records the result."
       }
     },
     {
       "id": "newborn-hearing",
       "title": {
-        "en": "newborn hearing screening"
+        "en": "Newborn hearing screening"
       },
       "ageRange": {
         "minDays": 0,
         "maxDays": 30,
         "label": {
-          "en": "by 1 month"
+          "en": "By 1 month"
         }
       },
       "sourceIds": [
@@ -571,13 +571,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "a hearing screen is usually done before discharge or soon after."
+        "en": "A hearing screen is usually done before discharge or soon after."
       }
     },
     {
       "id": "developmental-9-months",
       "title": {
-        "en": "developmental screening at 9 months"
+        "en": "Developmental screening at 9 months"
       },
       "ageRange": {
         "minDays": 270,
@@ -591,13 +591,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "a clinician check. the app stores the date and your note."
+        "en": "A clinician check. The app stores the date and your note."
       }
     },
     {
       "id": "developmental-18-months",
       "title": {
-        "en": "developmental screening at 18 months"
+        "en": "Developmental screening at 18 months"
       },
       "ageRange": {
         "minDays": 540,
@@ -611,13 +611,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "a clinician check. the app stores the date and your note."
+        "en": "A clinician check. The app stores the date and your note."
       }
     },
     {
       "id": "autism-18-months",
       "title": {
-        "en": "autism screening at 18 months"
+        "en": "Autism screening at 18 months"
       },
       "ageRange": {
         "minDays": 540,
@@ -631,13 +631,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "a clinician check. the app stores the date and your note."
+        "en": "A clinician check. The app stores the date and your note."
       }
     },
     {
       "id": "autism-24-months",
       "title": {
-        "en": "autism screening at 24 months"
+        "en": "Autism screening at 24 months"
       },
       "ageRange": {
         "minDays": 720,
@@ -651,13 +651,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "a clinician check. the app stores the date and your note."
+        "en": "A clinician check. The app stores the date and your note."
       }
     },
     {
       "id": "developmental-30-months",
       "title": {
-        "en": "developmental screening at 30 months"
+        "en": "Developmental screening at 30 months"
       },
       "ageRange": {
         "minDays": 900,
@@ -671,7 +671,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "a clinician check. the app stores the date and your note."
+        "en": "A clinician check. The app stores the date and your note."
       }
     }
   ],
@@ -679,7 +679,7 @@
     {
       "id": "firsts-0-3-months",
       "title": {
-        "en": "firsts, 0 to 3 months"
+        "en": "Firsts, 0 to 3 months"
       },
       "ageRange": {
         "minDays": 0,
@@ -692,24 +692,24 @@
         {
           "id": "first-smile",
           "label": {
-            "en": "first smile"
+            "en": "First smile"
           }
         },
         {
           "id": "holds-head-up",
           "label": {
-            "en": "holds head up for a short time"
+            "en": "Holds head up for a short time"
           }
         },
         {
           "id": "follows-with-eyes",
           "label": {
-            "en": "follows you with their eyes"
+            "en": "Follows you with their eyes"
           }
         }
       ],
       "disclaimer": {
-        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+        "en": "Parent-recorded firsts. This is not a screening test and the app does not score development."
       },
       "sourceIds": [
         "cdc-milestones"
@@ -719,7 +719,7 @@
     {
       "id": "firsts-4-6-months",
       "title": {
-        "en": "firsts, 4 to 6 months"
+        "en": "Firsts, 4 to 6 months"
       },
       "ageRange": {
         "minDays": 92,
@@ -732,24 +732,24 @@
         {
           "id": "laughs",
           "label": {
-            "en": "laughs out loud"
+            "en": "Laughs out loud"
           }
         },
         {
           "id": "reaches-for-toys",
           "label": {
-            "en": "reaches for a toy"
+            "en": "Reaches for a toy"
           }
         },
         {
           "id": "rolls-over",
           "label": {
-            "en": "rolls over"
+            "en": "Rolls over"
           }
         }
       ],
       "disclaimer": {
-        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+        "en": "Parent-recorded firsts. This is not a screening test and the app does not score development."
       },
       "sourceIds": [
         "cdc-milestones"
@@ -759,7 +759,7 @@
     {
       "id": "firsts-7-12-months",
       "title": {
-        "en": "firsts, 7 to 12 months"
+        "en": "Firsts, 7 to 12 months"
       },
       "ageRange": {
         "minDays": 183,
@@ -772,24 +772,24 @@
         {
           "id": "sits-without-support",
           "label": {
-            "en": "sits without support"
+            "en": "Sits without support"
           }
         },
         {
           "id": "first-tooth",
           "label": {
-            "en": "first tooth"
+            "en": "First tooth"
           }
         },
         {
           "id": "first-word",
           "label": {
-            "en": "first word or babble"
+            "en": "First word or babble"
           }
         }
       ],
       "disclaimer": {
-        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+        "en": "Parent-recorded firsts. This is not a screening test and the app does not score development."
       },
       "sourceIds": [
         "cdc-milestones"
@@ -799,7 +799,7 @@
     {
       "id": "firsts-12-24-months",
       "title": {
-        "en": "firsts, 12 to 24 months"
+        "en": "Firsts, 12 to 24 months"
       },
       "ageRange": {
         "minDays": 366,
@@ -812,24 +812,24 @@
         {
           "id": "first-steps",
           "label": {
-            "en": "first steps"
+            "en": "First steps"
           }
         },
         {
           "id": "points-to-ask",
           "label": {
-            "en": "points to ask for something"
+            "en": "Points to ask for something"
           }
         },
         {
           "id": "walks-alone",
           "label": {
-            "en": "walks alone"
+            "en": "Walks alone"
           }
         }
       ],
       "disclaimer": {
-        "en": "parent-recorded firsts. this is not a screening test and the app does not score development."
+        "en": "Parent-recorded firsts. This is not a screening test and the app does not score development."
       },
       "sourceIds": [
         "cdc-milestones"
@@ -841,13 +841,13 @@
     {
       "id": "vitamin-d-under-12-months",
       "title": {
-        "en": "vitamin d under 12 months"
+        "en": "Vitamin D under 12 months"
       },
       "ageRange": {
         "minDays": 0,
         "maxDays": 365,
         "label": {
-          "en": "birth to 12 months"
+          "en": "Birth to 12 months"
         }
       },
       "sourceIds": [
@@ -855,13 +855,13 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "400 iu daily. cdc says exclusively formula-fed babies who drink 32 oz or more a day do not need a supplement. show the cdc source. the app does not calculate a dose."
+        "en": "400 iu daily. CDC says exclusively formula-fed babies who drink 32 oz or more a day do not need a supplement. Show the CDC source. The app does not calculate a dose."
       }
     },
     {
       "id": "vitamin-d-12-to-24-months",
       "title": {
-        "en": "vitamin d from 12 to 24 months"
+        "en": "Vitamin D from 12 to 24 months"
       },
       "ageRange": {
         "minDays": 365,
@@ -875,7 +875,7 @@
       ],
       "reviewDate": "2026-12-29",
       "details": {
-        "en": "600 iu daily. show the cdc source. the app does not calculate a dose."
+        "en": "600 iu daily. Show the CDC source. The app does not calculate a dose."
       }
     }
   ],
@@ -883,16 +883,16 @@
   "signposts": [],
   "growth": {
     "notice": {
-      "en": "who 2006 from birth to 2 years and cdc 2000 from 2 to 18 years. the two charts are not joined. head size on the cdc chart is from 2 to 3 years only. bmi is charted only from 2 years."
+      "en": "WHO 2006 from birth to 2 years and CDC 2000 from 2 to 18 years. The two charts are not joined. Head size on the CDC chart is from 2 to 3 years only. Bmi is charted only from 2 years."
     },
     "banner": {
-      "en": "the who chart stops at 2 years. the cdc chart starts at 2 years. points are not joined across the change.",
-      "en-US": "the who chart stops at 2 years. the cdc chart starts at 2 years. points are not joined across the change.",
-      "es": "la gráfica de la oms termina a los 2 años. la gráfica de los cdc empieza a los 2 años. los puntos no se unen en el cambio.",
-      "fr": "la courbe de l’oms s’arrête à 2 ans. celle des cdc commence à 2 ans. les points ne sont pas reliés lors du changement.",
-      "de": "die who-kurve endet mit 2 jahren. die cdc-kurve beginnt mit 2 jahren. die punkte werden beim wechsel nicht verbunden.",
-      "pl": "wykres who kończy się w wieku 2 lat. wykres cdc zaczyna się w wieku 2 lat. punkty nie są łączone przy zmianie.",
-      "ur": "who چارٹ 2 سال پر ختم ہوتا ہے۔ cdc چارٹ 2 سال سے شروع ہوتا ہے۔ تبدیلی پر پوائنٹس نہیں جوڑے جاتے۔",
+      "en": "The WHO chart stops at 2 years. The CDC chart starts at 2 years. Points are not joined across the change.",
+      "en-US": "The WHO chart stops at 2 years. The CDC chart starts at 2 years. Points are not joined across the change.",
+      "es": "La gráfica de la OMS termina a los 2 años. La gráfica de los CDC empieza a los 2 años. Los puntos no se unen en el cambio.",
+      "fr": "La courbe de l’OMS s’arrête à 2 ans. Celle des CDC commence à 2 ans. Les points ne sont pas reliés lors du changement.",
+      "de": "Die WHO-Kurve endet mit 2 jahren. Die CDC-Kurve beginnt mit 2 jahren. Die Punkte werden beim Wechsel nicht verbunden.",
+      "pl": "Wykres WHO kończy się w wieku 2 lat. Wykres CDC zaczyna się w wieku 2 lat. Punkty nie są łączone przy zmianie.",
+      "ur": "WHO چارٹ 2 سال پر ختم ہوتا ہے۔ cdc چارٹ 2 سال سے شروع ہوتا ہے۔ تبدیلی پر پوائنٹس نہیں جوڑے جاتے۔",
       "ar": "ينتهي مخطط منظمة الصحة العالمية عند عامين. يبدأ مخطط cdc عند عامين. لا تُوصل النقاط عبر التغيير."
     },
     "correctionWindowYears": 2,
@@ -1244,8 +1244,8 @@
   "emergency": {
     "number": "911",
     "wording": {
-      "en": "call 911 for an emergency.",
-      "es": "llama al 911 en una emergencia.",
+      "en": "Call 911 for an emergency.",
+      "es": "Llama al 911 en una emergencia.",
       "ar": "اتصل بالرقم 911 في الحالات الطارئة."
     },
     "link": "https://www.911.gov/"
@@ -1253,21 +1253,21 @@
   "export": {
     "pageSize": "letter",
     "title": {
-      "en": "parent-held summary",
-      "es": "resumen para el personal clínico",
-      "fr": "résumé pour le soignant",
-      "de": "zusammenfassung für die behandlung",
-      "pl": "podsumowanie dla lekarza",
+      "en": "Parent-held summary",
+      "es": "Resumen para el personal clínico",
+      "fr": "Résumé pour le soignant",
+      "de": "Zusammenfassung für die behandlung",
+      "pl": "Podsumowanie dla lekarza",
       "ur": "طبی عملے کے لیے خلاصہ",
       "ar": "ملخص لمقدم الرعاية الصحية"
     },
     "disclaimer": {
-      "en": "parent-held summary. entered by a parent or carer. not an official medical record. confirm with the official record.",
-      "en-US": "parent-held summary. entered by a parent or carer. not an official medical record. confirm with the official record.",
-      "es": "resumen en poder de los padres. introducido por un padre, madre o cuidador. no es un historial médico oficial. confírmalo con el historial oficial.",
-      "fr": "résumé conservé par les parents. saisi par un parent ou un proche. ce n’est pas un dossier médical officiel. vérifiez avec le dossier officiel.",
-      "de": "zusammenfassung in elternhand. von einem elternteil oder einer betreuungsperson eingetragen. keine offizielle patientenakte. bitte mit der offiziellen akte abgleichen.",
-      "pl": "podsumowanie prowadzone przez rodziców. wpisane przez rodzica lub opiekuna. to nie jest oficjalna dokumentacja medyczna. potwierdź w oficjalnej dokumentacji.",
+      "en": "Parent-held summary. Entered by a parent or carer. Not an official medical record. Confirm with the official record.",
+      "en-US": "Parent-held summary. Entered by a parent or carer. Not an official medical record. Confirm with the official record.",
+      "es": "Resumen en poder de los padres. Introducido por un padre, madre o cuidador. No es un historial médico oficial. Confírmalo con el historial oficial.",
+      "fr": "Résumé conservé par les parents. Saisi par un parent ou un proche. Ce n’est pas un dossier médical officiel. Vérifiez avec le dossier officiel.",
+      "de": "Zusammenfassung in elternhand. Von einem Elternteil oder einer Betreuungsperson eingetragen. Keine offizielle patientenakte. Bitte mit der offiziellen Akte abgleichen.",
+      "pl": "Podsumowanie prowadzone przez rodziców. Wpisane przez rodzica lub opiekuna. To nie jest oficjalna dokumentacja medyczna. Potwierdź w oficjalnej dokumentacji.",
       "ur": "والدین کے پاس رکھا گیا خلاصہ۔ والد یا نگہداشت کنندہ نے درج کیا۔ یہ سرکاری طبی ریکارڈ نہیں۔ سرکاری ریکارڈ سے تصدیق کریں۔",
       "ar": "ملخص يحتفظ به الوالدان. أدخله أحد الوالدين أو مقدم الرعاية. ليس سجلاً طبياً رسمياً. تحقق منه مع السجل الرسمي."
     }

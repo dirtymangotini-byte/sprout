@@ -13,11 +13,17 @@ class ThemeContrastTest {
     fun lightThemeTextMeetsAa() {
         check("light onBackground/background", Palette.LIGHT_ON_BACKGROUND, Palette.LIGHT_BACKGROUND)
         check("light onSurface/surface", Palette.LIGHT_ON_SURFACE, Palette.LIGHT_SURFACE)
+        check("light onSurface/surfaceVariant", Palette.LIGHT_ON_SURFACE, Palette.LIGHT_SURFACE_VARIANT)
         check("light onSurfaceVariant/surfaceVariant", Palette.LIGHT_ON_SURFACE_VARIANT, Palette.LIGHT_SURFACE_VARIANT)
+        check("light onSurfaceVariant/background", Palette.LIGHT_ON_SURFACE_VARIANT, Palette.LIGHT_BACKGROUND)
+        check("light onSurfaceVariant/surface", Palette.LIGHT_ON_SURFACE_VARIANT, Palette.LIGHT_SURFACE)
+        check("light onSurfaceVariant/surfaceContainerLow", Palette.LIGHT_ON_SURFACE_VARIANT, Palette.LIGHT_SURFACE_CONTAINER_LOW)
         check("light onSurface/surfaceContainer", Palette.LIGHT_ON_SURFACE, Palette.LIGHT_SURFACE_CONTAINER)
         check("light onSurface/surfaceContainerHigh", Palette.LIGHT_ON_SURFACE, Palette.LIGHT_SURFACE_CONTAINER_HIGH)
         check("light onSurface/surfaceContainerHighest", Palette.LIGHT_ON_SURFACE, Palette.LIGHT_SURFACE_CONTAINER_HIGHEST)
         check("light onPrimary/primary", Palette.LIGHT_ON_PRIMARY, Palette.LIGHT_PRIMARY)
+        check("light primary/background", Palette.LIGHT_PRIMARY, Palette.LIGHT_BACKGROUND)
+        check("light primary/surfaceContainerLow", Palette.LIGHT_PRIMARY, Palette.LIGHT_SURFACE_CONTAINER_LOW)
         check("light onPrimaryContainer/primaryContainer", Palette.LIGHT_ON_PRIMARY_CONTAINER, Palette.LIGHT_PRIMARY_CONTAINER)
         check("light onSecondary/secondary", Palette.LIGHT_ON_SECONDARY, Palette.LIGHT_SECONDARY)
         check("light onSecondaryContainer/secondaryContainer", Palette.LIGHT_ON_SECONDARY_CONTAINER, Palette.LIGHT_SECONDARY_CONTAINER)
@@ -30,28 +36,12 @@ class ThemeContrastTest {
     }
 
     @Test
-    fun darkThemeTextMeetsAa() {
-        check("dark onBackground/background", Palette.DARK_ON_BACKGROUND, Palette.DARK_BACKGROUND)
-        check("dark onSurface/surface", Palette.DARK_ON_SURFACE, Palette.DARK_SURFACE)
-        check("dark onSurfaceVariant/surfaceVariant", Palette.DARK_ON_SURFACE_VARIANT, Palette.DARK_SURFACE_VARIANT)
-        check("dark onSurface/surfaceContainer", Palette.DARK_ON_SURFACE, Palette.DARK_SURFACE_CONTAINER)
-        check("dark onSurface/surfaceContainerHigh", Palette.DARK_ON_SURFACE, Palette.DARK_SURFACE_CONTAINER_HIGH)
-        check("dark onSurface/surfaceContainerHighest", Palette.DARK_ON_SURFACE, Palette.DARK_SURFACE_CONTAINER_HIGHEST)
-        check("dark onPrimary/primary", Palette.DARK_ON_PRIMARY, Palette.DARK_PRIMARY)
-        check("dark onPrimaryContainer/primaryContainer", Palette.DARK_ON_PRIMARY_CONTAINER, Palette.DARK_PRIMARY_CONTAINER)
-        check("dark onSecondary/secondary", Palette.DARK_ON_SECONDARY, Palette.DARK_SECONDARY)
-        check("dark onSecondaryContainer/secondaryContainer", Palette.DARK_ON_SECONDARY_CONTAINER, Palette.DARK_SECONDARY_CONTAINER)
-        check("dark onTertiary/tertiary", Palette.DARK_ON_TERTIARY, Palette.DARK_TERTIARY)
-        check("dark onTertiaryContainer/tertiaryContainer", Palette.DARK_ON_TERTIARY_CONTAINER, Palette.DARK_TERTIARY_CONTAINER)
-        check("dark onError/error", Palette.DARK_ON_ERROR, Palette.DARK_ERROR)
-        check("dark onErrorContainer/errorContainer", Palette.DARK_ON_ERROR_CONTAINER, Palette.DARK_ERROR_CONTAINER)
-        check("dark inverseOnSurface/inverseSurface", Palette.DARK_INVERSE_ON_SURFACE, Palette.DARK_INVERSE_SURFACE)
-        check("dark inversePrimary/inverseSurface", Palette.DARK_INVERSE_PRIMARY, Palette.DARK_INVERSE_SURFACE)
+    fun primaryButtonsMeetTheLargeTextThreshold() {
+        check("light onPrimary/primary", Palette.LIGHT_ON_PRIMARY, Palette.LIGHT_PRIMARY, 4.5)
     }
 
     @Test
-    fun primaryButtonsMeetTheLargeTextThreshold() {
-        check("light onPrimary/primary", Palette.LIGHT_ON_PRIMARY, Palette.LIGHT_PRIMARY, 4.5)
-        check("dark onPrimary/primary", Palette.DARK_ON_PRIMARY, Palette.DARK_PRIMARY, 4.5)
+    fun schematicLinesMeetTheGraphicsThreshold() {
+        check("light outline/surface", Palette.LIGHT_OUTLINE, Palette.LIGHT_SURFACE, 3.0)
     }
 }

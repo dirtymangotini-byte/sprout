@@ -78,6 +78,10 @@ import java.util.Locale
 sealed interface UndoAction {
     data class DeleteLog(val id: String) : UndoAction
     data class DeleteHealthRecord(val id: String) : UndoAction
+    data class RestoreLog(val id: String) : UndoAction
+    data class RestoreMeasurement(val id: String) : UndoAction
+    data class RestoreNote(val id: String) : UndoAction
+    data class RestoreAllergy(val id: String) : UndoAction
 }
 
 data class UiMessage(
@@ -354,7 +358,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
             is UndoAction.DeleteHealthRecord -> viewModelScope.launch {
                 repository.restoreHealthRecord(action.id)
-                _messages.emit(UiMessage(R.string.saved))
+                _messages.emit(UiMessage(R.string.restored))
+            }
+            is UndoAction.RestoreLog -> viewModelScope.launch {
+                repository.restoreLog(action.id)
+                _messages.emit(UiMessage(R.string.restored))
+            }
+            is UndoAction.RestoreMeasurement -> viewModelScope.launch {
+                repository.restoreMeasurement(action.id)
+                _messages.emit(UiMessage(R.string.restored))
+            }
+            is UndoAction.RestoreNote -> viewModelScope.launch {
+                repository.restoreNote(action.id)
+                _messages.emit(UiMessage(R.string.restored))
+            }
+            is UndoAction.RestoreAllergy -> viewModelScope.launch {
+                repository.restoreAllergy(action.id)
+                _messages.emit(UiMessage(R.string.restored))
             }
         }
     }
@@ -389,7 +409,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteLog(id: String) {
         viewModelScope.launch {
             repository.deleteLog(id)
-            _messages.emit(UiMessage(R.string.deleted))
+            _messages.emit(UiMessage(R.string.deleted, undo = UndoAction.RestoreLog(id)))
         }
     }
 
@@ -421,7 +441,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteMeasurement(id: String) {
         viewModelScope.launch {
             repository.deleteMeasurement(id)
-            _messages.emit(UiMessage(R.string.deleted))
+            _messages.emit(UiMessage(R.string.deleted, undo = UndoAction.RestoreMeasurement(id)))
         }
     }
 
@@ -444,7 +464,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteNote(id: String) {
         viewModelScope.launch {
             repository.deleteNote(id)
-            _messages.emit(UiMessage(R.string.deleted))
+            _messages.emit(UiMessage(R.string.deleted, undo = UndoAction.RestoreNote(id)))
         }
     }
 
@@ -479,7 +499,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteAllergy(id: String) {
         viewModelScope.launch {
             repository.deleteAllergy(id)
-            _messages.emit(UiMessage(R.string.deleted))
+            _messages.emit(UiMessage(R.string.deleted, undo = UndoAction.RestoreAllergy(id)))
         }
     }
 
@@ -1069,4 +1089,3 @@ fun noteTypeLabel(context: Context, type: NoteType): String = when (type) {
 }
 
 private fun RegionPack.nameOrId(tag: String): String = name.resolve(tag).ifBlank { id }
-private fun LocalizedText.lowerOrEmpty(): String = resolve("en").lowercase()

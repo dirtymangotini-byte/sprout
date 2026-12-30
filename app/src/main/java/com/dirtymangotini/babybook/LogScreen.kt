@@ -105,7 +105,6 @@ fun LogScreen(
     var pinned by rememberSaveable { mutableStateOf(false) }
     var errorRes by rememberSaveable { mutableStateOf<Int?>(null) }
     var showSwitcher by rememberSaveable { mutableStateOf(false) }
-    var pendingDelete by remember { mutableStateOf<String?>(null) }
 
     val measureType = MeasurementType.valueOf(measureTypeName)
     LaunchedEffect(kind, measureType, imperial) {
@@ -487,7 +486,7 @@ fun LogScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        IconButton(onClick = { pendingDelete = log.id }) {
+                        IconButton(onClick = { viewModel.deleteLog(log.id) }) {
                             Icon(
                                 imageVector = Icons.Filled.Delete,
                                 contentDescription = stringResource(R.string.delete_entry),
@@ -501,19 +500,6 @@ fun LogScreen(
             text = stringResource(R.string.disclaimer),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-
-    pendingDelete?.let { id ->
-        ConfirmDialog(
-            title = stringResource(R.string.log_delete_title),
-            body = stringResource(R.string.log_delete_body),
-            confirmLabel = stringResource(R.string.delete_entry),
-            onConfirm = {
-                pendingDelete = null
-                viewModel.deleteLog(id)
-            },
-            onDismiss = { pendingDelete = null },
         )
     }
 

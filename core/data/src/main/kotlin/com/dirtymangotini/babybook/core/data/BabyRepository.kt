@@ -307,6 +307,18 @@ class BabyRepository(
         }
     }
 
+    suspend fun restoreLog(id: String) {
+        val now = System.currentTimeMillis()
+        val device = settings.deviceId()
+        db.withTransaction {
+            val item = dao.log(id) ?: return@withTransaction
+            if (item.details.deletedAt == null) return@withTransaction
+            val restored = item.copy(details = item.details.copy(deletedAt = null, updatedAt = now))
+            dao.upsertLog(restored)
+            dao.insertEvent(event(device, dao.firstCarer()?.id, item.childId, id, RecordTypes.LOG, EventTypes.UPDATED, logJson(restored), now))
+        }
+    }
+
     // ---------------------------------------------------------------- measurements
 
     suspend fun addMeasurement(
@@ -369,6 +381,18 @@ class BabyRepository(
         }
     }
 
+    suspend fun restoreMeasurement(id: String) {
+        val now = System.currentTimeMillis()
+        val device = settings.deviceId()
+        db.withTransaction {
+            val item = dao.measurement(id) ?: return@withTransaction
+            if (item.details.deletedAt == null) return@withTransaction
+            val restored = item.copy(details = item.details.copy(deletedAt = null, updatedAt = now))
+            dao.upsertMeasurement(restored)
+            dao.insertEvent(event(device, dao.firstCarer()?.id, item.childId, id, RecordTypes.MEASUREMENT, EventTypes.UPDATED, measurementJson(restored), now))
+        }
+    }
+
     // ---------------------------------------------------------------- notes and allergies
 
     suspend fun addNote(
@@ -426,6 +450,18 @@ class BabyRepository(
         }
     }
 
+    suspend fun restoreNote(id: String) {
+        val now = System.currentTimeMillis()
+        val device = settings.deviceId()
+        db.withTransaction {
+            val item = dao.note(id) ?: return@withTransaction
+            if (item.details.deletedAt == null) return@withTransaction
+            val restored = item.copy(details = item.details.copy(deletedAt = null, updatedAt = now))
+            dao.upsertNote(restored)
+            dao.insertEvent(event(device, dao.firstCarer()?.id, item.childId, id, RecordTypes.NOTE, EventTypes.UPDATED, noteJson(restored), now))
+        }
+    }
+
     suspend fun addAllergy(
         child: ChildEntity,
         allergen: String,
@@ -476,6 +512,18 @@ class BabyRepository(
             val deleted = item.copy(details = item.details.copy(deletedAt = now, updatedAt = now))
             dao.upsertAllergy(deleted)
             dao.insertEvent(event(device, dao.firstCarer()?.id, item.childId, id, RecordTypes.ALLERGY, EventTypes.DELETED, allergyJson(deleted), now))
+        }
+    }
+
+    suspend fun restoreAllergy(id: String) {
+        val now = System.currentTimeMillis()
+        val device = settings.deviceId()
+        db.withTransaction {
+            val item = dao.allAllergies().firstOrNull { it.id == id } ?: return@withTransaction
+            if (item.details.deletedAt == null) return@withTransaction
+            val restored = item.copy(details = item.details.copy(deletedAt = null, updatedAt = now))
+            dao.upsertAllergy(restored)
+            dao.insertEvent(event(device, dao.firstCarer()?.id, item.childId, id, RecordTypes.ALLERGY, EventTypes.UPDATED, allergyJson(restored), now))
         }
     }
 

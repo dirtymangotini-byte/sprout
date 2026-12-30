@@ -35,11 +35,11 @@
     <string name="unit_metric">متري (kg، cm)</string>
     <string name="unit_imperial">إمبراطوري (lb، in)</string>
     <string name="update_check">التحقق من التحديثات</string>
-    <string name="update_check_summary">تحقق من github مرة واحدة يوميًا. لا تُرسل أي بيانات عن الطفل أو معرف الجهاز.</string>
+    <string name="update_check_summary">تحقق من GitHub مرة واحدة يوميًا. لا تُرسل أي بيانات عن الطفل أو معرف الجهاز.</string>
     <string name="whats_new">ما الجديد</string>
-    <string name="repo_link">مستودع github</string>
+    <string name="repo_link">مستودع GitHub</string>
     <string name="privacy_title">الخصوصية</string>
-    <string name="privacy_body">مجاني. بلا إعلانات. بلا اشتراك. بلا حساب. بلا تحليلات. بلا تقارير أعطال. تبقى السجلات في قاعدة بيانات مشفرة على هذا الهاتف. ملفات pdf وcsv غير مشفرة.</string>
+    <string name="privacy_body">مجاني. بلا إعلانات. بلا اشتراك. بلا حساب. بلا تحليلات. بلا تقارير أعطال. تبقى السجلات في قاعدة بيانات مشفرة على هذا الهاتف. ملفات PDF وcsv غير مشفرة.</string>
     <string name="tab_today">اليوم</string>
     <string name="tab_red_book">الدفتر الأحمر</string>
     <string name="tab_growth">النمو</string>
@@ -94,7 +94,7 @@
     <string name="recent_entries">الإدخالات الأخيرة</string>
     <string name="no_entries">لم يُسجَّل شيء بعد</string>
     <string name="update_available_title">تحديث متاح</string>
-    <string name="update_available_body">الإصدار %1$s متاح على github. هذا اختياري.</string>
+    <string name="update_available_body">الإصدار %1$s متاح على GitHub. هذا اختياري.</string>
     <string name="update_open">فتح الإصدار</string>
     <string name="region_not_set">المنطقة غير محددة</string>
     <string name="region_not_set_body">حدد منطقة لرؤية المخططات والجداول وكلمات المنطقة.</string>
@@ -150,7 +150,7 @@
     <string name="note_gp">الطبيب العام أو الطبيب</string>
     <string name="note_pediatrician">طبيب الأطفال</string>
     <string name="note_general">عام</string>
-    <string name="log_include_export">تضمين في pdf للطبيب</string>
+    <string name="log_include_export">تضمين في PDF للطبيب</string>
     <string name="log_pinned">تثبيت هذه الملاحظة</string>
     <string name="log_save">حفظ الإدخال</string>
     <string name="error_value_required">أدخل قيمة بين الحدود المسموح بها.</string>
@@ -228,7 +228,7 @@
     <string name="birth_none">لا توجد تفاصيل ولادة بعد</string>
     <string name="remove_note">حذف الملاحظة</string>
     <string name="remove_allergy">إزالة الحساسية</string>
-    <string name="include_export_short">في pdf</string>
+    <string name="include_export_short">في PDF</string>
     <string name="age_from_birth">من الولادة</string>
     <string name="age_at_least">من %1$s</string>
     <string name="section_wait_note">يصل التسجيل في هذا القسم مع تحديث حزمة المنطقة. تُعرض عناصر الحزمة أدناه الآن.</string>
@@ -263,31 +263,31 @@
     <string name="settings_build_date">تاريخ البناء %1$s</string>
     <string name="settings_packs">الحزم: %1$s</string>
     <string name="about_disclaimer">هذا التطبيق رفيق مستقل يحتفظ به الوالدان. ليس سجل nhs أو الدولة الرسمي. لا يشخص ولا يحسب الجرعات.</string>
-    <string name="language_en_gb">english (uk)</string>
-    <string name="language_en_us">english (us)</string>
-    <string name="language_es">español</string>
-    <string name="language_fr">français</string>
-    <string name="language_de">deutsch</string>
-    <string name="language_pl">polski</string>
+    <string name="language_en_gb">English (UK)</string>
+    <string name="language_en_us">English (US)</string>
+    <string name="language_es">Español</string>
+    <string name="language_fr">Français</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_pl">Polski</string>
     <string name="language_ur">اردو</string>
     <string name="language_ar">العربية</string>
 
     <string name="share_title">المشاركة والنسخ الاحتياطي</string>
-    <string name="share_pdf_title">ملخص للطبيب (pdf)</string>
+    <string name="share_pdf_title">ملخص للطبيب (PDF)</string>
     <string name="share_pdf_body">طفل واحد، صفحتان افتراضيًا، يُنشأ على هذا الهاتف. أحدث القياسات والحساسيات والملاحظات المختارة. بلا صور.</string>
-    <string name="share_pdf_save">حفظ pdf</string>
-    <string name="share_csv_title">تصدير جدول البيانات (csv)</string>
+    <string name="share_pdf_save">حفظ PDF</string>
+    <string name="share_csv_title">تصدير جدول البيانات (CSV)</string>
     <string name="share_csv_body">الرضعات والحفاضات والنوم والنمو والملاحظات بوحدات مترية مع عمود مصدر. غير مشفر.</string>
     <string name="share_csv_child">هذا الطفل</string>
     <string name="share_csv_all">كل الأطفال</string>
-    <string name="share_csv_save">حفظ csv</string>
+    <string name="share_csv_save">حفظ CSV</string>
     <string name="share_backup_title">نسخة احتياطية كاملة مشفرة</string>
     <string name="share_backup_body">كل الأطفال ومقدمي الرعاية والسجلات في ملف واحد محمي بعبارة مرور. لا يمكن استعادة عبارة المرور. احتفظ بها في مكان آمن.</string>
     <string name="share_passphrase">عبارة المرور (8 أحرف على الأقل)</string>
     <string name="share_passphrase_confirm">تأكيد عبارة المرور</string>
     <string name="share_backup_save">حفظ النسخة الاحتياطية المشفرة</string>
     <string name="share_backup_restore_hint">اختر ملف نسخة احتياطية، ثم أدخل عبارة المرور.</string>
-    <string name="share_unencrypted_warning">ملفات pdf وcsv غير مشفرة.</string>
+    <string name="share_unencrypted_warning">ملفات PDF وcsv غير مشفرة.</string>
     <string name="share_export_done">تم حفظ الملف</string>
     <string name="share_export_failed">تعذر حفظ الملف</string>
     <string name="share_passphrase_short">استخدم 8 أحرف على الأقل.</string>
@@ -300,9 +300,9 @@
     <string name="share_backup_merge_hint">يحتفظ الدمج بالسجلات المحلية. تضيف «الاحتفاظ بكلتيهما» نسخة أخرى من أي طفل موجود. لا يُحذف شيء.</string>
     <string name="share_backup_merge">دمج في هذا الهاتف</string>
     <string name="share_backup_keep_both">الاحتفاظ بكلتيهما</string>
-    <string name="share_csv_import_title">استيراد csv من تطبيق آخر</string>
+    <string name="share_csv_import_title">استيراد CSV من تطبيق آخر</string>
     <string name="share_csv_import_body">طابق الأعمدة، عاين الصفوف، ثم استورد. يمكن التراجع عن الصفوف المستوردة دفعة واحدة. لا تُستبدل أي سجلات.</string>
-    <string name="share_csv_import_open">اختيار ملف csv</string>
+    <string name="share_csv_import_open">اختيار ملف CSV</string>
     <string name="share_sync_title">المزامنة القريبة</string>
     <string name="share_sync_body">المزامنة القريبة ومزامنة المجلد مخطط لهما لإصدارات لاحقة. لا يُرسل شيء الآن.</string>
     <string name="restore_dialog_title">أدخل عبارة مرور النسخة الاحتياطية</string>
@@ -311,7 +311,7 @@
     <string name="restore_file_unknown">ملف النسخة الاحتياطية</string>
     <string name="restore_failed">تعذرت قراءة ملف النسخة الاحتياطية.</string>
 
-    <string name="csv_title">استيراد csv</string>
+    <string name="csv_title">استيراد CSV</string>
     <string name="csv_choose">اختيار الملف</string>
     <string name="csv_target">ماذا يحتوي الملف؟</string>
     <string name="csv_target_feed">الرضعات</string>
@@ -458,4 +458,14 @@
     <string name="error_record_item_required">اختر عنصراً.</string>
     <string name="error_record_date_required">اختر تاريخاً.</string>
     <string name="error_record_reason_required">أدخل سبباً.</string>
+
+    <string name="restored">تمت الاستعادة</string>
+    <string name="settings_group_child">الطفل والمنطقة</string>
+    <string name="settings_group_app">التطبيق</string>
+    <string name="settings_group_data">البيانات وحول التطبيق</string>
+    <string name="settings_updates_summary">التحقق من التحديثات ورؤية الجديد</string>
+    <string name="settings_data_summary">مشاركة البيانات ونسخها الاحتياطي واستيرادها</string>
+    <string name="settings_about_summary">الخصوصية والمصادر والإصدار</string>
+    <string name="today_quick_title">تسجيل سريع</string>
+    <string name="today_quick_growth">مخطط النمو</string>
 </resources>
