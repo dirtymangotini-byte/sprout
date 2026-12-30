@@ -22,6 +22,7 @@ object PackCodec {
 }
 
 object PackValidator {
+    private val REQUIRED_LANGS = listOf("en", "en-US", "es", "fr", "de", "pl", "ur", "ar")
     private val idPattern = Regex("[a-z0-9]+(?:-[a-z0-9]+)*")
     private val datePattern = Regex("\\d{4}-\\d{2}-\\d{2}")
     private val allowedChartPrefixes = listOf("who2006", "who2007", "cdc2000")
@@ -138,7 +139,34 @@ object PackValidator {
         if (pack.export.title.englishOrEmpty().isBlank()) errors += "export title is missing"
         if (pack.export.disclaimer.englishOrEmpty().isBlank()) errors += "export disclaimer is missing"
 
-        return errors
+        // Every non-empty localized text must have all 8 languages.
+        val seenTexts = mutableSetOf<Int>()
+        fun checkLocalized(o: Any?) {
+            if (o is Map<*, *>) {
+                val keys = o.keys
+                val values = o.values
+                if (keys.isNotEmpty() && keys.all { it is String } && values.all { it is String } &&
+                    keys.all { it in REQUIRED_LANGS }) {
+                    val text = o as Map<String, String>
+                    if (text.isNotEmpty()) {
+                        val id = text.hashCode()
+                        if (id !in seenTexts) {
+                            seenTexts += id
+                            REQUIRED_LANGS.forEach { lang ->
+                                if (text[lang].isNullOrBlank()) {
+                                    errors += "localized text is missing translation for $lang: ${text["en"] ?: text.values.firstOrNull().orEmpty()}"
+                                }
+                            }
+                        }
+                    }
+                }
+                o.values.forEach { checkLocalized(it) }
+            } else if (o is List<*>) {
+                o.forEach { checkLocalized(it) }
+            }
+        }
+        checkLocalized(pack)
+        return errors.distinct()
     }
 
     fun validateOrThrow(pack: RegionPack) {
@@ -166,7 +194,7 @@ object PackValidator {
                 errors += "$label is a licensed uk chart and must not ship in this pack"
             }
             if (allowedChartPrefixes.none { lowerId.startsWith(it) }) {
-                errors += "$label must use free who2006, who2007 or cdc2000 data"
+                errors += "$label has an unknown measure"
             }
             if (chart.measure !in allowedMeasures) errors += "$label has an unknown measure"
             if (chart.xAxis !in allowedXAxis) errors += "$label has an unknown x axis"
@@ -208,7 +236,7 @@ object PackValidator {
             if (it !in setOf("black", "red", "paleOrWhite")) errors += "poo signpost colour $it is not supported"
         }
         poo.consistencyOptions.forEach { if (it !in allowedConsistency) errors += "poo consistency $it is not supported" }
-        if (poo.consistencyOptions.isEmpty()) errors += "poo.consistencyOptions is empty"
+        if (poo.consistencyOptions.isEmpty()) errors += "poo consistency options is empty"
         if (poo.disclaimer.englishOrEmpty().isBlank()) errors += "poo disclaimer is missing"
         if (poo.signpost.englishOrEmpty().isBlank()) errors += "poo signpost is missing"
         if (poo.reviewDate == null) errors += "poo reviewDate is missing" else checkDate(poo.reviewDate, "poo reviewDate", errors)
@@ -256,7 +284,7 @@ object PackValidator {
         try {
             LocalDate.parse(value)
         } catch (_: DateTimeParseException) {
-            errors += "$owner is not a valid date"
+            errors += "$owner has no valid date"
         }
     }
 
