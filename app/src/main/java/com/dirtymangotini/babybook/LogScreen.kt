@@ -299,7 +299,7 @@ fun LogScreen(
             LogKind.NAPPY -> {
                 Text(stringResource(R.string.log_when), style = MaterialTheme.typography.labelLarge)
                 DateTimeFields(epochMillis = epochMillis, onEpochChange = { epochMillis = it })
-                Text(stringResource(R.string.log_nappy_kind, nappyWord), style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.log_nappy_kind, nappyWordInSentence(nappyWord, locale)), style = MaterialTheme.typography.labelLarge)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
