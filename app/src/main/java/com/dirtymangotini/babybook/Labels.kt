@@ -10,16 +10,25 @@ import com.dirtymangotini.babybook.core.model.LogType
 import com.dirtymangotini.babybook.core.packs.RegionPack
 import com.dirtymangotini.babybook.core.packs.resolve
 import java.time.LocalDate
+import java.util.Locale
 
-fun logTypeLabel(context: Context, type: LogType, nappyWord: String): String = when (type) {
-    LogType.BREAST_FEED -> context.getString(R.string.log_breast_feed)
-    LogType.BOTTLE_FEED, LogType.EXPRESSED_FEED -> context.getString(R.string.log_bottle_feed)
-    LogType.NAPPY_WET -> context.getString(R.string.quick_wet_nappy, nappyWord)
-    LogType.NAPPY_DIRTY -> context.getString(R.string.quick_dirty_nappy, nappyWord)
-    LogType.NAPPY_BOTH -> "${context.getString(R.string.nappy_wet)} + ${context.getString(R.string.nappy_dirty)} $nappyWord"
-    LogType.SLEEP -> context.getString(R.string.log_sleep)
-    LogType.MEDICINE, LogType.VITAMIN_D -> context.getString(R.string.log_medicine)
-    LogType.SOLIDS, LogType.PUMPING, LogType.TEMPERATURE -> context.getString(R.string.log_other)
+fun nappyWordInSentence(word: String, locale: Locale): String {
+    if (word.isEmpty() || locale.language == "de") return word
+    return word.replaceFirstChar { it.lowercase(locale) }
+}
+
+fun logTypeLabel(context: Context, type: LogType, nappyWord: String): String {
+    val word = nappyWordInSentence(nappyWord, context.resources.configuration.locales[0])
+    return when (type) {
+        LogType.BREAST_FEED -> context.getString(R.string.log_breast_feed)
+        LogType.BOTTLE_FEED, LogType.EXPRESSED_FEED -> context.getString(R.string.log_bottle_feed)
+        LogType.NAPPY_WET -> context.getString(R.string.quick_wet_nappy, word)
+        LogType.NAPPY_DIRTY -> context.getString(R.string.quick_dirty_nappy, word)
+        LogType.NAPPY_BOTH -> "${context.getString(R.string.nappy_wet)} + ${context.getString(R.string.nappy_dirty)} $word"
+        LogType.SLEEP -> context.getString(R.string.log_sleep)
+        LogType.MEDICINE, LogType.VITAMIN_D -> context.getString(R.string.log_medicine)
+        LogType.SOLIDS, LogType.PUMPING, LogType.TEMPERATURE -> context.getString(R.string.log_other)
+    }
 }
 
 @Composable

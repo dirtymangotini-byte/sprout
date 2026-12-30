@@ -83,6 +83,7 @@ fun TodayScreen(
     val uriHandler = LocalUriHandler.current
     val today = remember { LocalDate.now() }
     val nappyWord = regionWordNappy(pack)
+    val nappyWordSentence = nappyWordInSentence(nappyWord, locale)
     val largeText = LocalDensity.current.fontScale > 1.3f
     var showSwitcher by rememberSaveable { mutableStateOf(false) }
 
@@ -138,10 +139,10 @@ fun TodayScreen(
         QuickAction(stringResource(R.string.quick_bottle_feed), Icons.Filled.LocalDrink) {
             onAddLog(LogPreset.BOTTLE_FEED)
         },
-        QuickAction(stringResource(R.string.quick_wet_nappy, nappyWord), Icons.Filled.WaterDrop) {
+        QuickAction(stringResource(R.string.quick_wet_nappy, nappyWordSentence), Icons.Filled.WaterDrop) {
             viewModel.quickLog(LogType.NAPPY_WET)
         },
-        QuickAction(stringResource(R.string.quick_dirty_nappy, nappyWord), Icons.Filled.ChangeCircle) {
+        QuickAction(stringResource(R.string.quick_dirty_nappy, nappyWordSentence), Icons.Filled.ChangeCircle) {
             viewModel.quickLog(LogType.NAPPY_DIRTY)
         },
         QuickAction(stringResource(R.string.log_sleep), Icons.Filled.Bedtime) {
