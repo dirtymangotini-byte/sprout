@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -112,13 +113,22 @@ fun UpdateDialog(
             }
         },
         confirmButton = {
-            UpdateActionButton(state = state, onDownload = onDownload, onInstall = onInstall)
-        },
-        dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.heightIn(min = MinTouchTarget),
-            ) { Text(stringResource(R.string.update_later)) }
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                UpdateActionButton(
+                    state = state,
+                    onDownload = onDownload,
+                    onInstall = onInstall,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.heightIn(min = MinTouchTarget),
+                ) { Text(stringResource(R.string.update_later)) }
+            }
         },
     )
 }
