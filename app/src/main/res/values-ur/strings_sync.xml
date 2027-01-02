@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_sync_section_title">دیکھ بھال کرنے والوں کے درمیان شیئرنگ</string>
+    <string name="share_sync_section_body">ایک ہی Wi-Fi پر دو فون کو 6 ہندسی کوڈ سے جوڑیں۔ اندراجات دونوں طرف سے ضم ہوتے ہیں۔ نہ سرور، نہ انٹرنیٹ۔</string>
+    <string name="share_sync_open">دوسرے فون سے جوڑیں</string>
+    <string name="onboarding_pair">دوسرے فون سے جوڑیں</string>
+    <string name="sync_title">دیکھ بھال کرنے والوں کے درمیان شیئرنگ</string>
+    <string name="sync_local_only">دونوں فونز کا ایک ہی وائی فائی پر ہونا ضروری ہے۔ اندراجات سیدھے ایک فون سے دوسرے فون پر جاتے ہیں۔ کوئی سرور اور کوئی انٹرنیٹ استعمال نہیں ہوتا۔</string>
+    <string name="sync_merge_rule_title">ضم کرنے کا اصول</string>
+    <string name="sync_merge_rule">کچھ بھی تبدیل یا حذف نہیں ہوتا۔ ہر فون اپنے اندراجات رکھتا ہے اور دوسرے فون کے اندراجات شامل کرتا ہے۔ ہر اندراج میں لکھنے والے دیکھ بھال کرنے والے کا نام محفوظ رہتا ہے۔ اگر دونوں فونز نے ایک ہی اندراج بدلا، تو تازہ ترین تبدیلی دکھائی جاتی ہے اور دونوں نسخے تاریخ میں رہتے ہیں۔ دوبارہ جوڑنے سے کبھی نقل نہیں بنتی۔</string>
+    <string name="sync_show_title">یہ فون شیئر کریں</string>
+    <string name="sync_show_hint">پہلے یہاں سے شروع کریں۔ یہ فون 6 ہندسوں کا کوڈ دکھاتا ہے۔</string>
+    <string name="sync_show_button">کوڈ دکھائیں</string>
+    <string name="sync_enter_title">فون سے جڑیں</string>
+    <string name="sync_enter_hint">دوسرے فون پر دکھایا گیا 6 ہندسوں کا کوڈ لکھیں۔</string>
+    <string name="sync_code_label">6 ہندسوں کا کوڈ</string>
+    <string name="sync_join_button">تلاش کریں اور جوڑیں</string>
+    <string name="sync_starting">شروع ہو رہا ہے…</string>
+    <string name="sync_waiting_other_phone">دوسرے فون کا انتظار…</string>
+    <string name="sync_host_instruction">دوسرے فون پر، ترتیبات &gt; شیئرنگ اور بیک اپ &gt; دیکھ بھال کرنے والوں کے درمیان شیئرنگ کھولیں اور یہ کوڈ درج کریں۔</string>
+    <string name="sync_searching">اس وائی فائی پر دوسرا فون تلاش ہو رہا ہے…</string>
+    <string name="sync_merging">اندراجات ضم ہو رہے ہیں…</string>
+    <string name="sync_merging_with">%1$s کے ساتھ اندراجات ضم ہو رہے ہیں…</string>
+    <string name="sync_connecting">دوسرے فون سے رابطہ ہو رہا ہے…</string>
+    <string name="sync_cancel_pairing">جوڑنا منسوخ کریں</string>
+    <string name="sync_done_title">جوڑنا مکمل</string>
+    <string name="sync_result_summary">%1$s سے جوڑ گیا۔ %2$d اندراجات شامل اور %3$d اندراجات اپ ڈیٹ ہوئے۔</string>
+    <string name="sync_result_conflicts">%1$d اندراجات دونوں فونز پر بدلے گئے۔ تازہ ترین تبدیلی دکھائی جاتی ہے اور دونوں نسخے تاریخ میں رہتے ہیں۔</string>
+    <string name="sync_result_nothing_lost">کوئی اندراج ضائع یا تبدیل نہیں ہوا۔ کسی بھی وقت دوبارہ جوڑیں؛ پہلے سے شیئر شدہ اندراجات دوبارہ شامل نہیں ہوتے۔</string>
+    <string name="sync_done_button">ہو گیا</string>
+    <string name="sync_pair_another">دوسرا فون جوڑیں</string>
+    <string name="sync_error_title">وائی فائی جوڑنا کام نہیں کیا</string>
+    <string name="sync_error_no_wifi">اس فون میں مقامی نیٹ ورک نہیں ہے۔ دونوں فونز کو ایک ہی وائی فائی سے جوڑیں اور دوبارہ کوشش کریں۔</string>
+    <string name="sync_error_discovery_timeout">کسی فون نے جواب نہیں دیا۔ چیک کریں کہ دونوں فونز ایک ہی وائی فائی پر ہیں اور کوڈ درست ہے، پھر دوبارہ کوشش کریں۔</string>
+    <string name="sync_error_code_mismatch">کوڈ میل نہیں کھایا۔ 6 ہندسوں کا کوڈ چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="sync_error_connection_lost">ضم ہوتے ہوئے رابطہ ٹوٹ گیا۔ کوئی اندراج ضائع نہیں ہوا۔ مکمل کرنے کے لیے دوبارہ جوڑیں؛ ملے ہوئے اندراجات دوبارہ شامل نہیں ہوتے۔</string>
+    <string name="sync_error_too_many_attempts">بہت زیادہ غلط کوڈ۔ دونوں فونز پر دوبارہ شروع کریں۔</string>
+    <string name="sync_error_port_in_use">یہ فون مقامی جوڑنا شروع نہیں کر سکا۔ نیٹ ورک استعمال کرنے والی دوسری ایپس بند کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="sync_error_bad_data">دوسرے فون نے ایسا ڈیٹا بھیجا جو یہ ایپ نہیں پڑھ سکی۔ یقینی بنائیں کہ دونوں فونز پر Sprout کا ایک ہی ورژن ہے اور دوبارہ کوشش کریں۔</string>
+    <string name="sync_error_generic">جوڑنا مکمل نہیں ہوا۔ دوبارہ کوشش کریں۔</string>
+    <string name="sync_fallback_hint">اگر وائی فائی سے جوڑنا بار بار ناکام ہو، تو اس کی جگہ خفیہ کردہ بیک اپ فائل استعمال کریں۔ ایک فون پر بیک اپ محفوظ کریں، فائل کسی بھی طریقے سے دوسرے فون پر بھیجیں، پھر اسے اپنے پاس فریز سے بحال کریں۔</string>
+    <string name="sync_backup_fallback">اس کی جگہ بیک اپ فائل استعمال کریں</string>
+    <string name="sync_choose_another">دوسرا آپشن چنیں</string>
+    <string name="sync_last_paired">آخری بار %1$s سے جوڑا، %2$s</string>
+    <string name="entry_by_author">%1$s کی طرف سے</string>
+</resources>
