@@ -9,7 +9,7 @@ repo: https://github.com/dirtymangotini-byte/sprout
 - android 10 and later (min sdk 29), kotlin, jetpack compose, material 3, light and dark themes.
 - no ads, no account, no subscription, no analytics and no crash reporting.
 - records live in an encrypted local database (sqlcipher). the key is held by the android keystore.
-- the internet permission is used only for the optional update check and for opening pack links in your browser. the update check sends no child data and no device id.
+- the internet permission is used only for the optional update check, opening pack links in your browser, and direct phone-to-phone sockets on your local Wi-Fi during carer sharing. the update check sends no child data and no device id.
 - aids/carers, children, logs, measurements, notes, allergies, birth details, health records and region history are stored with created/updated times and soft deletes.
 
 the application id stays `com.dirtymangotini.babybook` after the rename from baby book, so installed copies keep their data across the update.
@@ -20,6 +20,7 @@ included:
 
 - multi-child onboarding, a child switcher on every screen, and a separate language and region choice.
 - quick logs for wet and dirty nappies, breast feeds, bottle feeds, sleep, medicine and notes. two taps or fewer for the common events.
+- carer sharing over local Wi-Fi: pair two phones on the same Wi-Fi with a 6-digit code, then entries merge both ways. No server, no account and no internet. Each entry keeps the author who wrote it. The merge rule is: nothing is overwritten or deleted; each phone keeps its own entries and adds the other phone’s entries; if both phones changed the same entry, the newest change is shown and both versions stay in the history; pairing again never makes duplicates. A phone that goes offline mid-merge keeps a full state, and pairing again finishes the merge. If Wi-Fi pairing fails, the app says what stopped it and offers an encrypted backup file and passphrase instead. No paid relay is used.
 - growth charts for weight, length/height and head size from bundled who 2006, who 2007 and cdc 2000 lms data. nine labelled centile lines (0.4th, 2nd, 9th, 25th, 50th, 75th, 91st, 98th, 99.6th) with line styles, child measurements as dots joined by a line, tap a dot for value, date, centile and z-score, corrected age notes for preterm children, and a clear switch note where the chart source changes.
 - growth table with weight, length, height and head size, metric or imperial display, centile and z-score columns from the pack data, and add/delete.
 - red book index with birth details, growth, immunisations, screening, reviews, milestones, allergies and notes.
@@ -31,7 +32,7 @@ included:
 
 not built yet (planned for later packs and builds):
 
-- poo colour assist, photos and attachments, nearby/folder sync, family conditions and dental sections.
+- poo colour assist, photos and attachments, folder sync, family conditions and dental sections.
 - widgets, wear os and tablet-specific layouts.
 
 ## regions and charts
@@ -55,7 +56,7 @@ region is a property of each child. language is a display setting. changing the 
 ## languages and right to left
 
 - languages: english (uk), english (us), spanish, french, german, polish, urdu and arabic.
-- every user-facing string is in `app/src/main/res/values*/strings.xml`. there is one english source of truth and seven locale files with the same keys.
+- every user-facing string is in `app/src/main/res/values*/strings.xml` and `app/src/main/res/values*/strings_sync.xml`. there is one english source of truth and seven locale files with the same keys.
 - the language picker is in settings and uses androidx per-app languages.
 - dates, times and numbers use the selected language’s formats.
 - `ar` and `ur` use right-to-left layouts. screens use start/end padding and mirror icons through composition locals. growth charts keep a left-to-right age axis, which is standard for charts.
@@ -77,11 +78,23 @@ automated checks in ci:
 
 - `python3 tools/check_accessibility.py`: hard-coded text, icon descriptions, minimum touch targets on custom controls, locale key parity and placeholders.
 - `python3 tools/check_layouts.py`: scrollability, headings, active child on each screen, fixed sizes, font sizes, rtl patterns, chart canvas requirements and manifest settings.
-- `./gradlew testDebugUnitTest lintDebug`: unit tests (including palette contrast, lms tables, chart resolver, pack validation, record persistence), compose UI tests and screenshot tests, and android lint.
+- `./gradlew :core:model:test :core:packs:test :core:charts:test :core:sync:test testDebugUnitTest lintDebug`: unit tests in the pure jvm core modules (including palette contrast, lms tables, chart resolver, pack validation, sync merge rules, pairing codes and the sharing flow), android unit tests, compose UI tests and screenshot tests, and android lint.
 
-compose UI tests cover the growth charts, the record screens (empty state, add, validation, edit, delete) and the chart point details. screenshot tests render the charts and record screens to checked-in png baselines under `app/src/test/screenshots`.
+compose UI tests cover the pairing screen along with the growth charts, the record screens (empty state, add, validation, edit, delete) and the chart point details. screenshot tests render the charts and record screens to checked-in png baselines under `app/src/test/screenshots`. `docs/screenshots` and the release `screenshots.zip` show only core features at normal text size; the large text and right-to-left journey checks still run and still fail the build if they break.
 
-not yet verified on a physical device: screen reader order and labels, 200% font scale on real screens, rtl screenshots and contrast on a real display. these need a device or emulator pass before claiming full conformance.
+not yet verified on a physical device: screen reader order and labels, 200% font scale on real screens and contrast on a real display. the emulator journey checks large text and right-to-left layouts on every run without publishing those screenshots. these need a device or emulator pass before claiming full conformance.
+
+## carer sharing and its merge rule
+
+two parents or carers can enter data for the same children on two phones, free.
+
+- both phones must be on the same Wi-Fi network. nothing goes through a server or the internet and no account is needed.
+- one phone opens `Settings > Share and backup > Carer sharing` and taps `Show a code`. the other phone opens the same page, types the 6-digit code and taps `Find and pair`. phones find each other on the local network and connect directly.
+- both phones send their full set of children, carers, records and change events to each other and merge them. each entry keeps the carer who wrote it.
+- **merge rule:** nothing is overwritten or deleted. each phone keeps its own entries and adds the other phone’s entries. an entry is matched by its unique id, so pairing again never makes duplicates. every change event from both phones stays in the history. if both phones changed the same entry, the newest change (later time, then event id) is shown and both versions stay in the history.
+- a bundle is applied in one transaction only after the whole bundle arrives. if a phone goes offline mid-merge, nothing it already had is lost and the next pairing finishes the merge without duplicates.
+- re-pairing is always safe: the same merge runs again and already shared entries are kept once.
+- if Wi-Fi pairing does not work, the app says what stopped it (no answer, wrong code, lost connection, port in use, bad data) and offers the encrypted backup file and passphrase instead. no paid relay or paid service is used.
 
 ## downloads and updates
 
@@ -102,7 +115,7 @@ the signing keystore is a debug keystore committed on purpose so anyone can buil
 requirements: jdk 17 and android sdk platform 35 / build-tools 35.0.0. set `ANDROID_HOME` or create `local.properties` with `sdk.dir=...` (not committed).
 
 ```sh
-./gradlew testDebugUnitTest lintDebug assembleDebug
+./gradlew :core:model:test :core:packs:test :core:charts:test :core:sync:test testDebugUnitTest lintDebug assembleDebug
 ```
 
 modules:
@@ -111,9 +124,9 @@ modules:
 - `:core:model`: enums, age rules, unit conversion, copy rules.
 - `:core:packs`: pack models, validator, codec, schedule resolver.
 - `:core:charts`: lms tables and z-score/centile maths.
-- `:core:data`: room + sqlcipher database, daos, settings store, repository, update checker.
+- `:core:data`: room + sqlcipher database, daos, settings store, repository, update checker, carer sharing store.
 - `:core:exchange`: backup encryption, csv codec/import/export, pdf exporter.
-- `:core:sync`: event merge rules.
+- `:core:sync`: event merge rules, pairing codes, the local Wi-Fi transport and the sharing flow.
 - `:core:design`: palette, contrast, theme, shared components.
 
 the pack generator is `tools/build_seed_packs.py`. running it rewrites the two bundled pack json files. the packs are the editable data files for copy and sources. the chart data generator is `tools/build_chart_data.py`. running it downloads the official who and cdc files and rewrites `app/src/main/assets/charts/lms.json`.
@@ -124,7 +137,7 @@ the pack generator is `tools/build_seed_packs.py`. running it rewrites the two b
 python3 tools/check_accessibility.py
 python3 tools/check_layouts.py
 python3 tools/check_links.py   # informational live check of pack source links
-./gradlew testDebugUnitTest lintDebug
+./gradlew :core:model:test :core:packs:test :core:charts:test :core:sync:test testDebugUnitTest lintDebug
 ```
 
 to record or update screenshot baselines on a linux machine:
@@ -133,7 +146,7 @@ to record or update screenshot baselines on a linux machine:
 ./gradlew testDebugUnitTest -Pscreenshot.record=true
 ```
 
-unit tests cover age and corrected age rules, unit conversion, pack validation, lms maths and table interpolation, chart resolver output, sync merge, database encryption key handling and repository backup/import, backup crypto, csv/pdf, palette contrast, bundled pack assets, chart data assets and locale string parity. compose ui tests and screenshot tests run on robolectric in the same task.
+unit tests cover age and corrected age rules, unit conversion, pack validation, lms maths and table interpolation, chart resolver output, sync merge rules, pairing codes, the two-way sharing flow over real loopback sockets (including wrong code, re-pairing and a drop mid-merge), database encryption key handling and repository backup/import, backup crypto, csv/pdf, palette contrast, bundled pack assets, chart data assets and locale string parity. compose ui tests cover the pairing screen along with the growth and record screens, and screenshot tests run on robolectric in the same task.
 
 ## data sources
 
