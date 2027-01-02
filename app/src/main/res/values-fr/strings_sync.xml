@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_sync_section_title">Partage entre aidants</string>
+    <string name="share_sync_section_body">Associez deux téléphones sur le même Wi-Fi avec un code à 6 chiffres. Les entrées fusionnent dans les deux sens. Sans serveur ni internet.</string>
+    <string name="share_sync_open">Associer avec un autre téléphone</string>
+    <string name="onboarding_pair">Associer avec un autre téléphone</string>
+    <string name="sync_title">Partage entre aidants</string>
+    <string name="sync_local_only">Les deux téléphones doivent être sur le même Wi-Fi. Les entrées passent directement d’un téléphone à l’autre. Aucun serveur et aucune connexion internet ne sont utilisés.</string>
+    <string name="sync_merge_rule_title">Règle de fusion</string>
+    <string name="sync_merge_rule">Rien n’est écrasé ni supprimé. Chaque téléphone garde ses propres entrées et ajoute celles de l’autre téléphone. Chaque entrée garde le nom de l’aidant qui l’a écrite. Si les deux téléphones ont modifié la même entrée, la modification la plus récente s’affiche et les deux versions restent dans l’historique. Associer à nouveau ne crée jamais de doublon.</string>
+    <string name="sync_show_title">Partager ce téléphone</string>
+    <string name="sync_show_hint">Commencez ici en premier. Ce téléphone affiche un code à 6 chiffres.</string>
+    <string name="sync_show_button">Afficher un code</string>
+    <string name="sync_enter_title">Rejoindre un téléphone</string>
+    <string name="sync_enter_hint">Saisissez le code à 6 chiffres affiché sur l’autre téléphone.</string>
+    <string name="sync_code_label">Code à 6 chiffres</string>
+    <string name="sync_join_button">Trouver et associer</string>
+    <string name="sync_starting">Démarrage…</string>
+    <string name="sync_waiting_other_phone">En attente de l’autre téléphone…</string>
+    <string name="sync_host_instruction">Sur l’autre téléphone, ouvrez Réglages &gt; Partage et sauvegarde &gt; Partage entre aidants et saisissez ce code.</string>
+    <string name="sync_searching">Recherche de l’autre téléphone sur ce Wi-Fi…</string>
+    <string name="sync_connecting">Connexion à l’autre téléphone…</string>
+    <string name="sync_merging">Fusion des entrées…</string>
+    <string name="sync_merging_with">Fusion des entrées avec %1$s…</string>
+    <string name="sync_cancel_pairing">Annuler l’association</string>
+    <string name="sync_done_title">Association terminée</string>
+    <string name="sync_result_summary">Associé à %1$s. %2$d entrées ajoutées et %3$d entrées mises à jour.</string>
+    <string name="sync_result_conflicts">%1$d entrées ont été modifiées sur les deux téléphones. La modification la plus récente s’affiche et les deux versions restent dans l’historique.</string>
+    <string name="sync_result_nothing_lost">Aucune entrée n’a été perdue ni écrasée. Vous pouvez associer à nouveau à tout moment ; les entrées déjà partagées ne sont pas ajoutées deux fois.</string>
+    <string name="sync_done_button">Terminé</string>
+    <string name="sync_pair_another">Associer un autre téléphone</string>
+    <string name="sync_error_title">L’association Wi-Fi n’a pas fonctionné</string>
+    <string name="sync_error_no_wifi">Ce téléphone n’a pas de réseau local. Connectez les deux téléphones au même Wi-Fi et réessayez.</string>
+    <string name="sync_error_discovery_timeout">Aucun téléphone n’a répondu. Vérifiez que les deux téléphones sont sur le même Wi-Fi et que le code est correct, puis réessayez.</string>
+    <string name="sync_error_code_mismatch">Le code ne correspond pas. Vérifiez le code à 6 chiffres et réessayez.</string>
+    <string name="sync_error_connection_lost">La connexion s’est coupée en pleine fusion. Aucune entrée n’a été perdue. Associez à nouveau pour terminer ; les entrées déjà reçues ne sont pas ajoutées deux fois.</string>
+    <string name="sync_error_too_many_attempts">Trop de codes incorrects. Recommencez sur les deux téléphones.</string>
+    <string name="sync_error_port_in_use">Ce téléphone n’a pas pu démarrer l’association locale. Fermez les autres apps qui utilisent le réseau et réessayez.</string>
+    <string name="sync_error_bad_data">L’autre téléphone a envoyé des données que cette app n’a pas pu lire. Vérifiez que les deux téléphones ont la même version de Sprout et réessayez.</string>
+    <string name="sync_error_generic">L’association ne s’est pas terminée. Réessayez.</string>
+    <string name="sync_fallback_hint">Si l’association Wi-Fi échoue toujours, utilisez plutôt un fichier de sauvegarde chiffré. Enregistrez une sauvegarde sur un téléphone, envoyez le fichier à l’autre téléphone comme vous voulez, puis restaurez-le avec votre phrase secrète.</string>
+    <string name="sync_backup_fallback">Utiliser un fichier de sauvegarde</string>
+    <string name="sync_choose_another">Choisir une autre option</string>
+    <string name="sync_last_paired">Dernière association avec %1$s, %2$s</string>
+    <string name="entry_by_author">Par %1$s</string>
+</resources>

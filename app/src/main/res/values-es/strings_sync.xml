@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_sync_section_title">Compartir entre cuidadores</string>
+    <string name="share_sync_section_body">Empareja dos teléfonos en la misma Wi-Fi con un código de 6 dígitos. Las entradas se fusionan en ambos sentidos. Sin servidor ni internet.</string>
+    <string name="share_sync_open">Emparejar con otro teléfono</string>
+    <string name="onboarding_pair">Emparejar con otro teléfono</string>
+    <string name="sync_title">Compartir entre cuidadores</string>
+    <string name="sync_local_only">Ambos teléfonos deben estar en la misma wifi. Los registros pasan directamente de un teléfono al otro. No se usa ningún servidor ni internet.</string>
+    <string name="sync_merge_rule_title">Regla de combinación</string>
+    <string name="sync_merge_rule">Nada se sobrescribe ni se borra. Cada teléfono conserva sus propios registros y añade los del otro teléfono. Cada registro conserva el nombre del cuidador que lo escribió. Si ambos teléfonos cambiaron el mismo registro, se muestra el cambio más reciente y ambas versiones quedan en el historial. Emparejar de nuevo nunca duplica registros.</string>
+    <string name="sync_show_title">Compartir este teléfono</string>
+    <string name="sync_show_hint">Empieza aquí primero. Este teléfono muestra un código de 6 dígitos.</string>
+    <string name="sync_show_button">Mostrar un código</string>
+    <string name="sync_enter_title">Unirse a un teléfono</string>
+    <string name="sync_enter_hint">Escribe el código de 6 dígitos que aparece en el otro teléfono.</string>
+    <string name="sync_code_label">Código de 6 dígitos</string>
+    <string name="sync_join_button">Buscar y emparejar</string>
+    <string name="sync_starting">Iniciando…</string>
+    <string name="sync_waiting_other_phone">Esperando al otro teléfono…</string>
+    <string name="sync_host_instruction">En el otro teléfono, abre Ajustes &gt; Compartir y copia de seguridad &gt; Compartir entre cuidadores e introduce este código.</string>
+    <string name="sync_searching">Buscando el otro teléfono en esta wifi…</string>
+    <string name="sync_connecting">Conectando con el otro teléfono…</string>
+    <string name="sync_merging">Combinando registros…</string>
+    <string name="sync_merging_with">Combinando registros con %1$s…</string>
+    <string name="sync_cancel_pairing">Cancelar emparejamiento</string>
+    <string name="sync_done_title">Emparejamiento completado</string>
+    <string name="sync_result_summary">Emparejado con %1$s. Se añadieron %2$d registros y se actualizaron %3$d registros.</string>
+    <string name="sync_result_conflicts">%1$d registros se cambiaron en ambos teléfonos. Se muestra el cambio más reciente y ambas versiones quedan en el historial.</string>
+    <string name="sync_result_nothing_lost">No se perdió ni se sobrescribió ningún registro. Puedes emparejar de nuevo cuando quieras; los registros ya compartidos no se añaden dos veces.</string>
+    <string name="sync_done_button">Hecho</string>
+    <string name="sync_pair_another">Emparejar otro teléfono</string>
+    <string name="sync_error_title">El emparejamiento por wifi no funcionó</string>
+    <string name="sync_error_no_wifi">Este teléfono no tiene red local. Conecta ambos teléfonos a la misma wifi e inténtalo de nuevo.</string>
+    <string name="sync_error_discovery_timeout">Ningún teléfono respondió. Comprueba que ambos teléfonos están en la misma wifi y que el código es correcto, e inténtalo de nuevo.</string>
+    <string name="sync_error_code_mismatch">El código no coincide. Comprueba el código de 6 dígitos e inténtalo de nuevo.</string>
+    <string name="sync_error_connection_lost">La conexión se cortó a mitad de la combinación. No se perdió ningún registro. Vuelve a emparejar para terminar; los registros ya recibidos no se añaden dos veces.</string>
+    <string name="sync_error_too_many_attempts">Demasiados códigos incorrectos. Empieza de nuevo en ambos teléfonos.</string>
+    <string name="sync_error_port_in_use">Este teléfono no pudo iniciar el emparejamiento local. Cierra otras apps que usen la red e inténtalo de nuevo.</string>
+    <string name="sync_error_bad_data">El otro teléfono envió datos que esta app no pudo leer. Asegúrate de que ambos teléfonos tienen la misma versión de Sprout e inténtalo de nuevo.</string>
+    <string name="sync_error_generic">El emparejamiento no terminó. Inténtalo de nuevo.</string>
+    <string name="sync_fallback_hint">Si el emparejamiento por wifi sigue fallando, usa un archivo de copia de seguridad cifrado. Guarda una copia en un teléfono, envía el archivo al otro teléfono como quieras y restáuralo con tu frase de contraseña.</string>
+    <string name="sync_backup_fallback">Usar un archivo de copia de seguridad</string>
+    <string name="sync_choose_another">Elegir otra opción</string>
+    <string name="sync_last_paired">Último emparejamiento con %1$s, %2$s</string>
+    <string name="entry_by_author">Por %1$s</string>
+</resources>
