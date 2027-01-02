@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_sync_section_title">Teilen mit Betreuungspersonen</string>
+    <string name="share_sync_section_body">Verbinde zwei Telefone im selben WLAN mit einem 6-stelligen Code. Einträge werden in beide Richtungen zusammengeführt. Ohne Server und ohne Internet.</string>
+    <string name="share_sync_open">Mit einem anderen Telefon koppeln</string>
+    <string name="onboarding_pair">Mit einem anderen Telefon koppeln</string>
+    <string name="sync_title">Teilen mit Betreuungspersonen</string>
+    <string name="sync_local_only">Beide Telefone müssen im selben WLAN sein. Einträge gehen direkt von einem Telefon zum anderen. Es werden kein Server und kein Internet verwendet.</string>
+    <string name="sync_merge_rule_title">Zusammenführungsregel</string>
+    <string name="sync_merge_rule">Nichts wird überschrieben oder gelöscht. Jedes Telefon behält seine eigenen Einträge und fügt die Einträge des anderen Telefons hinzu. Jeder Eintrag behält den Namen der Betreuungsperson, die ihn geschrieben hat. Haben beide Telefone denselben Eintrag geändert, wird die neueste Änderung angezeigt und beide Versionen bleiben im Verlauf. Erneutes Koppeln erzeugt nie doppelte Einträge.</string>
+    <string name="sync_show_title">Dieses Telefon teilen</string>
+    <string name="sync_show_hint">Beginne zuerst hier. Dieses Telefon zeigt einen 6-stelligen Code.</string>
+    <string name="sync_show_button">Code anzeigen</string>
+    <string name="sync_enter_title">Einem Telefon beitreten</string>
+    <string name="sync_enter_hint">Gib den 6-stelligen Code ein, der auf dem anderen Telefon angezeigt wird.</string>
+    <string name="sync_code_label">6-stelliger Code</string>
+    <string name="sync_join_button">Suchen und koppeln</string>
+    <string name="sync_starting">Wird gestartet…</string>
+    <string name="sync_waiting_other_phone">Warte auf das andere Telefon…</string>
+    <string name="sync_host_instruction">Öffne auf dem anderen Telefon Einstellungen &gt; Teilen und Sicherung &gt; Teilen mit Betreuungspersonen und gib diesen Code ein.</string>
+    <string name="sync_searching">Suche das andere Telefon in diesem WLAN…</string>
+    <string name="sync_connecting">Verbinde mit dem anderen Telefon…</string>
+    <string name="sync_merging">Einträge werden zusammengeführt…</string>
+    <string name="sync_merging_with">Einträge werden mit %1$s zusammengeführt…</string>
+    <string name="sync_cancel_pairing">Koppeln abbrechen</string>
+    <string name="sync_done_title">Koppeln abgeschlossen</string>
+    <string name="sync_result_summary">Mit %1$s gekoppelt. %2$d Einträge hinzugefügt und %3$d Einträge aktualisiert.</string>
+    <string name="sync_result_conflicts">%1$d Einträge wurden auf beiden Telefonen geändert. Die neueste Änderung wird angezeigt und beide Versionen bleiben im Verlauf.</string>
+    <string name="sync_result_nothing_lost">Keine Einträge wurden verloren oder überschrieben. Du kannst jederzeit erneut koppeln; bereits geteilte Einträge werden nicht doppelt hinzugefügt.</string>
+    <string name="sync_done_button">Fertig</string>
+    <string name="sync_pair_another">Weiteres Telefon koppeln</string>
+    <string name="sync_error_title">WLAN-Kopplung hat nicht geklappt</string>
+    <string name="sync_error_no_wifi">Dieses Telefon hat kein lokales Netzwerk. Verbinde beide Telefone mit demselben WLAN und versuche es erneut.</string>
+    <string name="sync_error_discovery_timeout">Kein Telefon hat geantwortet. Prüfe, ob beide Telefone im selben WLAN sind und der Code stimmt, und versuche es erneut.</string>
+    <string name="sync_error_code_mismatch">Der Code passt nicht. Prüfe den 6-stelligen Code und versuche es erneut.</string>
+    <string name="sync_error_connection_lost">Die Verbindung brach mitten in der Zusammenführung ab. Keine Einträge wurden verloren. Kopple erneut, um fertig zu werden; bereits empfangene Einträge werden nicht doppelt hinzugefügt.</string>
+    <string name="sync_error_too_many_attempts">Zu viele falsche Codes. Starte auf beiden Telefonen neu.</string>
+    <string name="sync_error_port_in_use">Dieses Telefon konnte die lokale Kopplung nicht starten. Schließe andere Apps mit Netzwerkzugriff und versuche es erneut.</string>
+    <string name="sync_error_bad_data">Das andere Telefon hat Daten gesendet, die diese App nicht lesen konnte. Stelle sicher, dass beide Telefone dieselbe Sprout-Version haben, und versuche es erneut.</string>
+    <string name="sync_error_generic">Die Kopplung wurde nicht abgeschlossen. Versuche es erneut.</string>
+    <string name="sync_fallback_hint">Wenn die WLAN-Kopplung weiter fehlschlägt, nutze stattdessen eine verschlüsselte Sicherungsdatei. Speichere eine Sicherung auf einem Telefon, sende die Datei auf beliebigem Weg zum anderen Telefon und stelle sie mit deiner Passphrase wieder her.</string>
+    <string name="sync_backup_fallback">Stattdessen eine Sicherungsdatei nutzen</string>
+    <string name="sync_choose_another">Andere Option wählen</string>
+    <string name="sync_last_paired">Zuletzt gekoppelt mit %1$s, %2$s</string>
+    <string name="entry_by_author">Von %1$s</string>
+</resources>

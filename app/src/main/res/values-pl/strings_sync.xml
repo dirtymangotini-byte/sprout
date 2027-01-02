@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_sync_section_title">Udostępnianie między opiekunami</string>
+    <string name="share_sync_section_body">Połącz dwa telefony w tej samej sieci Wi-Fi za pomocą 6-cyfrowego kodu. Wpisy łączą się w obie strony. Bez serwera i internetu.</string>
+    <string name="share_sync_open">Połącz z innym telefonem</string>
+    <string name="onboarding_pair">Połącz z innym telefonem</string>
+    <string name="sync_title">Udostępnianie między opiekunami</string>
+    <string name="sync_local_only">Oba telefony muszą być w tej samej sieci Wi-Fi. Wpisy trafiają bezpośrednio z jednego telefonu do drugiego. Nie używa się serwera ani internetu.</string>
+    <string name="sync_merge_rule_title">Zasada łączenia</string>
+    <string name="sync_merge_rule">Nic nie jest nadpisywane ani usuwane. Każdy telefon zachowuje własne wpisy i dodaje wpisy drugiego telefonu. Każdy wpis zachowuje imię opiekuna, który go wpisał. Jeśli oba telefony zmieniły ten sam wpis, pokazana jest najnowsza zmiana, a obie wersje zostają w historii. Ponowne parowanie nigdy nie tworzy duplikatów.</string>
+    <string name="sync_show_title">Udostępnij ten telefon</string>
+    <string name="sync_show_hint">Zacznij tutaj jako pierwszy. Ten telefon pokazuje 6-cyfrowy kod.</string>
+    <string name="sync_show_button">Pokaż kod</string>
+    <string name="sync_enter_title">Dołącz do telefonu</string>
+    <string name="sync_enter_hint">Wpisz 6-cyfrowy kod pokazany na drugim telefonie.</string>
+    <string name="sync_code_label">6-cyfrowy kod</string>
+    <string name="sync_join_button">Znajdź i połącz</string>
+    <string name="sync_starting">Uruchamianie…</string>
+    <string name="sync_waiting_other_phone">Oczekiwanie na drugi telefon…</string>
+    <string name="sync_host_instruction">Na drugim telefonie otwórz Ustawienia &gt; Udostępnianie i kopia zapasowa &gt; Udostępnianie między opiekunami i wpisz ten kod.</string>
+    <string name="sync_searching">Szukanie drugiego telefonu w tej sieci Wi-Fi…</string>
+    <string name="sync_connecting">Łączenie z drugim telefonem…</string>
+    <string name="sync_merging">Łączenie wpisów…</string>
+    <string name="sync_merging_with">Łączenie wpisów z %1$s…</string>
+    <string name="sync_cancel_pairing">Anuluj parowanie</string>
+    <string name="sync_done_title">Parowanie zakończone</string>
+    <string name="sync_result_summary">Połączono z %1$s. Dodano %2$d wpisów i zaktualizowano %3$d wpisów.</string>
+    <string name="sync_result_conflicts">%1$d wpisów zmieniono na obu telefonach. Pokazana jest najnowsza zmiana, a obie wersje zostają w historii.</string>
+    <string name="sync_result_nothing_lost">Żaden wpis nie zginął ani nie został nadpisany. Możesz połączyć ponownie w dowolnym momencie; już udostępnione wpisy nie są dodawane dwa razy.</string>
+    <string name="sync_done_button">Gotowe</string>
+    <string name="sync_pair_another">Połącz kolejny telefon</string>
+    <string name="sync_error_title">Parowanie przez Wi-Fi nie zadziałało</string>
+    <string name="sync_error_no_wifi">Ten telefon nie ma sieci lokalnej. Połącz oba telefony z tą samą siecią Wi-Fi i spróbuj ponownie.</string>
+    <string name="sync_error_discovery_timeout">Żaden telefon nie odpowiedział. Sprawdź, czy oba telefony są w tej samej sieci Wi-Fi i czy kod jest poprawny, a potem spróbuj ponownie.</string>
+    <string name="sync_error_code_mismatch">Kod się nie zgadza. Sprawdź 6-cyfrowy kod i spróbuj ponownie.</string>
+    <string name="sync_error_connection_lost">Połączenie zerwało się w trakcie łączenia. Żadne wpisy nie zginęły. Połącz ponownie, aby dokończyć; już odebrane wpisy nie są dodawane dwa razy.</string>
+    <string name="sync_error_too_many_attempts">Zbyt wiele błędnych kodów. Zacznij ponownie na obu telefonach.</string>
+    <string name="sync_error_port_in_use">Ten telefon nie mógł uruchomić lokalnego parowania. Zamknij inne aplikacje korzystające z sieci i spróbuj ponownie.</string>
+    <string name="sync_error_bad_data">Drugi telefon wysłał dane, których ta aplikacja nie mogła odczytać. Upewnij się, że oba telefony mają tę samą wersję Sprout, i spróbuj ponownie.</string>
+    <string name="sync_error_generic">Parowanie nie zostało zakończone. Spróbuj ponownie.</string>
+    <string name="sync_fallback_hint">Jeśli parowanie przez Wi-Fi nadal nie działa, użyj zaszyfrowanego pliku kopii zapasowej. Zapisz kopię na jednym telefonie, wyślij plik na drugi telefon dowolnym sposobem, a potem przywróć go hasłem.</string>
+    <string name="sync_backup_fallback">Użyj pliku kopii zapasowej</string>
+    <string name="sync_choose_another">Wybierz inną opcję</string>
+    <string name="sync_last_paired">Ostatnie parowanie z %1$s, %2$s</string>
+    <string name="entry_by_author">Autor: %1$s</string>
+</resources>
