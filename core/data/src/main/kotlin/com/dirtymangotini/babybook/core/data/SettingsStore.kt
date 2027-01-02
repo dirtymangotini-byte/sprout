@@ -21,6 +21,10 @@ data class AppSettings(
     val lastSeenVersionCode: Int = 0,
     /** "region" follows the active pack. "metric" and "imperial" are explicit parent choices. */
     val unitSystem: String = "region",
+    /** The carer on this phone. Entries are authored with this id. */
+    val localCarerId: String? = null,
+    val lastSyncAt: Long = 0L,
+    val lastSyncPeer: String = "",
 )
 
 class SettingsStore(context: Context) {
@@ -54,6 +58,21 @@ class SettingsStore(context: Context) {
         dataStore.edit { it[UNIT_SYSTEM] = system }
     }
 
+    suspend fun getLocalCarerId(): String? = dataStore.data.first()[LOCAL_CARER]
+
+    suspend fun setLocalCarerId(id: String?) {
+        dataStore.edit { prefs ->
+            if (id == null) prefs.remove(LOCAL_CARER) else prefs[LOCAL_CARER] = id
+        }
+    }
+
+    suspend fun setLastSync(peerName: String, at: Long) {
+        dataStore.edit { prefs ->
+            prefs[LAST_SYNC_PEER] = peerName
+            prefs[LAST_SYNC_AT] = at
+        }
+    }
+
     suspend fun deviceId(): String {
         val existing = dataStore.data.first()[DEVICE_ID]
         if (!existing.isNullOrBlank()) return existing
@@ -70,6 +89,9 @@ class SettingsStore(context: Context) {
         lastUpdateCheckAt = this[LAST_UPDATE_CHECK] ?: 0L,
         lastSeenVersionCode = this[LAST_SEEN_VERSION] ?: 0,
         unitSystem = this[UNIT_SYSTEM] ?: "region",
+        localCarerId = this[LOCAL_CARER],
+        lastSyncAt = this[LAST_SYNC_AT] ?: 0L,
+        lastSyncPeer = this[LAST_SYNC_PEER] ?: "",
     )
 
     private companion object {
@@ -79,5 +101,8 @@ class SettingsStore(context: Context) {
         val LAST_UPDATE_CHECK = longPreferencesKey("last_update_check_at")
         val LAST_SEEN_VERSION = intPreferencesKey("last_seen_version_code")
         val UNIT_SYSTEM = stringPreferencesKey("unit_system")
+        val LOCAL_CARER = stringPreferencesKey("local_carer_id")
+        val LAST_SYNC_AT = stringPreferencesKey("last_sync_at").let { longPreferencesKey("last_sync_at") }
+        val LAST_SYNC_PEER = stringPreferencesKey("last_sync_peer")
     }
 }
