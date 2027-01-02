@@ -33,7 +33,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -94,7 +97,20 @@ fun BabyBookRoot(viewModel: MainViewModel) {
                     Text(stringResource(R.string.loading))
                 }
             }
-            children.isEmpty() -> OnboardingScreen(viewModel)
+            children.isEmpty() -> {
+                var joining by rememberSaveable { mutableStateOf(false) }
+                if (joining) {
+                    SyncScreen(
+                        viewModel = viewModel,
+                        initialMode = SyncMode.JOIN,
+                        allowHost = false,
+                        onDone = { joining = false },
+                        onOpenBackup = { joining = false },
+                    )
+                } else {
+                    OnboardingScreen(viewModel = viewModel, onJoinWithCode = { joining = true })
+                }
+            }
             else -> AppScaffold(viewModel)
         }
         BackupPreviewDialog(
@@ -291,6 +307,14 @@ private fun AppScaffold(viewModel: MainViewModel) {
                     viewModel = viewModel,
                     onDone = { navController.popBackStack() },
                     onOpenCsv = { navController.navigate("csv") },
+                    onOpenSync = { navController.navigate("sync") },
+                )
+            }
+            composable("sync") {
+                SyncScreen(
+                    viewModel = viewModel,
+                    onDone = { navController.popBackStack() },
+                    onOpenBackup = { navController.popBackStack() },
                 )
             }
             composable("csv") {

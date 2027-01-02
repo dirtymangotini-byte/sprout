@@ -14,6 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,7 +41,7 @@ import com.dirtymangotini.babybook.core.model.Sex
 import java.time.LocalDate
 
 @Composable
-fun OnboardingScreen(viewModel: MainViewModel) {
+fun OnboardingScreen(viewModel: MainViewModel, onJoinWithCode: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -59,6 +60,14 @@ fun OnboardingScreen(viewModel: MainViewModel) {
             onDone = {},
         )
         RestoreBackupButton(viewModel)
+        OutlinedButton(
+            onClick = onJoinWithCode,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = MinTouchTarget),
+        ) {
+            Text(stringResource(R.string.onboarding_pair))
+        }
     }
 }
 
@@ -132,7 +141,6 @@ private fun ChildEditor(
                 surname = surname,
                 sex = sex,
                 dateOfBirth = dob,
-                dueDate = dueIso,
                 gestationWeeks = weeks,
                 regionId = regionId,
                 trackTo18 = trackTo18,
