@@ -73,7 +73,7 @@ jobs:
       - name: unit tests and android lint
         run: |
           set -euo pipefail
-          ./gradlew testDebugUnitTest lintDebug --console=plain \
+          ./gradlew :core:model:test :core:packs:test :core:charts:test :core:sync:test testDebugUnitTest lintDebug --console=plain \
             -PappVersionName=${{ steps.version.outputs.name }} \
             -PappVersionCode=${{ steps.version.outputs.code }} \
             -PbuildDate=$(date -u +%F)

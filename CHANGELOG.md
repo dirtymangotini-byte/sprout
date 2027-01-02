@@ -4,6 +4,18 @@ All notable changes to Sprout are listed here. The format follows Keep a Changel
 
 ## [Unreleased]
 
+### Added
+
+- Carer sharing over local Wi-Fi: one phone shows a 6-digit code and the other types it. Both phones merge entries both ways without a server or the internet. Every entry keeps the author who wrote it.
+- The merge rule is shown plainly in the app and the docs: nothing is overwritten or deleted. Each phone keeps its own entries and adds the other phone’s entries. If both phones changed the same entry, the newest change is shown and both versions stay in the history. Pairing again never makes duplicates.
+- Re-pairing, a lost connection mid-merge and duplicate entries are handled: each bundle is applied in one transaction, so a dropped link leaves each phone with a full state and the next pairing finishes the merge.
+- If Wi-Fi pairing does not work, the app says what stopped it and offers an encrypted backup file and passphrase to move records between phones. No paid relay is used.
+- Tests for the merge rule and the sharing flow now cover two-way merge, authors, duplicate prevention, a wrong code, re-pairing and a phone that goes offline mid-merge. UI tests cover the pairing screen in every state.
+
+### Changed
+
+- The screenshots in `docs/screenshots` and the release `screenshots.zip` now show only core features at normal text size. The 200% text and Arabic screenshots are no longer published; the large text and right-to-left journey checks still run and still fail the build if they break.
+
 ## [0.1.25] - 2026-12-30
 
 ### Added
