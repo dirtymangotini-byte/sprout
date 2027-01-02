@@ -102,7 +102,7 @@ class SettingsStore(context: Context) {
         val LAST_SEEN_VERSION = intPreferencesKey("last_seen_version_code")
         val UNIT_SYSTEM = stringPreferencesKey("unit_system")
         val LOCAL_CARER = stringPreferencesKey("local_carer_id")
-        val LAST_SYNC_AT = stringPreferencesKey("last_sync_at").let { longPreferencesKey("last_sync_at") }
+        val LAST_SYNC_AT = longPreferencesKey("last_sync_at")
         val LAST_SYNC_PEER = stringPreferencesKey("last_sync_peer")
     }
 }

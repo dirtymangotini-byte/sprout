@@ -49,6 +49,7 @@ fun ShareScreen(
     viewModel: MainViewModel,
     onDone: () -> Unit,
     onOpenCsv: () -> Unit,
+    onOpenSync: () -> Unit,
 ) {
     val child by viewModel.activeChild.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -183,8 +184,18 @@ fun ShareScreen(
                 .heightIn(min = MinTouchTarget),
         ) { Text(stringResource(R.string.share_csv_import_open)) }
 
-        SectionTitle(stringResource(R.string.share_sync_title))
-        InfoToggle(text = stringResource(R.string.share_sync_body))
+        SectionTitle(stringResource(R.string.share_sync_section_title))
+        Text(
+            text = stringResource(R.string.share_sync_section_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Button(
+            onClick = onOpenSync,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = MinTouchTarget),
+        ) { Text(stringResource(R.string.share_sync_open)) }
     }
 }
 

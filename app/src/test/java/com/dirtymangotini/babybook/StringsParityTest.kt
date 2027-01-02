@@ -28,18 +28,36 @@ class StringsParityTest {
         return result
     }
 
+    private fun readLocale(dirName: String): Map<String, String> {
+        val result = LinkedHashMap<String, String>()
+        val main = File(resDir(), "$dirName/strings.xml")
+        result.putAll(readStrings(main))
+        val extra = File(resDir(), "$dirName/strings_sync.xml")
+        if (extra.isFile) {
+            readStrings(extra).forEach { (name, value) ->
+                assertTrue("duplicate string $name across $dirName files", result.put(name, value) == null)
+            }
+        }
+        return result
+    }
+
     private fun placeholders(value: String): List<String> =
         Regex("%(\\d+)\\$[sd]").findAll(value).map { it.value }.toList()
 
     @Test
     fun everyLanguageHasEveryStringWithMatchingPlaceholders() {
-        val base = readStrings(File(resDir(), "values/strings.xml"))
-        assertTrue(base.size > 300)
+        val base = readLocale("values")
+        val sync = File(resDir(), "values/strings_sync.xml")
+        assertTrue("missing carer sharing strings", sync.isFile)
+        assertTrue(readStrings(sync).keys.any { it == "sync_merge_rule" })
+        assertTrue(base.size > 400)
         val localeDirs = listOf("values-en-rUS", "values-es", "values-fr", "values-de", "values-pl", "values-ur", "values-ar")
         localeDirs.forEach { dirName ->
             val file = File(resDir(), "$dirName/strings.xml")
             assertTrue("missing locale file $dirName", file.isFile)
-            val strings = readStrings(file)
+            val syncFile = File(resDir(), "$dirName/strings_sync.xml")
+            assertTrue("missing carer sharing strings in $dirName", syncFile.isFile)
+            val strings = readLocale(dirName)
             assertEquals("$dirName key set differs", base.keys, strings.keys)
             strings.forEach { (key, value) ->
                 assertTrue("$dirName $key is blank", value.isNotBlank())

@@ -13,8 +13,11 @@ class AppContainer(context: Context) {
     private val appContext = context.applicationContext
     private val databaseKey = DatabaseKeyProvider(appContext)
     val settings = SettingsStore(appContext)
+    val database: AppDatabase by lazy {
+        AppDatabase.open(appContext, databaseKey.getOrCreateKey())
+    }
     val repository: BabyRepository by lazy {
-        BabyRepository(appContext, AppDatabase.open(appContext, databaseKey.getOrCreateKey()), settings)
+        BabyRepository(appContext, database, settings)
     }
     val updateChecker = UpdateChecker()
     val updateDownloader = UpdateDownloader()
