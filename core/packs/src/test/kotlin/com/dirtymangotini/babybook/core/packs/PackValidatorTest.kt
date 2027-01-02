@@ -108,7 +108,7 @@ class PackValidatorTest {
     fun ukWhoChartIsRejected() {
         val errors = PackValidator.validate(pack(chartId = "uk-who-0-4-weight"))
         assertTrue(errors.any { it.contains("licensed uk chart") })
-        assertTrue(errors.any { it.contains("free who2006") })
+        assertTrue(errors.any { it.contains("has an unknown measure") })
     }
 
     @Test

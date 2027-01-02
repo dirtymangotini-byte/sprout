@@ -34,7 +34,22 @@ data class SyncMergeResult(
     val conflicts: List<SyncConflict>,
 )
 
+/**
+ * The deterministic result of merging two phones' change logs.
+ *
+ * [latestByRecord] holds one winner per `recordType:recordId`, keyed by the full record key.
+ * The winner is the event with the highest (createdAt, eventId). Every other event is still
+ * kept in [merged] and both sides of a concurrent edit are listed in [conflicts].
+ */
+data class SyncPlan(
+    val merged: List<SyncEvent>,
+    val conflicts: List<SyncConflict>,
+    val latestByRecord: Map<String, SyncEvent>,
+)
+
 object SyncMerge {
+    fun recordKey(event: SyncEvent): String = "${event.recordType}:${event.recordId}"
+
     /**
      * Merge by event id and never drop an event. When two events point at the same
      * parent for one record, both stay and are reported as a conflict for the parent
@@ -49,12 +64,31 @@ object SyncMerge {
         val merged = byId.values.sortedWith(compareBy<SyncEvent> { it.createdAt }.thenBy { it.eventId })
 
         val conflicts = merged
-            .groupBy { it.recordId }
-            .flatMap { (recordId, events) ->
+            .groupBy { recordKey(it) }
+            .flatMap { (_, events) ->
                 events.groupBy { it.parentEventId }
                     .filter { (parent, children) -> parent != null && children.size > 1 }
-                    .map { (_, children) -> SyncConflict(recordId, children.sortedBy { it.eventId }) }
+                    .map { (_, children) ->
+                        SyncConflict(recordId = events.first().recordId, branches = children.sortedBy { it.eventId })
+                    }
             }
         return SyncMergeResult(merged, conflicts)
+    }
+
+    /**
+     * Plan the merge using the plain Sprout rule:
+     * - union all events, one copy per eventId, so pairing again never duplicates anything;
+     * - keep every event and every author in the history;
+     * - the newest (createdAt, eventId) event for a record is the copy shown on both phones;
+     * - concurrent edits to the same record keep both branches and are reported as conflicts.
+     */
+    fun plan(local: List<SyncEvent>, remote: List<SyncEvent>): SyncPlan {
+        val result = merge(local, remote)
+        val latest = result.merged
+            .groupBy { recordKey(it) }
+            .mapValues { (_, events) ->
+                events.maxWithOrNull(compareBy<SyncEvent> { it.createdAt }.thenBy { it.eventId })!!
+            }
+        return SyncPlan(merged = result.merged, conflicts = result.conflicts, latestByRecord = latest)
     }
 }

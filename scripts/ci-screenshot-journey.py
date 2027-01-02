@@ -531,7 +531,7 @@ def main():
 
     # 2. Today. On a preview build with an older build number the start-up update
     # prompt is offered straight away. Take its screenshot and dismiss it with Later.
-    dismiss_update_dialog(shot="02_update_dialog.png", timeout=14)
+    dismiss_update_dialog(timeout=14)
     wait_text("today", 20)
     sleep_seconds = 2
     time.sleep(sleep_seconds)
@@ -597,6 +597,35 @@ def main():
     tap_clickable_for_text("go back")
     time.sleep(2)
 
+    # Carer sharing: open Share and backup, then the pairing screen, show a code, then cancel.
+    if tap_clickable_for_text("share and backup"):
+        time.sleep(1)
+        if wait_text("share and backup", 10):
+            tap_clickable_for_text("share and backup")
+            time.sleep(1)
+            wait_text("share and backup", 10)
+            time.sleep(1)
+            if tap_clickable_scrolling("pair with another phone"):
+                time.sleep(1)
+                if tap_clickable_scrolling("show a code"):
+                    if wait_text("waiting for the other phone", 12):
+                        time.sleep(1)
+                        screenshot("08_carer_sharing.png")
+                        save_ui("ui_08_carer_sharing")
+                        tap_clickable_scrolling("cancel pairing")
+                    else:
+                        log("carer sharing host did not reach the waiting state")
+                        save_ui("ui_08_carer_sharing_state")
+        time.sleep(1)
+    # Return to the settings home page without depending on scroll position.
+    for _ in range(5):
+        root = dump_ui()
+        if root is not None and find_nodes(root, text="updates", contains=False):
+            break
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(1)
+    time.sleep(1)
+
     # Updates page: the manual check button, then in-app download and installer
     tap_clickable_scrolling("updates")
     wait_text("check for updates", 15)
@@ -618,11 +647,9 @@ def main():
         if wait_text("install update", 150, contains=False):
             time.sleep(1)
             save_ui("ui_25_update_downloaded")
-            screenshot("25_update_downloaded.png")
             tap_clickable_containing_text("install update", contains=False)
             time.sleep(5)
             save_ui("ui_26_update_installer")
-            screenshot("26_update_installer.png")
             # Tap Install in the Android installer, if the button is shown.
             root = dump_ui()
             install_nodes = find_nodes(root, text="install", contains=False) if root is not None else []
@@ -661,11 +688,10 @@ def main():
         log("aborting: relaunch failed at 2x scale")
         sys.exit(1)
     time.sleep(4)
-    dismiss_update_dialog(shot="23_large_text_update_dialog.png", timeout=8)
+    dismiss_update_dialog(timeout=8)
     wait_text("today", 15)
     time.sleep(1)
     save_ui("ui_11_large_text_today")
-    screenshot("11_large_text_today.png")
     if not tap_clickable_scrolling("add", by_desc=True):
         log("aborting: large text Today Add button not found")
         sys.exit(1)
@@ -673,24 +699,23 @@ def main():
         log("aborting: large text Quick log screen did not open")
         sys.exit(1)
     time.sleep(1)
-    screenshot("17_large_text_quick_log.png")
+    save_ui("ui_17_large_text_quick_log")
     tap_clickable_for_text("go back")
     time.sleep(2)
     tap_tab(1)
     time.sleep(2)
-    screenshot("18_large_text_redbook.png")
+    save_ui("ui_18_large_text_redbook")
     tap_tab(2)
     time.sleep(3)
     save_ui("ui_12_large_text_growth")
-    screenshot("12_large_text_growth.png")
     tap_tab(3)
     time.sleep(2)
     wait_text("settings", 15)
-    screenshot("19_large_text_settings.png")
+    save_ui("ui_19_large_text_settings")
     tap_clickable_scrolling("language")
     wait_text("Español", 15)
     time.sleep(1)
-    screenshot("20_large_text_settings_language.png")
+    save_ui("ui_20_large_text_settings_language")
     tap_clickable_for_text("go back")
     time.sleep(2)
 
@@ -718,13 +743,12 @@ def main():
     if not relaunch():
         time.sleep(4)
     time.sleep(4)
-    dismiss_update_dialog(shot="24_rtl_update_dialog.png", timeout=8)
+    dismiss_update_dialog(timeout=8)
     wait_text("اليوم", 15)
     time.sleep(1)
 
     # Arabic Today
     save_ui("ui_rtl_today")
-    screenshot("09_rtl_today.png")
     if not tap_clickable_scrolling("إضافة", by_desc=True):
         log("aborting: RTL Today Add button not found")
         sys.exit(1)
@@ -732,7 +756,6 @@ def main():
         log("aborting: RTL Quick log screen did not open")
         sys.exit(1)
     time.sleep(1)
-    screenshot("14_rtl_quick_log.png")
     save_ui("ui_14_rtl_quick_log")
     tap_clickable_for_text("رجوع")
     time.sleep(2)
@@ -740,21 +763,17 @@ def main():
     tap_tab(1)
     time.sleep(2)
     save_ui("ui_15_rtl_redbook")
-    screenshot("15_rtl_redbook.png")
     # Arabic Growth
     tap_tab(2)
     time.sleep(2)
     save_ui("ui_rtl_growth")
-    screenshot("10_rtl_growth.png")
     # Arabic Settings main page and language page
     tap_tab(3)
     time.sleep(2)
     save_ui("ui_rtl_settings")
-    screenshot("08_rtl_settings.png")
     tap_clickable_for_text("اللغة")
     wait_text("العربية", 15)
     time.sleep(1)
-    screenshot("16_rtl_settings_language.png")
     save_ui("ui_16_rtl_settings_language")
 
     # 8. Release APK smoke check: install the shrunk release build and open onboarding.

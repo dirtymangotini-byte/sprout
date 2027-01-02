@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_sync_section_title">المشاركة بين مقدمي الرعاية</string>
+    <string name="share_sync_section_body">اربط هاتفين على نفس شبكة Wi-Fi برمز من 6 أرقام. تندمج الإدخالات في الاتجاهين. بلا خادم وبلا إنترنت.</string>
+    <string name="share_sync_open">الاقتران بهاتف آخر</string>
+    <string name="onboarding_pair">الاقتران بهاتف آخر</string>
+    <string name="sync_title">المشاركة بين مقدمي الرعاية</string>
+    <string name="sync_local_only">يجب أن يكون الهاتفان على شبكة الواي فاي نفسها. تنتقل الإدخالات مباشرة من هاتف إلى آخر. لا يُستخدم أي خادم ولا إنترنت.</string>
+    <string name="sync_merge_rule_title">قاعدة الدمج</string>
+    <string name="sync_merge_rule">لا يُستبدل أو يُحذف أي شيء. يحتفظ كل هاتف بإدخالاته ويضيف إدخالات الهاتف الآخر. يحتفظ كل إدخال باسم مقدم الرعاية الذي كتبه. إذا غيّر الهاتفان الإدخال نفسه، يُعرض أحدث تغيير وتبقى النسختان في السجل. إعادة الاقتران لا تُنشئ نسخًا مكررة أبدًا.</string>
+    <string name="sync_show_title">مشاركة هذا الهاتف</string>
+    <string name="sync_show_hint">ابدأ هنا أولًا. يعرض هذا الهاتف رمزًا من 6 أرقام.</string>
+    <string name="sync_show_button">إظهار رمز</string>
+    <string name="sync_enter_title">الانضمام إلى هاتف</string>
+    <string name="sync_enter_hint">اكتب الرمز المكوّن من 6 أرقام الظاهر على الهاتف الآخر.</string>
+    <string name="sync_code_label">رمز من 6 أرقام</string>
+    <string name="sync_join_button">البحث والاقتران</string>
+    <string name="sync_starting">جارٍ البدء…</string>
+    <string name="sync_waiting_other_phone">في انتظار الهاتف الآخر…</string>
+    <string name="sync_host_instruction">على الهاتف الآخر، افتح الإعدادات &gt; المشاركة والنسخ الاحتياطي &gt; المشاركة بين مقدمي الرعاية وأدخل هذا الرمز.</string>
+    <string name="sync_searching">جارٍ البحث عن الهاتف الآخر على شبكة الواي فاي هذه…</string>
+    <string name="sync_connecting">جارٍ الاتصال بالهاتف الآخر…</string>
+    <string name="sync_merging">جارٍ دمج الإدخالات…</string>
+    <string name="sync_merging_with">جارٍ دمج الإدخالات مع %1$s…</string>
+    <string name="sync_cancel_pairing">إلغاء الاقتران</string>
+    <string name="sync_done_title">اكتمل الاقتران</string>
+    <string name="sync_result_summary">تم الاقتران مع %1$s. أُضيف %2$d إدخالًا وحُدّث %3$d إدخالًا.</string>
+    <string name="sync_result_conflicts">تغيّر %1$d إدخالًا على الهاتفين. يُعرض أحدث تغيير وتبقى النسختان في السجل.</string>
+    <string name="sync_result_nothing_lost">لم يُفقد أو يُستبدل أي إدخال. يمكنك الاقتران مجددًا في أي وقت؛ الإدخالات المشتركة سابقًا لا تُضاف مرتين.</string>
+    <string name="sync_done_button">تم</string>
+    <string name="sync_pair_another">اقتران هاتف آخر</string>
+    <string name="sync_error_title">لم ينجح الاقتران عبر الواي فاي</string>
+    <string name="sync_error_no_wifi">لا توجد شبكة محلية على هذا الهاتف. صِل الهاتفين بشبكة الواي فاي نفسها وحاول مرة أخرى.</string>
+    <string name="sync_error_discovery_timeout">لم يجب أي هاتف. تحقق من أن الهاتفين على شبكة الواي فاي نفسها وأن الرمز صحيح، ثم حاول مرة أخرى.</string>
+    <string name="sync_error_code_mismatch">الرمز غير مطابق. تحقق من الرمز المكوّن من 6 أرقام وحاول مرة أخرى.</string>
+    <string name="sync_error_connection_lost">انقطع الاتصال أثناء الدمج. لم يُفقد أي إدخال. أعد الاقتران لإكمال العملية؛ الإدخالات المستلمة لا تُضاف مرتين.</string>
+    <string name="sync_error_too_many_attempts">رموز خاطئة كثيرة. ابدأ من جديد على الهاتفين.</string>
+    <string name="sync_error_port_in_use">تعذر على هذا الهاتف بدء الاقتران المحلي. أغلق التطبيقات الأخرى التي تستخدم الشبكة وحاول مرة أخرى.</string>
+    <string name="sync_error_bad_data">أرسل الهاتف الآخر بيانات تعذر على هذا التطبيق قراءتها. تأكد من أن الهاتفين يستخدمان إصدار Sprout نفسه وحاول مرة أخرى.</string>
+    <string name="sync_error_generic">لم يكتمل الاقتران. حاول مرة أخرى.</string>
+    <string name="sync_fallback_hint">إذا استمر فشل الاقتران عبر الواي فاي، استخدم ملف نسخة احتياطية مشفرًا بدلًا منه. احفظ نسخة احتياطية على هاتف، وأرسل الملف إلى الهاتف الآخر بأي طريقة، ثم استعده بعبارة المرور.</string>
+    <string name="sync_backup_fallback">استخدام ملف نسخة احتياطية بدلًا من ذلك</string>
+    <string name="sync_choose_another">اختر خيارًا آخر</string>
+    <string name="sync_last_paired">آخر اقتران مع %1$s، %2$s</string>
+    <string name="entry_by_author">بواسطة %1$s</string>
+</resources>
